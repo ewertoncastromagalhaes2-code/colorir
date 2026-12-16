@@ -101,6 +101,108 @@ button:disabled{opacity:.35}
 .so{position:relative;overflow:hidden}.so svg{position:absolute;left:10px;top:10px;width:calc(100% - 20px);height:calc(100% - 20px)}
 .so.ok{box-shadow:0 0 0 7px #43A047,0 8px 0 7px rgba(0,0,0,.15)}
 .so.mexe{animation:mexe .45s}
+
+#hPapai{position:absolute;left:14px;top:14px;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.55);border:0;padding:5px;opacity:.38;z-index:2;touch-action:none;-webkit-user-select:none;user-select:none}
+#hPapai svg{width:100%;height:100%;pointer-events:none}
+#hPapai i{position:absolute;inset:-4px;border-radius:13px;pointer-events:none;background:conic-gradient(#F4511E calc(var(--p,0)*360deg),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px))}
+#hPapai.seg{opacity:1}
+#papai{flex-direction:column;padding:0;background:#F5F1EA;color:#263238;font-family:system-ui,sans-serif;gap:0}
+#papai .ppBar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#37474F;color:#fff;flex:0 0 auto}
+#ppCasa{width:48px;height:48px;border-radius:14px;background:#fff;border:0;padding:6px;flex:0 0 auto}
+#ppCasa svg{width:100%;height:100%}
+.ppTit{font-size:18px;margin:0 10px 0 4px;white-space:nowrap}
+#papai .sp{flex:1}
+.ppAba,#papai .pb{border:0;border-radius:10px;padding:9px 14px;font:600 15px system-ui,sans-serif;background:#ECEFF1;color:#37474F;white-space:nowrap}
+.ppBar .ppAba{background:transparent;color:#CFD8DC}
+.ppBar .ppAba.on{background:#fff;color:#263238}
+#papai .pb.on{background:#FFB74D;color:#263238}
+#ppCorpo{flex:1 1 auto;min-height:0;overflow:auto;padding:10px 16px;-webkit-overflow-scrolling:touch}
+#papai.licao #ppCorpo,#papai.livre #ppCorpo{overflow:hidden;display:flex;flex-direction:column}
+#papai.livre #ppCorpo{flex:0 0 auto}
+#ppTeclado{position:relative;flex:0 0 38%;min-height:150px;background:#212121;border-top:6px solid #4E342E;touch-action:none;-webkit-user-select:none;user-select:none;overflow:hidden}
+#papai.livre #ppTeclado{flex:1 1 auto}
+.pk{position:absolute;top:0;box-sizing:border-box;touch-action:none}
+.pk.w{height:100%;background:linear-gradient(#fff 80%,#eee);border:1px solid #999;border-top:0;border-radius:0 0 7px 7px;z-index:1}
+.pk.b{height:62%;background:linear-gradient(#444,#111 85%);border-radius:0 0 5px 5px;z-index:2;box-shadow:0 2px 3px rgba(0,0,0,.5)}
+.pk.w.down{background:linear-gradient(#ddd,#ccc)}.pk.b.down{background:#555}
+.pk.nx.w{background:linear-gradient(#FFCC80,#FFA726)}.pk.nx.b{background:linear-gradient(#FFA726,#E65100)}
+.pk.nxE.w{background:linear-gradient(#90CAF9,#42A5F5)}.pk.nxE.b{background:linear-gradient(#42A5F5,#1565C0)}
+.pk.toca.w{background:linear-gradient(#C5E1A5,#9CCC65)}.pk.toca.b{background:#689F38}
+.pk.ok{box-shadow:inset 0 -14px 0 #43A047}.pk.erro{box-shadow:inset 0 -14px 0 #E53935}
+.pk .pn{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:600 13px system-ui,sans-serif;color:#546E7A;pointer-events:none}
+.pk .pn small{font-size:9px;margin-left:1px}
+.pk .dd{position:absolute;left:50%;top:38%;transform:translateX(-50%);width:26px;height:26px;border-radius:13px;background:#263238;color:#fff;font:700 15px/26px system-ui,sans-serif;text-align:center;pointer-events:none}
+.pk.b .dd{top:30%}
+#papai h3{margin:14px 0 6px;font-size:16px;color:#5D4037}
+.ppTopo{display:flex;gap:10px;flex-wrap:wrap}
+#papai .ppCard{flex:1 1 200px;background:#fff;border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:3px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+#papai .ppCard.mv{background:#FFF3E0}
+#papai .lab{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#8D6E63}
+#papai .ppCard b{font-size:18px}
+#papai .sub{font-size:13px;color:#607D8B}
+#papai .bar{display:block;height:7px;background:#ECEFF1;border-radius:4px;overflow:hidden;margin-top:3px}
+#papai .bar i{display:block;height:100%;background:#FB8C00}
+.ppLs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.ppL{display:flex;align-items:center;gap:10px;text-align:left;border:0;background:#fff;border-radius:12px;padding:9px 12px;font:15px system-ui,sans-serif;color:#263238;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.ppL .ck{flex:0 0 26px;height:26px;border-radius:13px;border:2px solid #B0BEC5;font:700 15px/24px system-ui;text-align:center;color:#fff}
+.ppL.ok .ck{background:#43A047;border-color:#43A047}
+.ppL.prox{box-shadow:0 0 0 3px #FB8C00}
+.ppL .tx small{display:block;font-size:11px;color:#8D6E63}
+.ppL .st{font-size:12px;color:#E65100;white-space:nowrap}
+.ppHead{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.ppHead .tt{flex:1;display:flex;flex-direction:column;min-width:0}
+.ppHead .tt b{font-size:17px}.ppHead .tt span{font-size:13px;color:#546E7A;line-height:1.25}
+.serie{display:flex;align-items:center;gap:4px;font-size:11px;color:#607D8B}
+.serie i{width:16px;height:16px;border-radius:8px;background:#CFD8DC}.serie i.on{background:#43A047}
+.serie small{max-width:70px;line-height:1.1;margin-left:3px}
+.serie .feita{color:#2E7D32;font:700 14px system-ui}
+#ppArea{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.pcx{width:100%;flex:1;min-height:0;display:flex;align-items:center}
+svg.pauta{width:100%;height:100%;max-height:100%}
+.pauta .ln{stroke:#78909C;stroke-width:1.2}
+.pauta .cl{font:11px system-ui;fill:#90A4AE}
+.pauta .nh.ch{fill:#37474F}.pauta .nh.vz{fill:#fff;stroke:#37474F;stroke-width:2}
+.pauta .hs,.pauta .fl{stroke:#37474F;stroke-width:1.8;fill:none}
+.pauta .dt,.pauta .ac{fill:#37474F}.pauta .ac{font:18px serif}
+.pauta .nm{font:12px system-ui;fill:#607D8B;text-anchor:middle}
+.pauta .dn{font:italic 700 16px serif;fill:#6D4C41;text-anchor:middle}
+.pauta .rest{font:20px serif;fill:#90A4AE}
+.pauta .ja.nh.ch,.pauta .ja.dt,.pauta .ja.ac{fill:#B0BEC5}.pauta .ja.nh.vz,.pauta .ja.hs,.pauta .ja.fl{stroke:#B0BEC5}
+.pauta .cur.nh.ch,.pauta .cur.dt,.pauta .cur.ac{fill:#E65100}.pauta .cur.nh.vz,.pauta .cur.hs,.pauta .cur.fl{stroke:#E65100}
+.pauta .curE.nh.ch,.pauta .curE.dt,.pauta .curE.ac{fill:#1565C0}.pauta .curE.nh.vz,.pauta .curE.hs,.pauta .curE.fl{stroke:#1565C0}
+.pauta .cur.nm{fill:#E65100;font-weight:700}.pauta .curE.nm{fill:#1565C0;font-weight:700}
+.pq{font-size:20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pq .big{font-size:44px;color:#E65100}.pq small{font-size:13px;color:#607D8B}
+.pq.pauta{width:300px;height:140px}
+.pc{font-size:13px;color:#78909C}
+#ppMsg{flex:0 0 auto;min-height:22px;font-size:15px;text-align:center;padding:2px}
+#ppMsg.bom{color:#2E7D32}
+#ppMsg .pb{margin-left:8px}
+.rt{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.rc{display:flex;flex-direction:column;align-items:center;background:#fff;border-radius:10px;padding:4px 8px;min-width:30px}
+.rc small{font-size:11px;color:#90A4AE}
+.rc.ag{background:#FFE0B2}.rc.ok{background:#C8E6C9}.rc.miss{background:#FFCDD2}
+.rc .nt{display:block;width:14px;height:30px;position:relative}
+.rc .nt:before{content:'';position:absolute;left:0;bottom:0;width:13px;height:10px;border-radius:50%;background:#37474F;transform:rotate(-20deg)}
+.rc .nt:after{content:'';position:absolute;right:0;bottom:4px;width:2px;height:26px;background:#37474F}
+.rc .n2:before{background:#fff;border:2px solid #37474F;box-sizing:border-box}
+.rc .n4:before{background:#fff;border:2px solid #37474F;box-sizing:border-box}.rc .n4:after{display:none}
+.rc .n05{width:18px}.rc .n05:after{right:4px}.rc .n05{border-top:0}
+.rc .n05:after{box-shadow:4px -2px 0 -0px transparent}
+.rc .rs{font-style:normal;font:20px serif;color:#78909C;height:30px;line-height:30px}
+.bate{width:min(60%,420px);height:80px;border:0;border-radius:18px;background:#FFB74D;font:700 22px system-ui;color:#263238;margin-top:8px}
+.bate.ok{animation:bok .25s}.bate.erro{animation:berr .3s}
+@keyframes bok{50%{background:#81C784}}@keyframes berr{50%{background:#E57373}}
+.ppLivre{display:flex;align-items:center;justify-content:center;gap:14px;padding:4px 0 10px;font-size:15px}
+.ppLog{display:flex;flex-direction:column;gap:4px}
+.ppLog div{background:#fff;border-radius:10px;padding:8px 12px;font-size:15px}
+.ppLog div span{display:inline-block;width:52px;color:#8D6E63;font-size:13px}
+.ppLog div.ppMk{background:#FFF3E0;font-weight:600}
+#papai.semTec #ppTeclado{display:none}
+#papai p.vz,#papai p.rg{font-size:14px;color:#607D8B}
+@media (max-height:640px){#papai .ppBar{padding:4px 10px}#ppCasa{width:40px;height:40px;border-radius:12px}.ppAba,#papai .pb{padding:7px 11px;font-size:14px}#papai.licao #ppTeclado{flex-basis:34%}.ppHead .tt span{font-size:12px}#ppCorpo{padding:6px 12px}#ppArea .pc{font-size:11px}}
+@media (max-height:560px){.ppTit{display:none}#papai.livre #ppTeclado{flex-basis:auto}}
+
 @keyframes mexe{20%{transform:translateX(-12px) rotate(-3deg)}40%{transform:translateX(10px) rotate(3deg)}60%{transform:translateX(-7px)}80%{transform:translateX(5px)}}
 .card.menuTile{height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-width:0}
 .card.menuTile svg{width:auto;height:56%;max-width:78%}
@@ -304,6 +406,7 @@ button:disabled{opacity:.35}
     <button id="hSound" aria-label="Som"></button>
     <button id="hFull" class="hold" aria-label="Tela cheia"></button>
   </header>
+  <button id="hPapai" aria-label="Piano do papai (segure)"></button>
   <div id="grid"></div>
 </div>
 
@@ -432,6 +535,13 @@ button:disabled{opacity:.35}
 <div id="sons" class="screen hidden">
   <header><button id="snBack" aria-label="Voltar"></button><div id="snStars"></div><span class="sp"></span></header>
   <div id="snWrap"><button id="snPlay" aria-label="Ouvir de novo"></button><div id="snOpts"></div><div id="snFx"></div><button id="snAgain" class="hidden" aria-label="Jogar de novo"></button></div>
+</div>
+<div id="papai" class="screen hidden">
+  <div class="ppBar"><button id="ppCasa" aria-label="Voltar"></button><b class="ppTit">Piano do papai</b>
+    <button class="ppAba" data-a="lista">Lições</button><button class="ppAba" data-a="livre">Tocar livre</button><button class="ppAba" data-a="aprendi">O que já aprendi</button>
+    <span class="sp"></span><button id="ppNomes" class="pb">Dó Ré Mi</button></div>
+  <div id="ppCorpo"></div>
+  <div id="ppTeclado"></div>
 </div>
 <div id="anim" class="hidden"><button id="aBack" aria-label="Voltar"></button><canvas id="aCv"></canvas><div id="aFx"></div></div>
 
@@ -1674,7 +1784,7 @@ function setTool(t){
 /* =========================================================
    8. NAVEGAÇÃO ENTRE TELAS
    ========================================================= */
-function show(el){[home,editor,gallery,puzzle,dotsScr,letrasScr,document.getElementById('piano'),document.getElementById('memo'),document.getElementById('sombras'),document.getElementById('sons')].forEach(s=>s.classList.toggle('hidden',s!==el))}
+function show(el){[home,editor,gallery,puzzle,dotsScr,letrasScr,document.getElementById('piano'),document.getElementById('memo'),document.getElementById('sombras'),document.getElementById('sons'),document.getElementById('papai')].forEach(s=>s.classList.toggle('hidden',s!==el))}
 const figKey=()=>figure?figure.id:'livre';
 function openEditor(f){
   figure=f;show(editor);$('bAnim').style.display=f?'':'none';
@@ -3353,6 +3463,300 @@ html($('snBack'),I.casa);html($('snAgain'),I.deNovo);html($('snPlay'),I.sons);
 function abreSons(){show(sonsScr);snNovo()}
 
 renderGrid();
+
+/* =========================================================
+   PIANO DO PAPAI: área separada para um adulto aprender piano.
+   Abre segurando o botão discreto da tela inicial por 2,5 s.
+   Progresso salvo só neste aparelho (localStorage).
+   ========================================================= */
+const PP=(()=>{
+const NOMES=['Dó','Dó♯','Ré','Ré♯','Mi','Fá','Fá♯','Sol','Sol♯','Lá','Lá♯','Si'];
+const BEMOL={1:'Ré♭',3:'Mi♭',6:'Sol♭',8:'Lá♭',10:'Si♭'};
+const LETRA={C:0,D:2,E:4,F:5,G:7,A:9,B:11},PRETA=[1,3,6,8,10];
+const ehPreta=m=>PRETA.includes(((m%12)+12)%12);
+const nota=s=>{const r=/^([A-G])([#b]?)(-?\d)$/.exec(s);return 12*(+r[3]+1)+LETRA[r[1]]+(r[2]==='#'?1:r[2]==='b'?-1:0)};
+const nome=m=>NOMES[((m%12)+12)%12];
+const freq=m=>440*Math.pow(2,(m-69)/12);
+// "C4 D4:2 C3+E3+G3 -:1 | ..." -> passos [{n:[midi],d,r}]
+const pas=s=>s.split(/\s+/).filter(t=>t&&t!=='|').map(t=>{const [a,b]=t.split(':'),d=b?+b:1;
+  if(a==='-')return {n:[],d,r:true};return {n:a.split('+').map(nota),d}});
+const BRILHA='C4 C4 G4 G4 A4 A4 G4:2 F4 F4 E4 E4 D4 D4 C4:2 G4 G4 F4 F4 E4 E4 D4:2 G4 G4 F4 F4 E4 E4 D4:2 C4 C4 G4 G4 A4 A4 G4:2 F4 F4 E4 E4 D4 D4 C4:2';
+const ODE1='E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4:1.5 D4:.5 D4:2';
+const ODE2='E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4:1.5 C4:.5 C4:2';
+const ODEB='D4 D4 E4 C4 D4 E4:.5 F4:.5 E4 C4 D4 E4:.5 F4:.5 E4 D4 C4 D4 G3:2';
+const ELISE='E5:.5 D#5:.5 E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5 A4 C4:.5 E4:.5 A4:.5 B4 E4:.5 G#4:.5 B4:.5 C5 E4:.5 E5:.5 D#5:.5 E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5 A4 C4:.5 E4:.5 A4:.5 B4 E4:.5 C5:.5 B4:.5 A4:1.5';
+const ELISE2='E5:.5 D#5:.5 | E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5 | A2+A4:.5 E3:.5 A3:.5 C4:.5 E4:.5 A4:.5 | E2+B4:.5 E3:.5 G#3:.5 E4:.5 G#4:.5 B4:.5 | A2+C5:.5 E3:.5 A3:.5 E4:.5 E5:.5 D#5:.5 | E5:.5 D#5:.5 E5:.5 B4:.5 D5:.5 C5:.5 | A2+A4:.5 E3:.5 A3:.5 C4:.5 E4:.5 A4:.5 | E2+B4:.5 E3:.5 G#3:.5 E4:.5 C5:.5 B4:.5 | A2+A4:1.5';
+const MIN1='D5 G4:.5 A4:.5 B4:.5 C5:.5 D5 G4 G4 E5 C5:.5 D5:.5 E5:.5 F#5:.5 G5 G4 G4 C5 D5:.5 C5:.5 B4:.5 A4:.5 B4 C5:.5 B4:.5 A4:.5 G4:.5';
+const MINUETO=MIN1+' F#4 G4:.5 A4:.5 B4:.5 G4:.5 A4:3 '+MIN1+' A4 B4:.5 A4:.5 G4:.5 F#4:.5 G4:3';
+const C_='C3+E3+G3',F_='C3+F3+A3',G_='B2+D3+G3';
+const PARABENS=`G4:.75 G4:.25 | ${C_}+A4 G4 C5 | ${G_}+B4:2 G4:.75 G4:.25 | ${G_}+A4 G4 D5 | ${C_}+C5:2 G4:.75 G4:.25 | ${C_}+G5 E5 C5 | ${F_}+B4 A4 F5:.75 F5:.25 | ${C_}+E5 C5 ${G_}+D5 | ${C_}+C5:3`;
+const MARCHA='G4 G4 E4 C4 C4 E4 F4 F4 F4 E4 D4 E4 F4 F4 E4 G4 G4 A4 G4 G4 E4 C4:2';
+const CARNEIRO='C3+E4 D4 C4 D4 | C3+E4 E4 E4:2 | G3+D4 D4 D4:2 | C3+E4 G4 G4:2 | C3+E4 D4 C4 D4 | C3+E4 E4 E4 E4 | G3+D4 D4 E4 D4 | C3+C4:4';
+const FASES=[
+ {t:'Fase 1: conhecer o teclado',l:[
+  {id:'doacha',s:1,t:'Achar o Dó',tipo:'acha',faixa:['C3','B5'],dica:'O Dó é a tecla branca logo à esquerda do par de teclas pretas. Toque em todos os Dós do teclado.'},
+  {id:'nomes',s:1,t:'Nomes das notas',tipo:'quiz',q:'nomes',faixa:['C3','B4'],dica:'Aparece o nome de uma nota. Toque nela em qualquer altura. São 10 seguidas sem errar.'},
+  {id:'cinco',s:2,t:'Posição de 5 dedos em Dó',tipo:'seq',m:'C4 D4 E4 F4 G4',dedos:[1,2,3,4,5],bpm:60,dica:'Dedo 1 (polegar) no Dó, dedo 5 no Sol. Um dedo para cada tecla.'},
+  {id:'doasol',s:2,t:'Dó a Sol, subindo e descendo',tipo:'seq',m:'C4 D4 E4 F4 G4 F4 E4 D4 C4:2',dedos:[1,2,3,4,5,4,3,2,1],bpm:72,dica:'Devagar e por igual. Toque em Ouvir para sentir o tempo.'},
+  {id:'ritmo1',s:3,t:'Ritmo: semínima e mínima',tipo:'ritmo',r:[1,1,2,1,1,2,1,1,1,1,2,2],bpm:72,dica:'Semínima vale 1 tempo, mínima vale 2. Depois das 4 batidas de contagem, bata no ritmo.'},
+  {id:'brilha',s:3,t:'Brilha, brilha estrelinha',tipo:'seq',m:BRILHA,bpm:84,marco:1,dica:'Mão direita, polegar no Dó.'}]},
+ {t:'Fase 2: ler e tocar',l:[
+  {id:'pauta',s:4,t:'Ler Dó a Sol na pauta',tipo:'quiz',q:'pauta',faixa:['C4','B4'],dica:'Veja a nota na pauta e toque a tecla certa. São 10 seguidas sem errar.'},
+  {id:'ode1',s:4,t:'Ode à Alegria, primeira parte',tipo:'seq',m:ODE1,bpm:84,dica:'Leia pela pauta. Quando conseguir, apague as luzes e toque só lendo.'},
+  {id:'ritmo2',s:5,t:'Semibreve e pausas',tipo:'ritmo',r:[4,1,-1,1,-1,2,-2,1,1,2,4],bpm:72,dica:'Semibreve vale 4 tempos. Na pausa, não bata: só conte.'},
+  {id:'ode',s:5,t:'Ode à Alegria completa',tipo:'seq',m:ODE1+' '+ODE2+' '+ODEB+' '+ODE2,bpm:88,marco:2,dica:'Agora a música inteira, lendo a partitura.'},
+  {id:'mesq',s:6,t:'Mão esquerda em Dó',tipo:'seq',m:'C3 D3 E3 F3 G3 F3 E3 D3 C3:2',dedos:[5,4,3,2,1,2,3,4,5],maos:'e',bpm:72,dica:'Mão esquerda: dedo 5 (mindinho) no Dó, polegar no Sol.'},
+  {id:'marcha',s:6,t:'Marcha soldado',tipo:'seq',m:MARCHA,bpm:96,dica:'Mão direita, lendo a pauta.'}]},
+ {t:'Fase 3: mais notas e as duas mãos',l:[
+  {id:'escala',s:7,t:'Escala de Dó com passagem do polegar',tipo:'seq',m:'C4 D4 E4 F4 G4 A4 B4 C5:2 B4 A4 G4 F4 E4 D4 C4:2',dedos:[1,2,3,1,2,3,4,5,4,3,2,1,3,2,1],bpm:72,dica:'Subindo: depois do Mi, o polegar passa por baixo e vai para o Fá. Descendo: o dedo 3 passa por cima e vai para o Mi.'},
+  {id:'pretas',s:7,t:'Teclas pretas: sustenido e bemol',tipo:'quiz',q:'pretas',faixa:['C4','B4'],dica:'Sustenido (♯) é a tecla preta logo à direita. Bemol (♭) é a tecla preta logo à esquerda.'},
+  {id:'ritmo3',s:8,t:'Colcheias',tipo:'ritmo',r:[1,.5,.5,1,1,.5,.5,.5,.5,2,1,.5,.5,2],bpm:66,dica:'Colcheia vale meio tempo: duas cabem numa batida.'},
+  {id:'segura',s:8,t:'Mão esquerda segura, direita toca',tipo:'seq',m:CARNEIRO,maos:'2',bpm:84,dica:'Azul é a mão esquerda, laranja é a direita. A esquerda toca junto e fica segurando.'},
+  {id:'acordes',s:9,t:'Acordes de Dó, Fá e Sol',tipo:'seq',m:`${C_}:2 ${F_}:2 ${C_}:2 ${G_}:2 ${C_}:4`,maos:'e',bpm:72,dica:'Toque as 3 teclas juntas. Dó: dedos 5, 3, 1. Fá: 5, 2, 1. Sol: 5, 3, 1.'},
+  {id:'parabens',s:9,t:'Parabéns pra você',tipo:'seq',m:PARABENS,maos:'2',bpm:96,marco:3,dica:'Melodia na direita, acordes na esquerda no começo de cada compasso.'}]},
+ {t:'Fase 4: primeira música de verdade',l:[
+  {id:'dinamica',s:10,t:'Dinâmica: forte e piano',tipo:'seq',m:'C4 C4 G4 G4 A4 A4 G4:2 F4 F4 E4 E4 D4 D4 C4:2',din:'ffffpppffffpppp',bpm:84,dica:'O tablet não sente a força. Aqui, forte (f) é tocar na metade de baixo da tecla e piano (p), na metade de cima.'},
+  {id:'elise1',s:10,t:'Für Elise: tema, mão direita',tipo:'seq',m:ELISE,bpm:66,dica:'Vá devagar. Mi e Ré♯ se alternam com os dedos 2 e 1... ou 3 e 2, o que for mais confortável.'},
+  {id:'elise2',s:11,t:'Für Elise: tema com a mão esquerda',tipo:'seq',m:ELISE2,maos:'2',bpm:60,marco:4,dica:'Azul é a mão esquerda. As duas mãos se revezam nas notas.'},
+  {id:'minueto',s:12,t:'Minueto em Sol, primeira parte',tipo:'seq',m:MINUETO,bpm:96,dica:'Atribuído a Bach. Compasso de 3 tempos.'}]},
+];
+const LICOES=FASES.flatMap(f=>f.l);
+LICOES.forEach(l=>{if(l.m)l.p=pas(l.m);if(l.din)l.p.forEach((p,i)=>p.din=l.din[i]);if(l.dedos)l.p.forEach((p,i)=>p.dedo=l.dedos[i])});
+const MARCOS={1:'Brilha, brilha estrelinha inteira',2:'Ode à Alegria completa',3:'Parabéns pra você com as duas mãos',4:'O tema de Für Elise com as duas mãos'};
+
+/* ---------- progresso ---------- */
+const KEY='papai.v1',hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let PR=Object.assign({feitas:{},serie:{},log:[],dias:{}},ls.get(KEY,{}));
+const salva=()=>ls.set(KEY,PR);
+const anota=t=>{PR.log.unshift({d:hoje(),t});salva()};
+const dataBr=s=>{const [y,m,d]=s.split('-');return d+'/'+m};
+const diasSeguidos=()=>{let n=0;const d=new Date();for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  if((PR.dias[k]||0)>=60)n++;else if(n||k!==hoje())break;d.setDate(d.getDate()-1);if(n>400)break}return n};
+let ultimoToque=0;
+setInterval(()=>{if(scr.classList.contains('hidden')||document.hidden)return;if(Date.now()-ultimoToque<60000){const k=hoje();PR.dias[k]=(PR.dias[k]||0)+1;if(PR.dias[k]%10===0)salva();if(PR.dias[k]%30===0)atualizaMeta()}},1000);
+
+/* ---------- som ---------- */
+let mestre=null;
+function ctx(){actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();
+  if(!mestre){mestre=actx.createDynamicsCompressor();mestre.connect(actx.destination)}return actx}
+const soando=new Map();
+function liga(m,vel=.8){try{const a=ctx(),t=a.currentTime,f=freq(m),g=a.createGain(),o1=a.createOscillator(),o2=a.createOscillator(),g2=a.createGain(),flt=a.createBiquadFilter();
+  o1.type='triangle';o1.frequency.value=f;o2.type='sine';o2.frequency.value=f*2;g2.gain.value=.22;
+  flt.type='lowpass';flt.frequency.setValueAtTime(Math.min(9000,f*7),t);flt.frequency.exponentialRampToValueAtTime(Math.min(9000,f*2.2),t+1.2);
+  const v=.08+.26*vel,dec=Math.max(1.2,3.6-(m-48)*.04);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(v*.35,t+.35);g.gain.exponentialRampToValueAtTime(.0001,t+dec);
+  o1.connect(flt);o2.connect(g2);g2.connect(flt);flt.connect(g);g.connect(mestre);o1.start(t);o2.start(t);o1.stop(t+dec+.05);o2.stop(t+dec+.05);
+  desliga(m);soando.set(m,{g,o1,o2,v})}catch(e){}}
+function desliga(m){const s=soando.get(m);if(!s)return;soando.delete(m);try{const t=actx.currentTime;s.g.gain.cancelScheduledValues(t);s.g.gain.setValueAtTime(Math.max(.0001,s.g.gain.value),t);s.g.gain.exponentialRampToValueAtTime(.0001,t+.18);s.o1.stop(t+.2);s.o2.stop(t+.2)}catch(e){}}
+function clique(forte){try{const a=ctx(),t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='square';o.frequency.value=forte?1500:1000;
+  g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+.05);o.connect(g);g.connect(mestre);o.start(t);o.stop(t+.06)}catch(e){}}
+const viva2=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.22,'triangle',.12,0,i*.09));
+
+/* ---------- tela ---------- */
+const scr=$('papai'),corpo=$('ppCorpo'),teclado=$('ppTeclado');
+let nomesOn=ls.get('papai.nomes',true),luzesOn=true,view='lista',L=null;
+function setNomes(v){nomesOn=v;ls.set('papai.nomes',v);$('ppNomes').classList.toggle('on',v);desenhaTeclado();if(view==='licao')desenhaPauta()}
+/* teclado */
+let faixa=[nota('C4'),nota('B5')],teclas=new Map();
+function brancas(a,b){const r=[];for(let m=a;m<=b;m++)if(!ehPreta(m))r.push(m);return r}
+function setFaixa(a,b){if(ehPreta(a))a--;if(ehPreta(b))b++;
+  while(brancas(a,b).length<15){if(b<nota('C7'))b++;if(ehPreta(b))b++;if(brancas(a,b).length<15&&a>nota('A0')){a--;if(ehPreta(a))a--}}
+  faixa=[a,b];desenhaTeclado()}
+function desenhaTeclado(){const [a,b]=faixa,br=brancas(a,b),w=100/br.length;let h='';teclas=new Map();
+  br.forEach((m,i)=>{h+=`<div class="pk w" data-m="${m}" style="left:${i*w}%;width:${w}%"><span class="pn">${nomesOn?nome(m)+(m%12===0?`<small>${Math.floor(m/12)-1}</small>`:''):''}</span></div>`});
+  for(let m=a;m<=b;m++)if(ehPreta(m)){const i=br.indexOf(m-1);if(i<0)continue;
+    h+=`<div class="pk b" data-m="${m}" style="left:${(i+1)*w-w*.31}%;width:${w*.62}%"><span class="pn">${nomesOn&&L&&L.q==='pretas'?'':''}</span></div>`}
+  teclado.innerHTML=h;teclado.querySelectorAll('.pk').forEach(k=>teclas.set(+k.dataset.m,k));marcaProximo()}
+const toques=new Map();
+function velDe(k,y){const r=k.getBoundingClientRect();return Math.max(0,Math.min(1,(y-r.top)/r.height))}
+teclado.addEventListener('pointerdown',e=>{const k=e.target.closest('.pk');if(!k)return;e.preventDefault();try{teclado.setPointerCapture(e.pointerId)}catch(_){}
+  const m=+k.dataset.m,f=velDe(k,e.clientY);toques.set(e.pointerId,m);ultimoToque=Date.now();
+  liga(m,.45+.55*f);k.classList.add('down');aperta(m,f)});
+const solta=e=>{const m=toques.get(e.pointerId);if(m==null)return;toques.delete(e.pointerId);
+  if(![...toques.values()].includes(m)){desliga(m);const k=teclas.get(m);k&&k.classList.remove('down')}};
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>teclado.addEventListener(t,solta));
+function pisca(m,c){const k=teclas.get(m);if(!k)return;k.classList.remove('ok','erro');void k.offsetWidth;k.classList.add(c);setTimeout(()=>k.classList.remove(c),350)}
+
+/* ---------- lista de lições ---------- */
+function proxima(){return LICOES.find(l=>!PR.feitas[l.id])}
+function musicaDaVez(){return LICOES.find(l=>l.marco&&!PR.feitas[l.id])}
+function atualizaMeta(){const s=PR.dias[hoje()]||0,min=Math.floor(s/60),el=$('ppMeta');if(!el)return;
+  el.innerHTML=`<b>Hoje:</b> ${min} de 15 min<span class="bar"><i style="width:${Math.min(100,min/15*100)}%"></i></span>`}
+function lista(){view='lista';L=null;parar();scr.classList.remove('licao','livre');scr.classList.add('semTec');setAba('lista');
+  const prox=proxima(),mv=musicaDaVez(),feitas=LICOES.filter(l=>PR.feitas[l.id]).length;
+  let h=`<div class="ppTopo"><div class="ppCard mv"><span class="lab">Música da vez</span><b>${mv?mv.t:'Todas as músicas do plano feitas!'}</b>`;
+  if(mv){const f=FASES.find(f=>f.l.includes(mv)),n=f.l.filter(l=>PR.feitas[l.id]).length;h+=`<span class="sub">${f.t}: ${n} de ${f.l.length} lições</span><span class="bar"><i style="width:${n/f.l.length*100}%"></i></span>`}
+  h+=`</div><div class="ppCard"><span class="lab">Seu progresso</span><b>${feitas} de ${LICOES.length} lições</b><span class="sub">${diasSeguidos()} dia(s) seguidos de prática</span><span id="ppMeta" class="sub"></span></div></div>`;
+  FASES.forEach(f=>{h+=`<h3>${f.t}</h3><div class="ppLs">`;
+    f.l.forEach(l=>{const ok=PR.feitas[l.id];h+=`<button class="ppL${ok?' ok':''}${l===prox?' prox':''}" data-id="${l.id}"><span class="ck">${ok?'✓':''}</span><span class="tx"><small>Semana ${l.s}${l===prox?' · próxima':''}</small>${l.t}${l.marco?' <span class="st">★ marco '+l.marco+'</span>':''}</span></button>`});h+='</div>'});
+  corpo.innerHTML=h;atualizaMeta();setFaixa(nota('C4'),nota('C6'))}
+tap(corpo,e=>{const b=e.target.closest('.ppL');if(b)abre(LICOES.find(l=>l.id===b.dataset.id))});
+
+/* ---------- lição ---------- */
+let R={};                       // estado da tentativa
+function abre(l){L=l;view='licao';parar();scr.classList.add('licao');scr.classList.remove('livre','semTec');setAba('lista');luzesOn=true;
+  corpo.innerHTML=`<div class="ppHead"><button id="ppVolta" class="pb">‹ Lições</button><div class="tt"><b>${l.t}</b><span>${l.dica}</span></div>
+   <div class="serie" id="ppSerie"></div>
+   ${l.tipo==='seq'?'<button id="ppOuvir" class="pb">▶ Ouvir</button><button id="ppLuzes" class="pb on">Luzes</button>':''}
+   <button id="ppDeNovo" class="pb">↺ Recomeçar</button></div><div id="ppArea"></div><div id="ppMsg"></div>`;
+  tap($('ppVolta'),lista);tap($('ppDeNovo'),()=>{parar();comeca()});
+  if(l.tipo==='seq'){tap($('ppOuvir'),ouvir);tap($('ppLuzes'),()=>{luzesOn=!luzesOn;$('ppLuzes').classList.toggle('on',luzesOn);marcaProximo()})}
+  let a,b;
+  if(l.p){const ns=l.p.flatMap(p=>p.n);a=Math.min(...ns);b=Math.max(...ns)}else{const fx=l.faixa||['C4','B5'];a=nota(fx[0]);b=nota(fx[1])}
+  setFaixa(a,b);comeca()}
+const precisa=()=>L.tipo==='quiz'||L.tipo==='acha'?1:3;
+function desenhaSerie(){const n=PR.serie[L.id]||0,p=precisa();
+  $('ppSerie').innerHTML=PR.feitas[L.id]?'<span class="feita">✓ Feita</span>':p>1?`${[...Array(p)].map((_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}<small>seguidas sem errar</small>`:''}
+function msg(t,cls=''){const m=$('ppMsg');m.className=cls;m.innerHTML=t}
+function comeca(){R={i:0,erros:0,feitos:new Set(),fim:false};desenhaSerie();msg('');
+  if(L.tipo==='seq'){pulaPausas();desenhaPauta()}
+  else if(L.tipo==='acha'){R.alvo=brancas(faixa[0],faixa[1]).filter(m=>m%12===0);$('ppArea').innerHTML=`<div class="pq">Toque em todos os <b>Dós</b> <span id="ppCont"></span></div>`;conta()}
+  else if(L.tipo==='quiz'){R.n=0;novaQ()}
+  else if(L.tipo==='ritmo')ritmoTela();
+  marcaProximo()}
+function terminouTentativa(){R.fim=true;const sem=R.erros===0;
+  if(sem)PR.serie[L.id]=(PR.serie[L.id]||0)+1;else PR.serie[L.id]=0;
+  const p=precisa(),n=PR.serie[L.id];let t;
+  if(sem&&n>=p&&!PR.feitas[L.id]){PR.feitas[L.id]=hoje();anota('Aprendi: '+L.t);if(L.marco)anota('★ Marco '+L.marco+': '+MARCOS[L.marco]);
+    viva2();t=L.marco?`<b>★ Marco ${L.marco} conquistado!</b> ${MARCOS[L.marco]}. Entrou na lista do que você já aprendeu.`:'<b>Lição feita!</b> Entrou na lista do que você já aprendeu.';
+    const px=proxima();if(px)t+=` <button class="pb" id="ppProx">Próxima: ${px.t} ›</button>`;msg(t,'bom')}
+  else if(sem){viva2();t=PR.feitas[L.id]?'<b>Sem erros!</b> Lição já feita, pode treinar à vontade.':`<b>Sem erros!</b> ${n} de ${p}. Mais ${p-n} para fechar a lição.`;msg(t+' <button class="pb" id="ppMais">↺ De novo</button>','bom')}
+  else{msg(`Chegou ao fim com ${R.erros} erro(s). A contagem de seguidas volta a zero. <button class="pb" id="ppMais">↺ De novo</button>`,'')}
+  salva();desenhaSerie();
+  $('ppProx')&&tap($('ppProx'),()=>abre(proxima()));$('ppMais')&&tap($('ppMais'),comeca)}
+function erro(m){R.erros++;pisca(m,'erro');if(L.tipo!=='ritmo')desenhaSerieErro()}
+function desenhaSerieErro(){if(PR.serie[L.id]&&!PR.feitas[L.id]){PR.serie[L.id]=0;salva();desenhaSerie()}}
+function aperta(m,f){if(view==='livre'||!L||R.fim||R.ouvindo)return;
+  if(L.tipo==='seq'){const p=L.p[R.i];if(!p)return;
+    if(p.n.includes(m)&&!R.feitos.has(m)){
+      if(p.din&&((p.din==='f')!==(f>.5))){erro(m);msg(p.din==='f'?'Essa nota é <b>forte</b>: toque na metade de baixo da tecla.':'Essa nota é <b>piano</b>: toque na metade de cima da tecla.');return}
+      R.feitos.add(m);pisca(m,'ok');if(R.feitos.size===p.n.length){R.feitos=new Set();R.i++;pulaPausas();desenhaPauta();marcaProximo();if(R.i>=L.p.length)terminouTentativa()}else marcaProximo()}
+    else if(!p.n.includes(m))erro(m)}
+  else if(L.tipo==='acha'){if(m%12===0&&R.alvo.includes(m)){if(!R.feitos.has(m)){R.feitos.add(m);conta();marcaProximo()}pisca(m,'ok');if(R.feitos.size===R.alvo.length)terminouTentativa()}else erro(m)}
+  else if(L.tipo==='quiz'){const ok=L.q==='pauta'?m===R.alvo:((m%12)===(R.alvo%12));
+    if(ok){pisca(m,'ok');R.n++;if(R.n>=10){$('ppArea').innerHTML='';terminouTentativa()}else setTimeout(novaQ,350)}else{pisca(m,'erro');R.n=0;const c=document.querySelector('#ppArea .pc');c&&(c.textContent='0 de 10');msg('Não é essa. A contagem de 10 seguidas recomeçou.')}}
+  else if(L.tipo==='ritmo')ritmoToque()}
+function pulaPausas(){while(L.p[R.i]&&L.p[R.i].r)R.i++}
+function conta(){$('ppCont').textContent=`(${R.feitos.size} de ${R.alvo.length})`}
+function marcaProximo(){teclas.forEach(k=>{k.classList.remove('nx','nxE');const d=k.querySelector('.dd');d&&d.remove()});
+  if(!L||view!=='licao'||R.fim||!R.feitos)return;
+  if(L.tipo==='acha')R.feitos.forEach(m=>{const k=teclas.get(m);k&&k.classList.add('nx')});
+  if(L.tipo!=='seq'||!luzesOn||R.ouvindo)return;const p=L.p[R.i];if(!p)return;
+  p.n.forEach(m=>{if(R.feitos.has(m))return;const k=teclas.get(m);if(!k)return;k.classList.add(maoE(m)?'nxE':'nx');
+    if(p.dedo){const s=document.createElement('span');s.className='dd';s.textContent=p.dedo;k.appendChild(s)}})}
+const maoE=m=>L&&(L.maos==='e'||(L.maos==='2'&&m<60));
+
+/* quiz */
+function novaQ(){const [a,b]=faixa;let cand=[];
+  for(let m=a;m<=b;m++){if(L.q==='pretas'?ehPreta(m):!ehPreta(m))cand.push(m)}
+  if(L.q==='pauta')cand=cand.filter(m=>m>=60&&m<=67);
+  let m;do m=cand[Math.random()*cand.length|0];while(cand.length>1&&R.alvo!=null&&m%12===R.alvo%12);R.alvo=m;
+  let txt;
+  if(L.q==='nomes')txt=`<div class="pq">Toque: <b class="big">${nome(m)}</b></div>`;
+  else if(L.q==='pretas'){const s=Math.random()<.5;txt=`<div class="pq">Toque: <b class="big">${s?nome(m):BEMOL[m%12]}</b><small>${s?'♯ = a preta logo à direita de '+NOMES[(m-1)%12]:'♭ = a preta logo à esquerda de '+NOMES[(m+1)%12]}</small></div>`}
+  else txt=`<div class="pq pauta">${pautaSvg([{n:[m],d:4}],0,{so:true})}</div>`;
+  $('ppArea').innerHTML=txt+`<div class="pc">${R.n} de 10</div>`;msg('')}
+
+/* ---------- pauta (pentagrama) ---------- */
+const DIA=[0,0,1,1,2,3,3,4,4,5,5,6];
+const dn=m=>(Math.floor(m/12)-1)*7+DIA[m%12];
+function pautaSvg(passos,cur,o={}){
+  const temB=!o.so&&L&&L.p&&L.p.some(p=>p.n.some(m=>m<60)),g=12,x0=o.so?110:90,W=o.so?260:Math.max(520,x0+30+passos.length*82);
+  const yT=26,yB=yT+g*4+g*5,H=temB?yB+g*4+36:yT+g*4+48;
+  const yDe=m=>m>=60?yT+(38-dn(m))*g/2:yB+(26-dn(m))*g/2;
+  let s=`<svg viewBox="0 0 ${W} ${H}" class="pauta">`;
+  const linhas=y0=>[0,1,2,3,4].map(i=>`<line x1="10" x2="${W-10}" y1="${y0+i*g}" y2="${y0+i*g}" class="ln"/>`).join('');
+  s+=linhas(yT)+`<text x="14" y="${yT-8}" class="cl">Clave de Sol</text>`;
+  if(temB)s+=linhas(yB)+`<text x="14" y="${yB-8}" class="cl">Clave de Fá</text>`+`<line x1="10" x2="10" y1="${yT}" y2="${yB+4*g}" class="ln"/>`;
+  const passo=o.so?0:Math.min(82,(W-x0-20)/Math.max(1,passos.length));
+  passos.forEach((p,k)=>{const x=x0+k*passo,c=k===cur?'cur':k<cur?'ja':'';
+    if(p.r){s+=`<text x="${x}" y="${yT+g*2.6}" class="rest ${c}">${p.d>=2?'▬':'𝄽'}</text>`;return}
+    p.n.forEach((m,j)=>{const y=yDe(m),d=p.d,cheia=d<2,haste=d<4,de=m>=60?dn(m):dn(m),
+      baixo=m>=60?(38-dn(m))<4:(26-dn(m))<4;
+      // linhas suplementares
+      const base=m>=60?yT:yB,top=base,bot=base+4*g;
+      for(let yy=top-g;yy>=y-1;yy-=g)s+=`<line x1="${x-14}" x2="${x+14}" y1="${yy}" y2="${yy}" class="ln"/>`;
+      for(let yy=bot+g;yy<=y+1;yy+=g)s+=`<line x1="${x-14}" x2="${x+14}" y1="${yy}" y2="${yy}" class="ln"/>`;
+      const cor=c==='cur'?(maoE(m)?'curE':'cur'):c;
+      if(ehPreta(m))s+=`<text x="${x-24}" y="${y+5}" class="ac ${cor}">♯</text>`;
+      s+=`<ellipse cx="${x}" cy="${y}" rx="7.5" ry="5.6" transform="rotate(-20 ${x} ${y})" class="nh ${cor} ${cheia?'ch':'vz'}"/>`;
+      if(j===0&&haste){const up=!baixo;s+=`<line x1="${up?x+7:x-7}" x2="${up?x+7:x-7}" y1="${y}" y2="${up?y-36:y+36}" class="hs ${cor}"/>`;
+        if(d<=.5)s+=`<path d="M${up?x+7:x-7} ${up?y-36:y+36}q10 ${up?10:-10} 6 ${up?24:-24}" class="fl ${cor}"/>`}
+      if(d===1.5||d===3||d===.75)s+=`<circle cx="${x+13}" cy="${y-3}" r="2.4" class="dt ${cor}"/>`;
+      });
+    if(nomesOn&&!o.so){const cc=k===cur?(p.n.some(m=>!maoE(m))?'cur':'curE'):c,cE=k===cur?'curE':c,alto=p.n.filter(m=>m>=60),baixo=p.n.filter(m=>m<60);
+      if(alto.length)s+=`<text x="${x}" y="${temB?yB-16:H-8}" class="nm ${cc}">${alto.map(nome).join('+')}</text>`;
+      if(baixo.length)s+=`<text x="${x}" y="${H-8}" class="nm ${cE}">${baixo.map(nome).join('+')}</text>`}
+    if(p.din)s+=`<text x="${x}" y="${yT+4*g+30}" class="dn ${c}">${p.din}</text>`});
+  return s+'</svg>'}
+function desenhaPauta(){if(!L||L.tipo!=='seq')return;const nj=innerWidth<1000?7:11,ini=Math.max(0,Math.min(R.i-1,L.p.length-nj+1)),jan=L.p.slice(ini,ini+nj);
+  $('ppArea').innerHTML=`<div class="pcx">${pautaSvg(jan,R.i-ini)}</div><div class="pc">${Math.min(R.i,L.p.length)} de ${L.p.length} notas</div>`}
+
+/* ---------- ouvir ---------- */
+let timers=[];
+function parar(){timers.forEach(clearTimeout);timers=[];if(R)R.ouvindo=false;soando.forEach((_,m)=>desliga(m));teclas.forEach(k=>k.classList.remove('down','toca'));
+  if(R&&R.met){clearInterval(R.met);R.met=0}const o=$('ppOuvir');o&&(o.textContent='▶ Ouvir')}
+function ouvir(){if(R.ouvindo){parar();R.i=0;R.feitos=new Set();pulaPausas();desenhaPauta();marcaProximo();return}
+  parar();R={i:0,erros:0,feitos:new Set(),fim:false,ouvindo:true};$('ppOuvir').textContent='■ Parar';marcaProximo();
+  const b=60000/L.bpm;let t=300;
+  L.p.forEach((p,k)=>{timers.push(setTimeout(()=>{R.i=k;desenhaPauta();p.n.forEach(m=>{liga(m,p.din==='p'?.25:.8);const q=teclas.get(m);q&&q.classList.add('toca')})},t));
+    timers.push(setTimeout(()=>p.n.forEach(m=>{desliga(m);const q=teclas.get(m);q&&q.classList.remove('toca')}),t+p.d*b*.9));t+=p.d*b});
+  timers.push(setTimeout(()=>{R.ouvindo=false;comeca()},t+200))}
+
+/* ---------- ritmo ---------- */
+function ritmoTela(){const r=L.r;
+  const sim=d=>d<0?(d<=-2?'<i class="rs">▬</i>':'<i class="rs">𝄽</i>'):`<i class="nt n${String(d).replace('.','')}"></i>`;
+  $('ppArea').innerHTML=`<div class="rt">${r.map((d,i)=>`<span class="rc" data-i="${i}">${sim(d)}<small>${Math.abs(d)===4?'4':Math.abs(d)===2?'2':Math.abs(d)===1?'1':'½'}</small></span>`).join('')}</div>
+   <button id="ppBate" class="bate">Começar</button><div class="pc" id="ppRc">Toque em Começar. Vêm 4 batidas de contagem.</div>`;
+  tap($('ppBate'),ritmoToque)}
+function ritmoToque(){if(!R.esperando&&!R.rodando){ritmoGo();return}if(!R.rodando)return;
+  const t=performance.now()-R.t0,b=60000/L.bpm,tol=Math.min(.28*b,260);ultimoToque=Date.now();
+  let best=-1,bd=1e9;R.alvos.forEach((a,k)=>{if(R.ok.has(k))return;const dd=Math.abs(a-t);if(dd<bd){bd=dd;best=k}});
+  const el=$('ppBate');el.classList.remove('ok','erro');void el.offsetWidth;
+  if(best>=0&&bd<=tol){R.ok.add(best);el.classList.add('ok');tone(880,.06,'triangle',.1);const c=document.querySelector(`.rc[data-i="${R.idx[best]}"]`);c&&c.classList.add('ok')}
+  else{R.erros++;el.classList.add('erro')}}
+function ritmoGo(){const b=60000/L.bpm;R.esperando=true;R.ok=new Set();R.erros=0;R.alvos=[];R.idx=[];
+  document.querySelectorAll('.rc').forEach(c=>c.classList.remove('ok','miss','ag'));
+  let t=0;L.r.forEach((d,i)=>{if(d>0){R.alvos.push(t);R.idx.push(i)}t+=Math.abs(d)*b});const total=t;
+  $('ppBate').textContent='Bata aqui';let n=0;$('ppRc').textContent='Contagem: 1';clique(true);
+  R.met=setInterval(()=>{n++;if(n<4){clique(n%4===0);$('ppRc').textContent='Contagem: '+(n+1);return}
+    if(n===4){R.rodando=true;R.esperando=false;R.t0=performance.now();$('ppRc').textContent='Agora!'}
+    const k=n-4;if(k*b>=total+b*.5){clearInterval(R.met);R.met=0;R.rodando=false;ritmoFim();return}
+    clique(k%4===0);
+    let acc=0;L.r.forEach((d,i)=>{const c=document.querySelector(`.rc[data-i="${i}"]`);if(c)c.classList.toggle('ag',acc<=k*b+1&&k*b<acc+Math.abs(d)*b-1);acc+=Math.abs(d)*b})},b)}
+function ritmoFim(){R.idx.forEach((i,k)=>{if(!R.ok.has(k)){R.erros++;const c=document.querySelector(`.rc[data-i="${i}"]`);c&&c.classList.add('miss')}});
+  document.querySelectorAll('.rc').forEach(c=>c.classList.remove('ag'));$('ppBate').textContent='Começar';$('ppRc').textContent='';terminouTentativa();R.fim=false}
+
+/* ---------- tocar livre e o que já aprendi ---------- */
+let livreIni=nota('C3');
+function livre(){view='livre';L=null;parar();scr.classList.remove('licao','semTec');scr.classList.add('livre');setAba('livre');
+  corpo.innerHTML=`<div class="ppLivre"><button id="ppOitM" class="pb">◀ Mais grave</button><span id="ppOit"></span><button id="ppOitP" class="pb">Mais agudo ▶</button></div>`;
+  const pinta=()=>{setFaixa(livreIni,livreIni+35);$('ppOit').textContent=`De Dó${Math.floor(livreIni/12)-1} a Si${Math.floor(livreIni/12)+1}`};
+  tap($('ppOitM'),()=>{if(livreIni>nota('C1')){livreIni-=12;pinta()}});tap($('ppOitP'),()=>{if(livreIni<nota('C5')){livreIni+=12;pinta()}});pinta()}
+function aprendi(){view='aprendi';L=null;parar();scr.classList.remove('licao','livre');scr.classList.add('semTec');setAba('aprendi');
+  const feitas=LICOES.filter(l=>PR.feitas[l.id]).length,dias=Object.keys(PR.dias).filter(k=>PR.dias[k]>=60).length,
+    min=Math.round(Object.values(PR.dias).reduce((a,b)=>a+b,0)/60);
+  let h=`<div class="ppTopo"><div class="ppCard"><span class="lab">Lições</span><b>${feitas} de ${LICOES.length}</b></div><div class="ppCard"><span class="lab">Marcos</span><b>${Object.keys(MARCOS).filter(k=>LICOES.some(l=>l.marco==k&&PR.feitas[l.id])).length} de 4</b></div>
+   <div class="ppCard"><span class="lab">Dias de prática</span><b>${dias}</b><span class="sub">${diasSeguidos()} seguidos</span></div><div class="ppCard"><span class="lab">Tempo total</span><b>${min} min</b></div></div>
+   <h3>O que já aprendi</h3>`;
+  h+=PR.log.length?`<div class="ppLog">${PR.log.map(e=>`<div class="${e.t.startsWith('★')?'ppMk':''}"><span>${dataBr(e.d)}</span>${e.t}</div>`).join('')}</div>`:'<p class="vz">Ainda vazio. Cada lição que você fechar aparece aqui, com a data.</p>';
+  h+=`<p class="rg">Uma lição fecha quando você toca 3 vezes seguidas sem errar (nos testes de notas, 10 acertos seguidos). Se travar numa semana, repita a semana: o plano anda no seu ritmo.</p>`;
+  corpo.innerHTML=h;setFaixa(nota('C4'),nota('C6'))}
+function setAba(a){scr.querySelectorAll('.ppAba').forEach(b=>b.classList.toggle('on',b.dataset.a===a))}
+scr.querySelectorAll('.ppAba').forEach(b=>tap(b,()=>{({lista,livre,aprendi})[b.dataset.a]()}));
+tap($('ppNomes'),()=>setNomes(!nomesOn));
+tap($('ppCasa'),()=>{parar();salva();show(home)});
+html($('ppCasa'),I.casa);$('ppNomes').classList.toggle('on',nomesOn);
+function abrir(){show(scr);ctx();lista()}
+return {abrir,LICOES,PR:()=>PR,R:()=>R,L:()=>L,faixa:()=>faixa};
+})();
+/* botão discreto: segurar 2,5 s */
+(()=>{const b=$('hPapai');let t=0,raf=0,ini=0;html(b,`<svg viewBox="0 0 48 48"><rect x="8" y="12" width="32" height="24" rx="3" fill="none" stroke="#263238" stroke-width="3"/><path d="M16 12v14M24 12v14M32 12v14" stroke="#263238" stroke-width="3"/></svg><i></i>`);
+  const fim=()=>{clearTimeout(t);cancelAnimationFrame(raf);b.style.setProperty('--p',0);b.classList.remove('seg')};
+  const anima=()=>{const p=Math.min(1,(performance.now()-ini)/2500);b.style.setProperty('--p',p);if(p<1)raf=requestAnimationFrame(anima)};
+  b.addEventListener('pointerdown',e=>{e.preventDefault();ini=performance.now();b.classList.add('seg');anima();t=setTimeout(()=>{fim();PP.abrir()},2500)});
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,fim));
+  b.addEventListener('contextmenu',e=>e.preventDefault());})();
 
 tap($('hLetras'),()=>{SFX.tap();show(letrasScr);escolherVoz();lGridShow()});
 tap($('lBack'),()=>{SFX.tap();if(!lView.classList.contains('hidden'))lGridShow();else{lStop();calar();show(home)}});
