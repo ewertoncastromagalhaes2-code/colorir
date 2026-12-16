@@ -52,8 +52,12 @@ button:disabled{opacity:.35}
 #piano header{display:flex;gap:12px;align-items:center}
 #mBack,#mSound{width:96px;height:80px;border-radius:24px;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.15);flex:0 0 auto}
 #mBack svg,#mSound svg{width:54px;height:54px}
-#mSongs{display:flex;gap:10px}
-.ms{width:88px;height:80px;border-radius:24px;background:#fff;padding:7px;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+#mSongBtn{width:150px;height:80px;border-radius:24px;background:#fff;box-shadow:0 0 0 6px #7E57C2,0 6px 0 6px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px}
+#mSongBtn svg{height:62px;width:62px;flex:0 0 auto}
+#mPick{position:absolute;inset:0 0 10px;z-index:5;background:rgba(179,229,252,.97);border-radius:22px;display:flex;align-items:center;justify-content:center}
+#mPick.hidden{display:none}
+#mSongs{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,2vw,22px);width:100%;max-width:1000px;padding:16px}
+.ms{aspect-ratio:1;max-height:30vh;border-radius:26px;background:#fff;padding:12%;box-shadow:0 7px 0 rgba(0,0,0,.15)}
 .ms svg{width:100%;height:100%}
 .ms.on{background:#EDE7F6;box-shadow:0 0 0 6px #7E57C2,0 6px 0 6px rgba(0,0,0,.15)}
 #mBar{height:16px;border-radius:8px;background:rgba(255,255,255,.75);overflow:hidden;flex:0 0 auto}
@@ -350,9 +354,9 @@ button:disabled{opacity:.35}
 <button id="lAvisoOk" aria-label="Entendi"></button></div></div>
 <div id="rotate" class="over"></div>
 <div id="piano" class="screen hidden">
-  <header><button id="mBack" aria-label="Voltar"></button><div id="mSongs"></div><span class="sp"></span><button id="mSound" aria-label="Som"></button></header>
+  <header><button id="mBack" aria-label="Voltar"></button><button id="mSongBtn" aria-label="Escolher música"></button><span class="sp"></span><button id="mSound" aria-label="Som"></button></header>
   <div id="mBar" class="hidden"><div id="mProg"></div></div>
-  <div id="mWrap"><div id="mKeys"></div><div id="mFx"></div></div>
+  <div id="mWrap"><div id="mKeys"></div><div id="mFx"></div><div id="mPick" class="hidden"><div id="mSongs"></div></div></div>
 </div>
 <div id="anim" class="hidden"><button id="aBack" aria-label="Voltar"></button><canvas id="aCv"></canvas><div id="aFx"></div></div>
 
@@ -2988,6 +2992,12 @@ lCv.addEventListener('pointerup',lUp);lCv.addEventListener('pointercancel',lUp);
 I.piano=`<svg viewBox="0 0 48 48"><path d="${R(4,8,40,32,5)}" fill="#fff" ${K}/>${[0,1,2,3,4,5,6].map(i=>`<path d="M${4+i*40/7} 8V40" fill="none" stroke="#263238" stroke-width="2.4"/>`).join('')}${[1,2,4,5,6].map(i=>`<path d="${R(4+i*40/7-2.6,8,5.2,18,1.5)}" fill="#263238"/>`).join('')}<path d="M38 2v9a3 3 0 1 1-2-2.8V2z" fill="#7E57C2"/></svg>`;
 I.escada=`<svg viewBox="0 0 48 48"><path d="M4 42V34H14V26H24V18H34V10H44V42Z" fill="#FFB74D" ${K}/></svg>`;
 I.estrela=`<svg viewBox="0 0 100 100"><path d="${STAR(50,53,46,20,5)}" fill="#FFD54F" stroke="#263238" stroke-width="6" stroke-linejoin="round"/></svg>`;
+I.notinhas=`<svg viewBox="0 0 48 48">${[[10,36,'#EF5350'],[24,28,'#66BB6A'],[38,20,'#42A5F5']].map(([x,y,c])=>`<path d="M${x+5} ${y}V${y-18}" fill="none" stroke="#263238" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="${x}" cy="${y}" rx="6.5" ry="5.2" fill="${c}" ${K}/>`).join('')}</svg>`;
+I.barquinho=`<svg viewBox="0 0 48 48"><path d="M24 5V30" fill="none" stroke="#263238" stroke-width="3.5" stroke-linecap="round"/><path d="M26 7L40 27H26Z" fill="#fff" ${K}/><path d="M22 11L10 27H22Z" fill="#FFCC80" ${K}/><path d="M5 30H43L36 40H12Z" fill="#E57373" ${K}/><path d="M2 45q5-4 10 0t11 0t11 0t11 0" fill="none" stroke="#42A5F5" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+I.ponte=`<svg viewBox="0 0 48 48"><path d="M4 42V24Q24 6 44 24V42H36Q36 28 24 28Q12 28 12 42Z" fill="#A1887F" ${K}/><path d="M2 22H46" fill="none" stroke="#263238" stroke-width="4" stroke-linecap="round"/><path d="M4 46q5-3 10 0t10 0t10 0t10 0" fill="none" stroke="#42A5F5" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+I.alegria=`<svg viewBox="0 0 48 48">${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return `<path d="M${24+Math.cos(a)*17} ${24+Math.sin(a)*17}L${24+Math.cos(a)*22} ${24+Math.sin(a)*22}" stroke="#F9A825" stroke-width="4" stroke-linecap="round"/>`}).join('')}<circle cx="24" cy="24" r="13" fill="#FFD54F" ${K}/><circle cx="19.5" cy="21.5" r="2" fill="#263238"/><circle cx="28.5" cy="21.5" r="2" fill="#263238"/><path d="M18 27q6 6 12 0" fill="none" stroke="#263238" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+I.ninar=`<svg viewBox="0 0 48 48"><path d="M26 5A19 19 0 1 0 43 32A15 15 0 1 1 26 5Z" fill="#FFF176" ${K}/><path d="M33 8h8l-8 9h8" fill="none" stroke="#7E57C2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+I.notaSel=`<svg viewBox="0 0 40 48"><path d="M30 4V30a7 7 0 1 1-4-6.3V10L14 13V34a7 7 0 1 1-4-6.3V8Z" fill="#7E57C2" stroke="#263238" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
 I.sino=`<svg viewBox="0 0 48 48"><path d="M24 6C15 6 12 14 12 22V30L7 36H41L36 30V22C36 14 33 6 24 6Z" fill="#FFCA28" ${K}/><circle cx="24" cy="40" r="4" fill="#E53935" ${K}/><path d="M16 9L11 4M32 9L37 4" fill="none" stroke="#43A047" stroke-width="4" stroke-linecap="round"/></svg>`;
 const pianoScr=$('piano'),mKeys=$('mKeys'),mFx=$('mFx');
 const soPers=f=>`<svg viewBox="0 0 400 300"><g fill="none" stroke="#263238" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">${svgLayers(f.L.slice(f.n||0))}</g></svg>`;
@@ -2996,9 +3006,14 @@ const TECLAS=[['#EF5350','gato'],['#FF9800','cachorro'],['#FFD600','pato'],['#66
 const MUSICAS=[
  ['livre','Tocar livre',I.piano,null],
  ['escada','Escadinha',I.escada,[0,1,2,3,4,5,6,7,7,6,5,4,3,2,1,0]],
+ ['notinhas','Três notinhas',I.notinhas,[2,1,0,2,1,0,0,0,0,0,1,1,1,1,2,1,0]],
  ['estrela','Brilha brilha estrelinha',I.estrela,[0,0,4,4,5,5,4,3,3,2,2,1,1,0,4,4,3,3,2,2,1,4,4,3,3,2,2,1,0,0,4,4,5,5,4,3,3,2,2,1,1,0]],
  ['ovelha','Ovelhinha',null,[2,1,0,1,2,2,2,1,1,1,2,4,4,2,1,0,1,2,2,2,2,1,1,2,1,0]],
- ['sino','Bate o sino',I.sino,[2,2,2,2,2,2,2,4,0,1,2,3,3,3,3,3,2,2,2,2,1,1,2,1,4,2,2,2,2,2,2,2,4,0,1,2,3,3,3,3,3,2,2,2,4,4,3,1,0]]];
+ ['sino','Bate o sino',I.sino,[2,2,2,2,2,2,2,4,0,1,2,3,3,3,3,3,2,2,2,2,1,1,2,1,4,2,2,2,2,2,2,2,4,0,1,2,3,3,3,3,3,2,2,2,4,4,3,1,0]],
+ ['barquinho','Barquinho',I.barquinho,[0,0,0,1,2,2,1,2,3,4,7,7,7,4,4,4,2,2,2,0,0,0,4,3,2,1,0]],
+ ['ponte','Ponte de Londres',I.ponte,[4,5,4,3,2,3,4,1,2,3,2,3,4,4,5,4,3,2,3,4,1,4,2,0]],
+ ['alegria','Hino da alegria',I.alegria,[2,2,3,4,4,3,2,1,0,0,1,2,2,1,1,2,2,3,4,4,3,2,1,0,0,1,2,1,0,0]],
+ ['ninar','Canção de ninar',I.ninar,[2,2,4,2,2,4,2,4,7,6,5,5,4,1,2,3,1,2,3,1,3,6,5,4,6,7,0,0,7,5,3,4,2,0,3,4,5,4,0,0,7,5,3,4,2,0,3,2,1,0]]];
 let PM={musica:null,pos:0,toques:new Map()};
 function notaPiano(i){
   if(muted)return;
@@ -3022,6 +3037,7 @@ function mGuia(){
 }
 function mEscolhe(i){
   document.querySelectorAll('.ms').forEach((b,j)=>b.classList.toggle('on',j===i));
+  $('mPick').classList.add('hidden');const ms=document.querySelectorAll('.ms')[i];html($('mSongBtn'),(ms?ms.innerHTML:'')+I.notaSel);
   PM.musica=MUSICAS[i][3];PM.pos=0;$('mBar').classList.toggle('hidden',!PM.musica);mGuia();SFX.tap();
 }
 function mNotaVoa(b){
@@ -3047,13 +3063,14 @@ mKeys.addEventListener('pointermove',e=>{if(!PM.toques.has(e.pointerId))return;
   const el=document.elementFromPoint(e.clientX,e.clientY),b=el&&el.closest&&el.closest('.mk');const ant=PM.toques.get(e.pointerId);
   if(b&&b!==ant){ant&&ant.classList.remove('baixo');PM.toques.set(e.pointerId,b);b.classList.add('baixo');mToca(b)}});
 ['pointerup','pointercancel','pointerleave'].forEach(t=>mKeys.addEventListener(t,e=>mSolta(e.pointerId)));
+tap($('mSongBtn'),()=>{SFX.tap();const pk=$('mPick');pk.classList.toggle('hidden');if(!pk.classList.contains('hidden'))mAjusta()});
+tap($('mPick'),e=>{if(e.target===$('mPick')){$('mPick').classList.add('hidden')}});
 tap($('mSongs'),e=>{const b=e.target.closest('.ms');if(b)mEscolhe(+b.dataset.m)});
 tap($('mBack'),()=>{SFX.tap();PM.toques.clear();show(home)});
 html($('mBack'),I.casa);mMontar();
-let mAjustado=false;
-function mAjusta(){if(mAjustado)return;
+function mAjusta(){
   pianoScr.querySelectorAll('.mbicho svg,.ms svg').forEach(s=>{try{const v=s.viewBox.baseVal;if(v.width!==400)return;const b=s.getBBox();if(!b.width)return;
-    const m=10,l=Math.max(b.width,b.height)+2*m;s.setAttribute('viewBox',`${b.x+b.width/2-l/2} ${b.y+b.height/2-l/2} ${l} ${l}`);mAjustado=true}catch(e){}})}
+    const m=10,l=Math.max(b.width,b.height)+2*m;s.setAttribute('viewBox',`${b.x+b.width/2-l/2} ${b.y+b.height/2-l/2} ${l} ${l}`);}catch(e){}})}
 function abrePiano(){show(pianoScr);mAjusta();mEscolhe(0)}
 renderGrid();
 
