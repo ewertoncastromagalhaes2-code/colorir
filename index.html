@@ -228,6 +228,44 @@ svg.pauta{width:100%;height:100%;max-height:100%}
 @keyframes lbchama{50%{transform:scale(1.25)}}
 @keyframes lbpula{40%{transform:translateY(-30%) scale(1.1)}70%{transform:scale(1.15,.85)}}
 
+
+#difer{flex-direction:column;gap:10px;background:#FFF3E0}
+#difer header{display:flex;gap:12px;align-items:center}
+#dfBack{width:96px;height:80px;border-radius:24px;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.15);flex:0 0 auto}
+#dfBack svg{width:54px;height:54px}
+#dfStars{display:flex;gap:4px;flex-wrap:wrap}
+#dfStars span{width:38px;height:38px;opacity:.25;filter:grayscale(1)}#dfStars span.on{opacity:1;filter:none}
+#dfStars svg{width:100%;height:100%}
+#dfInfo{display:flex;gap:8px}
+#dfInfo i{width:30px;height:30px;border-radius:50%;border:4px solid #E53935;background:#fff}
+#dfInfo i.on{background:#E53935}
+#dfWrap{flex:1;position:relative;min-height:0;display:flex}
+#dfWrap>div:not(#dfFx){flex:1;min-height:0;display:flex}
+#dfWrap>div.hidden{display:none!important}
+#dfMenu{gap:28px;align-items:center;justify-content:center;padding:10px}
+.dfMb{flex:0 1 340px;height:min(340px,90%);border-radius:36px;background:#fff;box-shadow:0 10px 0 rgba(0,0,0,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px}
+.dfMb svg{width:68%;flex:1;min-height:0}
+.dfMb b{font:800 26px system-ui;color:#5D4037}
+#dfAcha{align-items:center;justify-content:center}
+#dfPaineis{display:flex;gap:14px;width:100%;height:100%;align-items:center;justify-content:center;touch-action:none}
+.dfP{flex:1;max-width:calc((100vh - 140px)*1.333);aspect-ratio:4/3;border-radius:22px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.15);border:5px solid #fff;background:#fff}
+.dfP svg.dfCena{width:100%;height:100%;display:block}
+.dfOk{fill:none;stroke:#E53935;stroke-width:6;animation:dfin .35s ease-out}
+.dfDica{fill:rgba(255,235,59,.35);stroke:#FBC02D;stroke-width:5;animation:pulse 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes dfin{from{stroke-width:20;opacity:0}}
+#dfOdd{align-items:center;justify-content:center}
+#dfCards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;width:100%;max-width:1100px;padding:6px}
+.dfC{aspect-ratio:1;border-radius:28px;background:#fff;box-shadow:0 8px 0 rgba(0,0,0,.15);border:0;padding:10px;position:relative}
+.dfC svg{width:100%;height:100%}
+.dfC.ok{box-shadow:0 0 0 7px #43A047,0 8px 0 rgba(0,0,0,.15)}
+.dfC.mexe{animation:mexe .45s}
+#dfFx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#dfAgain{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:75px;background:#7E57C2;box-shadow:0 0 0 8px #fff,0 12px 0 8px rgba(0,0,0,.18);animation:pulse 1.1s ease-in-out infinite;z-index:3}
+#dfAgain svg{width:96px;height:96px}
+#dfAgain.hidden{display:none}
+@media (orientation:portrait){#dfPaineis{flex-direction:column}.dfP{max-width:100%;max-height:calc((100% - 14px)/2)}#dfCards{grid-template-columns:repeat(2,1fr);max-width:560px}#dfMenu{flex-direction:column}}
+@media (max-height:640px){#dfBack{height:64px;width:80px}#dfStars span{width:30px;height:30px}.dfMb b{font-size:21px}}
+
 @keyframes mexe{20%{transform:translateX(-12px) rotate(-3deg)}40%{transform:translateX(10px) rotate(3deg)}60%{transform:translateX(-7px)}80%{transform:translateX(5px)}}
 .card.menuTile{height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-width:0}
 .card.menuTile svg{width:auto;height:56%;max-width:78%}
@@ -571,6 +609,15 @@ svg.pauta{width:100%;height:100%;max-height:100%}
 <div id="labi" class="screen hidden">
   <header><button id="lbBack" aria-label="Voltar"></button><div id="lbStars"></div><span class="sp"></span></header>
   <div id="lbWrap"><div id="lbBoard"><svg></svg></div><div id="lbFx"></div><button id="lbAgain" class="hidden" aria-label="Jogar de novo"></button></div>
+</div>
+<div id="difer" class="screen hidden">
+  <header><button id="dfBack" aria-label="Voltar"></button><div id="dfStars"></div><span class="sp"></span><div id="dfInfo"></div></header>
+  <div id="dfWrap">
+    <div id="dfMenu"><button id="dfMAcha" class="dfMb"></button><button id="dfMOdd" class="dfMb"></button></div>
+    <div id="dfAcha" class="hidden"><div id="dfPaineis"><div id="dfL" class="dfP"></div><div id="dfR" class="dfP"></div></div></div>
+    <div id="dfOdd" class="hidden"><div id="dfCards"></div></div>
+    <div id="dfFx"></div><button id="dfAgain" class="hidden" aria-label="Jogar de novo"></button>
+  </div>
 </div>
 <div id="anim" class="hidden"><button id="aBack" aria-label="Voltar"></button><canvas id="aCv"></canvas><div id="aFx"></div></div>
 
@@ -1781,7 +1828,7 @@ const CATS=[['animais','Animais','gato'],['veiculos','Veículos','carro'],['mons
   ['folclore','Folclore','saci'],['contos','Contos de fada','chapeuzinho'],['sitio','Sítio','emilia'],['ovelhinha','Ovelhinha','ovelha']];
 const MENU=[['desenhos','Desenhos','pincel','#C8E6C9'],['quebra','Quebra-cabeça','quebra','#FFF59D'],['pontos','Ligar os pontos','pontos','#FFE0B2'],
   ['letras','Letras e números','letras','#E1BEE7'],['musica','Música','piano','#B3E5FC'],['jogos','Jogos','jogos','#C5CAE9'],['galeria','Galeria','galeria','#FFCCBC']];
-const JOGOS=[['memoria','Jogo da memória','memoria','#C5CAE9'],['sombras','Sombras','sombras','#FFE082'],['sons','Sons dos bichos','sons','#FFCCBC'],['labirinto','Labirinto','labirinto','#DCEDC8']];
+const JOGOS=[['memoria','Jogo da memória','memoria','#C5CAE9'],['sombras','Sombras','sombras','#FFE082'],['sons','Sons dos bichos','sons','#FFCCBC'],['labirinto','Labirinto','labirinto','#DCEDC8'],['diferente','Diferenças','diferente','#FFE0B2']];
 function renderGrid(){
   $('grid').classList.toggle('menu',!cat||cat==='jogos');$('grid').classList.toggle('jogosMenu',cat==='jogos');$('hDraw').style.visibility=cat?'':'hidden';
   if(!cat||cat==='jogos'){
@@ -1814,7 +1861,7 @@ function setTool(t){
 /* =========================================================
    8. NAVEGAÇÃO ENTRE TELAS
    ========================================================= */
-function show(el){[home,editor,gallery,puzzle,dotsScr,letrasScr,document.getElementById('piano'),document.getElementById('memo'),document.getElementById('sombras'),document.getElementById('sons'),document.getElementById('papai'),document.getElementById('labi')].forEach(s=>s.classList.toggle('hidden',s!==el))}
+function show(el){[home,editor,gallery,puzzle,dotsScr,letrasScr,document.getElementById('piano'),document.getElementById('memo'),document.getElementById('sombras'),document.getElementById('sons'),document.getElementById('papai'),document.getElementById('labi'),document.getElementById('difer')].forEach(s=>s.classList.toggle('hidden',s!==el))}
 const figKey=()=>figure?figure.id:'livre';
 function openEditor(f){
   figure=f;show(editor);$('bAnim').style.display=f?'':'none';
@@ -2378,7 +2425,7 @@ tap($('bAnim'),()=>{SFX.tap();animStart()});
 tap($('aBack'),()=>{SFX.tap();animStop()});
 
 tap($('grid'),e=>{const b=e.target.closest('.card');if(!b)return;SFX.tap();
-  if(b.dataset.menu){const m=b.dataset.menu;if(m==='desenhos'){cat='desenhos';renderGrid()}else if(m==='jogos'){SFX.tap();cat='jogos';renderGrid()}else if(m==='labirinto')abreLabirinto();else if(m==='musica')abrePiano();else if(m==='memoria')abreMemo();else if(m==='sombras')abreSombras();else if(m==='sons')abreSons();else $({quebra:'hPuzzle',pontos:'hDots',letras:'hLetras',galeria:'hGallery'}[m]).click();return}
+  if(b.dataset.menu){const m=b.dataset.menu;if(m==='desenhos'){cat='desenhos';renderGrid()}else if(m==='jogos'){SFX.tap();cat='jogos';renderGrid()}else if(m==='labirinto')abreLabirinto();else if(m==='diferente')abreDiferencas();else if(m==='musica')abrePiano();else if(m==='memoria')abreMemo();else if(m==='sombras')abreSombras();else if(m==='sons')abreSons();else $({quebra:'hPuzzle',pontos:'hDots',letras:'hLetras',galeria:'hGallery'}[m]).click();return}
   if(b.dataset.c){cat=b.dataset.c;renderGrid();return}
   if(b.classList.contains('back')){cat=cat==='desenhos'?null:'desenhos';renderGrid();return}
  const i=+b.dataset.f;openEditor(i<0?null:FIGS[i])});
@@ -3877,6 +3924,94 @@ html($('lbBack'),I.casa);html($('lbAgain'),I.deNovo);
 addEventListener('resize',()=>{if(!labScr.classList.contains('hidden'))lbDesenha()});
 function abreLabirinto(){show(labScr);requestAnimationFrame(()=>lbFase(Math.min(lbFeitas,LB_FASES.length-1)))}
 I.jogos=`<svg viewBox="0 0 48 48"><g transform="rotate(-12 15 26)"><path d="${R(3,14,22,22,5)}" fill="#fff" ${K}/>${[[9,20],[19,30],[14,25]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="#263238"/>`).join('')}</g><g transform="rotate(10 33 22)"><path d="${R(22,10,22,22,5)}" fill="#EF5350" ${K}/>${[[28,16],[38,16],[28,26],[38,26]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="#fff"/>`).join('')}</g><path d="${STAR(36,40,6,2.6,5)}" fill="#FFD54F" ${K}/></svg>`;
+
+/* ===== Diferenças: "Ache as diferenças" e "Qual não combina?" (5 a 7 anos) ===== */
+I.diferente=`<svg viewBox="0 0 48 48"><path d="${R(2,9,21,28,4)}" fill="#E3F2FD" ${K}/><path d="${R(25,9,21,28,4)}" fill="#E3F2FD" ${K}/><circle cx="12" cy="20" r="5" fill="#FFCA28"/><circle cx="35" cy="20" r="5" fill="#EF5350"/><path d="M5 31h15M28 31h15" stroke="#66BB6A" stroke-width="3" stroke-linecap="round"/><circle cx="35" cy="20" r="8.5" fill="none" stroke="#E53935" stroke-width="2.6"/></svg>`;
+I.dfAcha=`<svg viewBox="0 0 48 48"><path d="${R(2,8,21,30,4)}" fill="#E3F2FD" ${K}/><path d="${R(25,8,21,30,4)}" fill="#E3F2FD" ${K}/><path d="M2 30h21M25 30h21" stroke="#66BB6A" stroke-width="5"/><path d="${STAR(12,19,8,3.6,5)}" fill="#FFCA28" ${K}/><path d="${STAR(35,19,8,3.6,5)}" fill="#42A5F5" ${K}/><circle cx="35" cy="19" r="9" fill="none" stroke="#E53935" stroke-width="2.8"/></svg>`;
+I.dfOdd=`<svg viewBox="0 0 48 48">${[[4,6,'#EF5350'],[26,6,'#EF5350'],[4,26,'#EF5350'],[26,26,'#42A5F5']].map(([x,y,c])=>`<path d="${R(x,y,18,16,4)}" fill="#fff" ${K}/><circle cx="${x+9}" cy="${y+8}" r="5" fill="${c}" stroke="#263238" stroke-width="2"/>`).join('')}<circle cx="35" cy="34" r="11" fill="none" stroke="#43A047" stroke-width="3"/></svg>`;
+const dfScr=$('difer');
+const DF_CORES=[['#EF5350','vermelhos'],['#42A5F5','azuis'],['#66BB6A','verdes'],['#FFCA28','amarelos'],['#AB47BC','roxos'],['#EC407A','cor-de-rosa']];
+const DF_ANIM=['cachorro','gato','leao','elefante','girafa','macaco','peixe','tartaruga','borboleta','coruja','cavalo','vaca','pinguim','coelho','urso','panda','porco','pato','sapo','raposa','baleia','polvo'];
+const DF_VEIC=['carro','caminhao','onibus','trator','moto','aviao','helicoptero','barco','trem','foguete','bombeiro','ambulancia'];
+const DF_AGUA=['peixe','baleia','polvo'],DF_TERRA=['cachorro','gato','leao','elefante','girafa','macaco','cavalo','vaca','coelho','urso','panda','porco','raposa'];
+const DF_VOA=['coruja','borboleta','pato'],DF_CEU=['aviao','helicoptero','foguete'],DF_RUA=['carro','caminhao','onibus','moto','ambulancia','bombeiro','trator'];
+const dfFig=(id,cor,extra='')=>{const f=figPorId(id);let s=svgLayers(f.L.slice(f.n||0));if(cor)s=s.replace(/fill="#fff"/g,`fill="${cor}"`);
+  return `<g fill="none" stroke="#263238" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" ${extra}>${s}</g>`};
+const sorteia=a=>a[(Math.random()*a.length)|0];
+let DF={modo:'menu'};
+function dfNivel(m){DF.modo=m;['dfMenu','dfAcha','dfOdd'].forEach(id=>$(id).classList.toggle('hidden',id!==({menu:'dfMenu',acha:'dfAcha',odd:'dfOdd'})[m]));
+  $('dfStars').style.visibility=m==='menu'?'hidden':'';$('dfInfo').style.display=m==='acha'?'':'none';$('dfAgain').classList.add('hidden');clearTimeout(DF.dica)}
+function dfEstrelas(n,feitas){$('dfStars').innerHTML=Array.from({length:n},(_,i)=>`<span class="${i<feitas?'on':''}">${I.estrela}</span>`).join('')}
+function dfFesta(){const q=$('dfFx').getBoundingClientRect();SFX.save();for(let k=0;k<4;k++)setTimeout(()=>burst(q.width*(.2+.2*k),q.height*.4,null,$('dfFx'),16),k*160);setTimeout(()=>$('dfAgain').classList.remove('hidden'),500)}
+const dfFala=t=>{if(fala.ok)falar([t])};
+
+/* ---------- Ache as diferenças ---------- */
+const DF_FASES=[{o:4,d:3},{o:5,d:3},{o:6,d:4},{o:6,d:4},{o:7,d:5},{o:8,d:5}];
+let dfAchaFeitas=ls.get('difer.acha',0);
+function dfCena(){const nf=DF_FASES[DF.f],cols=nf.o<=4?2:nf.o<=6?3:4,rows=2,slots=[];
+  for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)slots.push([c,r]);
+  const sl=embaralha(slots).slice(0,nf.o),cw=400/cols,ch=170/rows,ids=embaralha([...DF_ANIM,...DF_VEIC]).slice(0,nf.o+2);
+  const obj=sl.map(([c,r],i)=>{const w=Math.min(cw,ch*1.33)*.82,h=w*.75;return {id:ids[i],cor:sorteia(DF_CORES)[0],x:c*cw+(cw-w)/2+(Math.random()-.5)*cw*.12,y:118+r*ch+(ch-h)/2,w,h}});
+  // diferenças: some (some do lado direito), cor (outra cor), troca (outro bicho/veículo), pequeno (fica menor)
+  const tipos=['cor','some','troca','pequeno'],dif=embaralha(obj.map((_,i)=>i)).slice(0,nf.d).map((i,k)=>({i,t:k<2?tipos[k]:sorteia(tipos)}));
+  DF.obj=obj;DF.dif=dif.map(d=>{const o=obj[d.i];if(d.t==='cor'){let c;do c=sorteia(DF_CORES)[0];while(c===o.cor);d.cor=c}if(d.t==='troca')d.id=ids[nf.o+(d.i%2)];return d});
+  DF.dif.forEach(d=>d.ok=false)}
+function dfPainel(lado){const sol=lado&&DF.dif.some(d=>d.t==='solcor');let s=`<svg viewBox="0 0 400 300" class="dfCena"><rect width="400" height="300" fill="#B3E5FC"/><path d="M0 200Q100 170 200 195T400 185V300H0z" fill="#AED581"/>
+   <circle cx="350" cy="48" r="26" fill="#FFD54F"/><path d="M60 60a16 16 0 0 1 30-8a14 14 0 0 1 24 10a10 10 0 0 1-4 18H62a12 12 0 0 1-2-20z" fill="#fff"/>`;
+  DF.obj.forEach((o,i)=>{const d=lado?DF.dif.find(x=>x.i===i):null;if(d&&d.t==='some')return;
+    let {x,y,w,h}=o,id=o.id,cor=o.cor;if(d&&d.t==='cor')cor=d.cor;if(d&&d.t==='troca')id=d.id;if(d&&d.t==='pequeno'){x+=w*.22;y+=h*.3;w*=.56;h*=.56}
+    s+=`<svg data-corta x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 400 300" overflow="visible">${dfFig(id,cor)}</svg>`});
+  return s+`<g class="dfMarcas"></g></svg>`}
+function dfAchaFase(f){DF.f=f;dfNivel('acha');dfCena();$('dfL').innerHTML=dfPainel(0);$('dfR').innerHTML=dfPainel(1);cortaSvgs(dfScr);
+  $('dfInfo').innerHTML=DF.dif.map(()=>'<i></i>').join('');dfEstrelas(DF_FASES.length,dfAchaFeitas);
+  dfFala(f===0?'Ache as diferenças entre os dois desenhos!':`Ache ${DF.dif.length} diferenças!`);dfDica()}
+function dfDica(){clearTimeout(DF.dica);DF.dica=setTimeout(()=>{if(DF.modo!=='acha')return;const d=DF.dif.find(x=>!x.ok);if(!d)return;
+  const o=DF.obj[d.i];[$('dfL'),$('dfR')].forEach(p=>{const g=p.querySelector('.dfMarcas');g.insertAdjacentHTML('beforeend',`<circle class="dfDica" cx="${o.x+o.w/2}" cy="${o.y+o.h/2}" r="${Math.max(o.w,o.h)*.62}"/>`);
+    setTimeout(()=>g.querySelector('.dfDica')&&g.querySelector('.dfDica').remove(),2400)});dfDica()},22000)}
+function dfToqueAcha(e){const sv=e.target.closest('svg.dfCena');if(!sv||DF.trava)return;const r=sv.getBoundingClientRect(),
+    sx=(e.clientX-r.left)/r.width*400,sy=(e.clientY-r.top)/r.height*300;
+  const d=DF.dif.find(d=>{if(d.ok)return false;const o=DF.obj[d.i],m=14;return sx>=o.x-m&&sx<=o.x+o.w+m&&sy>=o.y-m&&sy<=o.y+o.h+m});
+  if(!d){hmm();return}
+  d.ok=true;viva();const o=DF.obj[d.i];
+  [$('dfL'),$('dfR')].forEach(p=>p.querySelector('.dfMarcas').insertAdjacentHTML('beforeend',`<circle class="dfOk" cx="${o.x+o.w/2}" cy="${o.y+o.h/2}" r="${Math.max(o.w,o.h)*.6}"/>`));
+  const n=DF.dif.filter(x=>x.ok).length;$('dfInfo').querySelectorAll('i').forEach((el,k)=>el.classList.toggle('on',k<n));
+  const q=$('dfFx').getBoundingClientRect();burst(e.clientX-q.left,e.clientY-q.top,null,$('dfFx'),10);dfDica();
+  if(n===DF.dif.length){DF.trava=true;if(dfAchaFeitas<=DF.f){dfAchaFeitas=DF.f+1;ls.set('difer.acha',dfAchaFeitas)}dfEstrelas(DF_FASES.length,dfAchaFeitas);
+    dfFala(sorteia(['Achou todas! Muito bem!','Que olho bom!','Parabéns, achou tudo!']));clearTimeout(DF.dica);
+    setTimeout(()=>{DF.trava=false;if(DF.modo!=='acha')return;if(DF.f+1<DF_FASES.length)dfAchaFase(DF.f+1);else dfFesta()},2600)}}
+$('dfPaineis').addEventListener('pointerdown',e=>{e.preventDefault();dfToqueAcha(e)});
+
+/* ---------- Qual não combina? ---------- */
+function dfRodadaOdd(r){ // dificuldade sobe com a rodada
+  const tipo=r<2?'igual':r<4?'cat':r<6?'cor':sorteia(r<8?['agua','terra','voa']:['ceu','rua','agua','voa']);
+  const tres=(a)=>embaralha(a).slice(0,3),cor1=sorteia(DF_CORES);let itens,fora,explica;
+  const pastel=sorteia(PASTEIS);
+  if(tipo==='igual'){const a=sorteia(DF_ANIM.concat(DF_VEIC));const b=sorteia((DF_ANIM.includes(a)?DF_ANIM:DF_VEIC).filter(x=>x!==a));
+    itens=[a,a,a].map(id=>({id,cor:pastel}));fora={id:b,cor:pastel};explica='Isso! Esse é diferente dos outros.'}
+  else if(tipo==='cat'){const an=Math.random()<.5;itens=tres(an?DF_ANIM:DF_VEIC).map(id=>({id,cor:pastel}));fora={id:sorteia(an?DF_VEIC:DF_ANIM),cor:pastel};
+    explica=an?'Isso! Os outros são animais.':'Isso! Os outros são veículos.'}
+  else if(tipo==='cor'){let c2;do c2=sorteia(DF_CORES);while(c2===cor1);const ids=embaralha(DF_ANIM).slice(0,4);
+    itens=ids.slice(0,3).map(id=>({id,cor:cor1[0]}));fora={id:ids[3],cor:c2[0]};explica=`Isso! Os outros são ${cor1[1]}.`}
+  else{const G={agua:[DF_AGUA,DF_TERRA,'Isso! Os outros vivem na água.'],terra:[DF_TERRA,DF_AGUA,'Isso! Esse vive na água, os outros não.'],
+      voa:[DF_VOA,DF_TERRA,'Isso! Os outros voam.'],ceu:[DF_CEU,DF_RUA,'Isso! Os outros voam no céu.'],rua:[DF_RUA,DF_CEU,'Isso! Esse voa, os outros andam na rua.']}[tipo];
+    itens=tres(G[0]).map(id=>({id,cor:pastel}));fora={id:sorteia(G[1]),cor:pastel};explica=G[2]}
+  const todos=embaralha([...itens.map(x=>({...x,fora:0})),{...fora,fora:1}]);DF.explica=explica;DF.trava=false;
+  $('dfCards').innerHTML=todos.map((x,i)=>`<button class="dfC" data-f="${x.fora}" aria-label="figura ${i+1}"><svg data-corta viewBox="0 0 400 300">${dfFig(x.id,x.cor)}</svg></button>`).join('');
+  cortaSvgs(dfScr);dfEstrelas(10,DF.r)}
+function dfOddNovo(){DF.r=0;dfNivel('odd');dfRodadaOdd(0);dfFala('Qual não combina com os outros?')}
+tap($('dfCards'),e=>{const b=e.target.closest('.dfC');if(!b||DF.trava)return;
+  if(b.dataset.f==='1'){DF.trava=true;viva();b.classList.add('ok');const q=$('dfFx').getBoundingClientRect(),r=b.getBoundingClientRect();
+    burst(r.left-q.left+r.width/2,r.top-q.top+r.height/2,null,$('dfFx'),16);dfFala(DF.explica);DF.r++;dfEstrelas(10,DF.r);
+    if(DF.r>=10)setTimeout(dfFesta,900);else setTimeout(()=>{if(DF.modo==='odd')dfRodadaOdd(DF.r)},2600)}
+  else{hmm();b.classList.remove('mexe');void b.offsetWidth;b.classList.add('mexe')}});
+
+tap($('dfMAcha'),()=>{SFX.tap();dfAchaFase(Math.min(dfAchaFeitas,DF_FASES.length-1))});
+tap($('dfMOdd'),()=>{SFX.tap();dfOddNovo()});
+tap($('dfAgain'),()=>{SFX.tap();if(DF.modo==='acha')dfAchaFase(0);else dfOddNovo()});
+tap($('dfBack'),()=>{SFX.tap();calar();if(DF.modo==='menu')show(home);else dfNivel('menu')});
+html($('dfBack'),I.casa);html($('dfAgain'),I.deNovo);
+html($('dfMAcha'),I.dfAcha+'<b>Ache as diferenças</b>');html($('dfMOdd'),I.dfOdd+'<b>Qual não combina?</b>');
+function abreDiferencas(){show(dfScr);dfNivel('menu')}
 
 if(!cat)renderGrid();
 tap($('hLetras'),()=>{SFX.tap();show(letrasScr);escolherVoz();lGridShow()});
