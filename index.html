@@ -54,8 +54,14 @@ button:disabled{opacity:.35}
 #mBack svg,#mSound svg{width:54px;height:54px}
 #mSongBtn{width:150px;height:80px;border-radius:24px;background:#fff;box-shadow:0 0 0 6px #7E57C2,0 6px 0 6px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px}
 #mSongBtn svg{height:62px;width:62px;flex:0 0 auto}
-#mPick{position:absolute;inset:0 0 10px;z-index:5;background:rgba(179,229,252,.97);border-radius:22px;display:flex;align-items:center;justify-content:center}
+#mPick{position:absolute;inset:0 0 -14px;z-index:5;background:rgba(179,229,252,.97);border-radius:22px;display:flex;align-items:center;justify-content:center}
 #mPick.hidden{display:none}
+#mMenu{position:absolute;inset:0 0 -14px;z-index:6;background:#B3E5FC;display:flex;align-items:center;justify-content:center;gap:clamp(20px,5vw,60px)}
+#mMenu.hidden{display:none}
+.mmb{width:min(40vw,400px);height:min(62vh,420px);border-radius:36px;background:#fff;box-shadow:0 10px 0 rgba(0,0,0,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.mmb svg{width:62%;height:auto;max-height:68%}
+.mmb b{font-size:clamp(22px,3vw,34px);font-weight:800;color:#37474F}
+#mLivre{background:#FFF9C4}#mLista{background:#E1BEE7}
 #mSongs{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,2vw,22px);width:100%;max-width:1000px;padding:16px}
 .ms{aspect-ratio:1;max-height:30vh;border-radius:26px;background:#fff;padding:12%;box-shadow:0 7px 0 rgba(0,0,0,.15)}
 .ms svg{width:100%;height:100%}
@@ -356,7 +362,7 @@ button:disabled{opacity:.35}
 <div id="piano" class="screen hidden">
   <header><button id="mBack" aria-label="Voltar"></button><button id="mSongBtn" aria-label="Escolher música"></button><span class="sp"></span><button id="mSound" aria-label="Som"></button></header>
   <div id="mBar" class="hidden"><div id="mProg"></div></div>
-  <div id="mWrap"><div id="mKeys"></div><div id="mFx"></div><div id="mPick" class="hidden"><div id="mSongs"></div></div></div>
+  <div id="mWrap"><div id="mKeys"></div><div id="mFx"></div><div id="mPick" class="hidden"><div id="mSongs"></div></div><div id="mMenu" class="hidden"><button id="mLivre" class="mmb" aria-label="Piano livre"></button><button id="mLista" class="mmb" aria-label="Escolher música"></button></div></div>
 </div>
 <div id="anim" class="hidden"><button id="aBack" aria-label="Voltar"></button><canvas id="aCv"></canvas><div id="aFx"></div></div>
 
@@ -3028,7 +3034,7 @@ function notaPiano(i){
 }
 function mMontar(){
   mKeys.innerHTML=TECLAS.map(([c,id],i)=>`<button class="mk" data-k="${i}" aria-label="nota ${i+1}" style="--kc:${c}"><span class="mbicho">${soPers(FIGS.find(f=>f.id===id))}</span></button>`).join('');
-  $('mSongs').innerHTML=MUSICAS.map(([id,nome,ic],i)=>`<button class="ms${i===0?' on':''}" data-m="${i}" aria-label="${nome}">${ic||soPers(FIGS.find(f=>f.id==='ovelha'))}</button>`).join('');
+  $('mSongs').innerHTML=MUSICAS.map(([id,nome,ic],i)=>i===0?'':`<button class="ms${i===0?' on':''}" data-m="${i}" aria-label="${nome}">${ic||soPers(FIGS.find(f=>f.id==='ovelha'))}</button>`).join('');
 }
 function mGuia(){
   mKeys.querySelectorAll('.mk').forEach(b=>b.classList.remove('guia'));
@@ -3036,8 +3042,8 @@ function mGuia(){
   if(m&&PM.pos<m.length)mKeys.children[m[PM.pos]].classList.add('guia');
 }
 function mEscolhe(i){
-  document.querySelectorAll('.ms').forEach((b,j)=>b.classList.toggle('on',j===i));
-  $('mPick').classList.add('hidden');const ms=document.querySelectorAll('.ms')[i];html($('mSongBtn'),(ms?ms.innerHTML:'')+I.notaSel);
+  document.querySelectorAll('.ms').forEach(b=>b.classList.toggle('on',+b.dataset.m===i));
+  $('mPick').classList.add('hidden');const ms=document.querySelector(`.ms[data-m="${i}"]`);html($('mSongBtn'),(ms?ms.innerHTML:I.piano)+I.notaSel);
   PM.musica=MUSICAS[i][3];PM.pos=0;$('mBar').classList.toggle('hidden',!PM.musica);mGuia();SFX.tap();
 }
 function mNotaVoa(b){
@@ -3063,15 +3069,21 @@ mKeys.addEventListener('pointermove',e=>{if(!PM.toques.has(e.pointerId))return;
   const el=document.elementFromPoint(e.clientX,e.clientY),b=el&&el.closest&&el.closest('.mk');const ant=PM.toques.get(e.pointerId);
   if(b&&b!==ant){ant&&ant.classList.remove('baixo');PM.toques.set(e.pointerId,b);b.classList.add('baixo');mToca(b)}});
 ['pointerup','pointercancel','pointerleave'].forEach(t=>mKeys.addEventListener(t,e=>mSolta(e.pointerId)));
-tap($('mSongBtn'),()=>{SFX.tap();const pk=$('mPick');pk.classList.toggle('hidden');if(!pk.classList.contains('hidden'))mAjusta()});
-tap($('mPick'),e=>{if(e.target===$('mPick')){$('mPick').classList.add('hidden')}});
-tap($('mSongs'),e=>{const b=e.target.closest('.ms');if(b)mEscolhe(+b.dataset.m)});
-tap($('mBack'),()=>{SFX.tap();PM.toques.clear();show(home)});
-html($('mBack'),I.casa);mMontar();
+tap($('mSongBtn'),()=>{SFX.tap();mNivel('lista')});
+tap($('mSongs'),e=>{const b=e.target.closest('.ms');if(b){mEscolhe(+b.dataset.m);mNivel('piano')}});
+I.notas3=`<svg viewBox="0 0 48 48"><path d="${R(3,5,42,38,8)}" fill="#fff" ${K}/>${[[13,13,'#FFD54F'],[24,13,'#EF5350'],[35,13,'#66BB6A'],[13,29,'#42A5F5'],[24,29,'#FF8A65'],[35,29,'#BA68C8']].map(([x,y,c])=>`<path d="${R(x-5,y-5,10,10,3)}" fill="${c}" stroke="#263238" stroke-width="2"/>`).join('')}</svg>`;
+html($('mLivre'),I.piano+'<b>Piano livre</b>');html($('mLista'),I.notinhas+'<b>Escolher música</b>');
+function mNivel(n){$('mMenu').classList.toggle('hidden',n!=='menu');$('mPick').classList.toggle('hidden',n!=='lista');
+  const top=n==='piano';$('mSongBtn').style.visibility=top?'':'hidden';if(!top)$('mBar').classList.add('hidden');else $('mBar').classList.toggle('hidden',!PM.musica);
+  PM.nivel=n;if(n==='lista')mAjusta()}
+tap($('mLivre'),()=>{mEscolhe(0);mNivel('piano')});
+tap($('mLista'),()=>{SFX.tap();mNivel('lista')});
+tap($('mBack'),()=>{SFX.tap();PM.toques.clear();if(PM.nivel==='menu')show(home);else mNivel('menu')});
+html($('mBack'),I.voltar);mMontar();
 function mAjusta(){
   pianoScr.querySelectorAll('.mbicho svg,.ms svg').forEach(s=>{try{const v=s.viewBox.baseVal;if(v.width!==400)return;const b=s.getBBox();if(!b.width)return;
     const m=10,l=Math.max(b.width,b.height)+2*m;s.setAttribute('viewBox',`${b.x+b.width/2-l/2} ${b.y+b.height/2-l/2} ${l} ${l}`);}catch(e){}})}
-function abrePiano(){show(pianoScr);mAjusta();mEscolhe(0)}
+function abrePiano(){show(pianoScr);mAjusta();PM.musica=null;mNivel('menu')}
 renderGrid();
 
 tap($('hLetras'),()=>{SFX.tap();show(letrasScr);escolherVoz();lGridShow()});
