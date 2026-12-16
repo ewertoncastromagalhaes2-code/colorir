@@ -1,7 +1,7 @@
 // Guarda o app no tablet para funcionar sem internet.
 // Quando houver internet, busca a versão nova em segundo plano;
 // ela aparece na próxima vez que o app for aberto.
-const CACHE='colorir-3a6a2c97b8';
+const CACHE='colorir-a052353ae0';
 const ARQS=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ARQS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

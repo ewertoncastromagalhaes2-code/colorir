@@ -102,10 +102,10 @@ button:disabled{opacity:.35}
 .so.ok{box-shadow:0 0 0 7px #43A047,0 8px 0 7px rgba(0,0,0,.15)}
 .so.mexe{animation:mexe .45s}
 
-#hPapai{position:absolute;left:14px;top:14px;width:38px;height:38px;border-radius:10px;background:rgba(255,255,255,.55);border:0;padding:5px;opacity:.38;z-index:2;touch-action:none;-webkit-user-select:none;user-select:none}
+#home header #hPapai{position:relative;flex:0 0 auto;margin-right:18px;width:38px;height:38px;min-width:0;box-shadow:none;border-radius:10px;background:rgba(255,255,255,.55);border:0;padding:5px;opacity:.38;z-index:2;touch-action:none;-webkit-user-select:none;user-select:none}
 #hPapai svg{width:100%;height:100%;pointer-events:none}
 #hPapai i{position:absolute;inset:-4px;border-radius:13px;pointer-events:none;background:conic-gradient(#F4511E calc(var(--p,0)*360deg),transparent 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px))}
-#hPapai.seg{opacity:1}
+#home header #hPapai.seg{opacity:1}
 #papai{flex-direction:column;padding:0;background:#F5F1EA;color:#263238;font-family:system-ui,sans-serif;gap:0}
 #papai .ppBar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#37474F;color:#fff;flex:0 0 auto}
 #ppCasa{width:48px;height:48px;border-radius:14px;background:#fff;border:0;padding:6px;flex:0 0 auto}
@@ -202,6 +202,31 @@ svg.pauta{width:100%;height:100%;max-height:100%}
 #papai p.vz,#papai p.rg{font-size:14px;color:#607D8B}
 @media (max-height:640px){#papai .ppBar{padding:4px 10px}#ppCasa{width:40px;height:40px;border-radius:12px}.ppAba,#papai .pb{padding:7px 11px;font-size:14px}#papai.licao #ppTeclado{flex-basis:34%}.ppHead .tt span{font-size:12px}#ppCorpo{padding:6px 12px}#ppArea .pc{font-size:11px}}
 @media (max-height:560px){.ppTit{display:none}#papai.livre #ppTeclado{flex-basis:auto}}
+
+
+#grid.menu.jogosMenu{grid-template-columns:repeat(3,1fr)}
+#labi{flex-direction:column;gap:10px;background:#AED581}
+#labi header{display:flex;gap:12px;align-items:center}
+#lbBack{width:96px;height:80px;border-radius:24px;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.15);flex:0 0 auto}
+#lbBack svg{width:54px;height:54px}
+#lbStars{display:flex;gap:6px;flex-wrap:wrap}
+.lbF{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.55);border:0;padding:4px;font:800 20px system-ui;color:#558B2F}
+.lbF.on{background:#fff}.lbF svg{width:100%;height:100%}
+.lbF.at{box-shadow:0 0 0 4px #33691E}
+#lbWrap{flex:1;position:relative;min-height:0}
+#lbBoard{position:absolute;inset:0;touch-action:none;-webkit-user-select:none;user-select:none}
+#lbBoard svg{width:100%;height:100%;display:block}
+#lbFx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#lbAgain{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:75px;background:#7E57C2;box-shadow:0 0 0 8px #fff,0 12px 0 8px rgba(0,0,0,.18);animation:pulse 1.1s ease-in-out infinite;z-index:3}
+#lbAgain svg{width:96px;height:96px}
+#lbAgain.hidden{display:none}
+.bolota{transform-box:fill-box;transform-origin:50% 60%}
+.bolota.treme{animation:lbtreme .35s}
+.bolota.chama{animation:lbchama .6s 2}
+.bolota.pula{animation:lbpula .7s ease-out}
+@keyframes lbtreme{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+@keyframes lbchama{50%{transform:scale(1.25)}}
+@keyframes lbpula{40%{transform:translateY(-30%) scale(1.1)}70%{transform:scale(1.15,.85)}}
 
 @keyframes mexe{20%{transform:translateX(-12px) rotate(-3deg)}40%{transform:translateX(10px) rotate(3deg)}60%{transform:translateX(-7px)}80%{transform:translateX(5px)}}
 .card.menuTile{height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-width:0}
@@ -403,10 +428,10 @@ svg.pauta{width:100%;height:100%;max-height:100%}
     <button id="hDots" aria-label="Ligar os pontos"></button>
     <button id="hLetras" aria-label="Letras e números"></button>
     <button id="hGallery" aria-label="Galeria"></button>
+    <button id="hPapai" aria-label="Piano do papai (segure)"></button>
     <button id="hSound" aria-label="Som"></button>
     <button id="hFull" class="hold" aria-label="Tela cheia"></button>
   </header>
-  <button id="hPapai" aria-label="Piano do papai (segure)"></button>
   <div id="grid"></div>
 </div>
 
@@ -542,6 +567,10 @@ svg.pauta{width:100%;height:100%;max-height:100%}
     <span class="sp"></span><button id="ppNomes" class="pb">Dó Ré Mi</button></div>
   <div id="ppCorpo"></div>
   <div id="ppTeclado"></div>
+</div>
+<div id="labi" class="screen hidden">
+  <header><button id="lbBack" aria-label="Voltar"></button><div id="lbStars"></div><span class="sp"></span></header>
+  <div id="lbWrap"><div id="lbBoard"><svg></svg></div><div id="lbFx"></div><button id="lbAgain" class="hidden" aria-label="Jogar de novo"></button></div>
 </div>
 <div id="anim" class="hidden"><button id="aBack" aria-label="Voltar"></button><canvas id="aCv"></canvas><div id="aFx"></div></div>
 
@@ -1751,11 +1780,12 @@ const thumb=f=>`<svg viewBox="0 0 400 300"><g fill="none" stroke="#263238" strok
 const CATS=[['animais','Animais','gato'],['veiculos','Veículos','carro'],['monstros','Monstrinhos','dragaozinho'],
   ['folclore','Folclore','saci'],['contos','Contos de fada','chapeuzinho'],['sitio','Sítio','emilia'],['ovelhinha','Ovelhinha','ovelha']];
 const MENU=[['desenhos','Desenhos','pincel','#C8E6C9'],['quebra','Quebra-cabeça','quebra','#FFF59D'],['pontos','Ligar os pontos','pontos','#FFE0B2'],
-  ['letras','Letras e números','letras','#E1BEE7'],['musica','Música','piano','#B3E5FC'],['memoria','Jogo da memória','memoria','#C5CAE9'],['sombras','Sombras','sombras','#FFE082'],['sons','Sons dos bichos','sons','#FFCCBC'],['galeria','Galeria','galeria','#FFCCBC']];
+  ['letras','Letras e números','letras','#E1BEE7'],['musica','Música','piano','#B3E5FC'],['jogos','Jogos','jogos','#C5CAE9'],['galeria','Galeria','galeria','#FFCCBC']];
+const JOGOS=[['memoria','Jogo da memória','memoria','#C5CAE9'],['sombras','Sombras','sombras','#FFE082'],['sons','Sons dos bichos','sons','#FFCCBC'],['labirinto','Labirinto','labirinto','#DCEDC8']];
 function renderGrid(){
-  $('grid').classList.toggle('menu',!cat);$('hDraw').style.visibility=cat?'':'hidden';
-  if(!cat){
-    $('grid').innerHTML=MENU.map(([id,nome,ic,bg])=>`<button class="card menuTile" data-menu="${id}" aria-label="${nome}" style="background:${bg};border-color:${bg}">${I[ic]||''}<b>${nome}</b></button>`).join('');
+  $('grid').classList.toggle('menu',!cat||cat==='jogos');$('grid').classList.toggle('jogosMenu',cat==='jogos');$('hDraw').style.visibility=cat?'':'hidden';
+  if(!cat||cat==='jogos'){
+    $('grid').innerHTML=(cat?JOGOS:MENU).map(([id,nome,ic,bg])=>`<button class="card menuTile" data-menu="${id}" aria-label="${nome}" style="background:${bg};border-color:${bg}">${I[ic]||''}<b>${nome}</b></button>`).join('');
     $('grid').scrollTop=0;return;
   }
   if(cat==='desenhos'){
@@ -1784,7 +1814,7 @@ function setTool(t){
 /* =========================================================
    8. NAVEGAÇÃO ENTRE TELAS
    ========================================================= */
-function show(el){[home,editor,gallery,puzzle,dotsScr,letrasScr,document.getElementById('piano'),document.getElementById('memo'),document.getElementById('sombras'),document.getElementById('sons'),document.getElementById('papai')].forEach(s=>s.classList.toggle('hidden',s!==el))}
+function show(el){[home,editor,gallery,puzzle,dotsScr,letrasScr,document.getElementById('piano'),document.getElementById('memo'),document.getElementById('sombras'),document.getElementById('sons'),document.getElementById('papai'),document.getElementById('labi')].forEach(s=>s.classList.toggle('hidden',s!==el))}
 const figKey=()=>figure?figure.id:'livre';
 function openEditor(f){
   figure=f;show(editor);$('bAnim').style.display=f?'':'none';
@@ -2348,7 +2378,7 @@ tap($('bAnim'),()=>{SFX.tap();animStart()});
 tap($('aBack'),()=>{SFX.tap();animStop()});
 
 tap($('grid'),e=>{const b=e.target.closest('.card');if(!b)return;SFX.tap();
-  if(b.dataset.menu){const m=b.dataset.menu;if(m==='desenhos'){cat='desenhos';renderGrid()}else if(m==='musica')abrePiano();else if(m==='memoria')abreMemo();else if(m==='sombras')abreSombras();else if(m==='sons')abreSons();else $({quebra:'hPuzzle',pontos:'hDots',letras:'hLetras',galeria:'hGallery'}[m]).click();return}
+  if(b.dataset.menu){const m=b.dataset.menu;if(m==='desenhos'){cat='desenhos';renderGrid()}else if(m==='jogos'){SFX.tap();cat='jogos';renderGrid()}else if(m==='labirinto')abreLabirinto();else if(m==='musica')abrePiano();else if(m==='memoria')abreMemo();else if(m==='sombras')abreSombras();else if(m==='sons')abreSons();else $({quebra:'hPuzzle',pontos:'hDots',letras:'hLetras',galeria:'hGallery'}[m]).click();return}
   if(b.dataset.c){cat=b.dataset.c;renderGrid();return}
   if(b.classList.contains('back')){cat=cat==='desenhos'?null:'desenhos';renderGrid();return}
  const i=+b.dataset.f;openEditor(i<0?null:FIGS[i])});
@@ -3511,7 +3541,7 @@ const FASES=[
   {id:'escala',s:7,t:'Escala de Dó com passagem do polegar',tipo:'seq',m:'C4 D4 E4 F4 G4 A4 B4 C5:2 B4 A4 G4 F4 E4 D4 C4:2',dedos:[1,2,3,1,2,3,4,5,4,3,2,1,3,2,1],bpm:72,dica:'Subindo: depois do Mi, o polegar passa por baixo e vai para o Fá. Descendo: o dedo 3 passa por cima e vai para o Mi.'},
   {id:'pretas',s:7,t:'Teclas pretas: sustenido e bemol',tipo:'quiz',q:'pretas',faixa:['C4','B4'],dica:'Sustenido (♯) é a tecla preta logo à direita. Bemol (♭) é a tecla preta logo à esquerda.'},
   {id:'ritmo3',s:8,t:'Colcheias',tipo:'ritmo',r:[1,.5,.5,1,1,.5,.5,.5,.5,2,1,.5,.5,2],bpm:66,dica:'Colcheia vale meio tempo: duas cabem numa batida.'},
-  {id:'segura',s:8,t:'Mão esquerda segura, direita toca',tipo:'seq',m:CARNEIRO,maos:'2',bpm:84,dica:'Azul é a mão esquerda, laranja é a direita. A esquerda toca junto e fica segurando.'},
+  {id:'segura',s:8,t:'Mão esquerda segura, direita toca',tipo:'seq',m:CARNEIRO,maos:'2',bpm:84,dica:'Azul é a mão esquerda e a cor de abóbora é a direita. A esquerda toca junto e fica segurando.'},
   {id:'acordes',s:9,t:'Acordes de Dó, Fá e Sol',tipo:'seq',m:`${C_}:2 ${F_}:2 ${C_}:2 ${G_}:2 ${C_}:4`,maos:'e',bpm:72,dica:'Toque as 3 teclas juntas. Dó: dedos 5, 3, 1. Fá: 5, 2, 1. Sol: 5, 3, 1.'},
   {id:'parabens',s:9,t:'Parabéns pra você',tipo:'seq',m:PARABENS,maos:'2',bpm:96,marco:3,dica:'Melodia na direita, acordes na esquerda no começo de cada compasso.'}]},
  {t:'Fase 4: primeira música de verdade',l:[
@@ -3758,6 +3788,97 @@ return {abrir,LICOES,PR:()=>PR,R:()=>R,L:()=>L,faixa:()=>faixa};
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,fim));
   b.addEventListener('contextmenu',e=>e.preventDefault());})();
 
+/* ===== Labirinto do Bolota: levar o porquinho até a lama ===== */
+const BOLOTA=(cx,cy,s,olhar)=>{ // porquinho original, de frente, centrado em (cx,cy), largura ~ s
+  const k=s/100,P=(x,y)=>`${cx+x*k} ${cy+y*k}`,c=(x,y,r,f,e='')=>`<circle cx="${cx+x*k}" cy="${cy+y*k}" r="${r*k}" fill="${f}" ${e}/>`,
+    el=(x,y,a,b,f,e='')=>`<ellipse cx="${cx+x*k}" cy="${cy+y*k}" rx="${a*k}" ry="${b*k}" fill="${f}" ${e}/>`,sw=`stroke="#5D2E3A" stroke-width="${3*k}" stroke-linejoin="round"`;
+  return `<g class="bolota">`+
+   `<path d="M${P(-30,-30)}L${P(-40,-50)}L${P(-14,-40)}Z" fill="#F48FB1" ${sw}/><path d="M${P(30,-30)}L${P(40,-50)}L${P(14,-40)}Z" fill="#F48FB1" ${sw}/>`+
+   el(0,4,44,40,'#F8BBD0',sw)+
+   el(-26,14,7,5,'#F48FB1')+el(26,14,7,5,'#F48FB1')+
+   c(-15,-8,5.5,'#3E2723')+c(15,-8,5.5,'#3E2723')+c(-13,-10,1.8,'#fff')+c(17,-10,1.8,'#fff')+
+   el(0,12,15,11,'#F48FB1',sw)+el(-5,12,2.6,3.6,'#5D2E3A')+el(5,12,2.6,3.6,'#5D2E3A')+
+   `<path d="M${P(-9,29)}Q${P(0,35)} ${P(9,29)}" fill="none" ${sw} stroke-linecap="round"/>`+
+   el(-22,-24,5,3,'#8D6E63','opacity=".8"')+`</g>`};
+const LAMA=(cx,cy,s)=>{const k=s/100,e=(x,y,a,b,f)=>`<ellipse cx="${cx+x*k}" cy="${cy+y*k}" rx="${a*k}" ry="${b*k}" fill="${f}"/>`;
+  return `<g class="lama">`+e(0,10,46,30,'#6D4C41')+e(-6,6,36,20,'#8D6E63')+e(-14,2,10,5,'#A1887F')+e(20,14,6,4,'#A1887F')+
+   `<circle cx="${cx+14*k}" cy="${cy-2*k}" r="${4*k}" fill="none" stroke="#A1887F" stroke-width="${2.5*k}"/><circle cx="${cx-22*k}" cy="${cy+16*k}" r="${3*k}" fill="none" stroke="#A1887F" stroke-width="${2*k}"/></g>`};
+I.labirinto=`<svg viewBox="0 0 48 48"><path d="${R(3,5,42,38,7)}" fill="#C5E1A5" ${K}/><path d="M9 11h30M9 11v26M17 19h14v10M17 19v18M25 27v10M39 11v18M31 37h8" fill="none" stroke="#2E7D32" stroke-width="3.2" stroke-linecap="round"/>${BOLOTA(13,15,11)}${LAMA(35,33,12)}</svg>`;
+
+const LB_FASES=[[3,2],[4,2],[4,3],[5,3],[6,3],[6,4],[7,4],[8,4],[8,5],[9,5],[10,5],[10,6]];
+const labScr=$('labi');
+let LB={f:0,cols:0,rows:0,w:null,pos:0,trilha:[],alvo:0,arr:false,fim:false,cel:0,ox:0,oy:0,seed:1};
+let lbFeitas=ls.get('labi.feitas',0);
+function lbRand(){LB.seed=(LB.seed*16807)%2147483647;return LB.seed/2147483647}
+function lbGera(){const {cols,rows}=LB,n=cols*rows,w=[];for(let i=0;i<n;i++)w.push({n:1,s:1,l:1,o:1});
+  const vis=new Uint8Array(n),pilha=[0];vis[0]=1;
+  while(pilha.length){const c=pilha[pilha.length-1],x=c%cols,y=(c/cols)|0,viz=[];
+    if(y>0&&!vis[c-cols])viz.push(['n',c-cols,'s']);if(y<rows-1&&!vis[c+cols])viz.push(['s',c+cols,'n']);
+    if(x>0&&!vis[c-1])viz.push(['o',c-1,'l']);if(x<cols-1&&!vis[c+1])viz.push(['l',c+1,'o']);
+    if(!viz.length){pilha.pop();continue}
+    const [d,v,dv]=viz[(lbRand()*viz.length)|0];w[c][d]=0;w[v][dv]=0;vis[v]=1;pilha.push(v)}
+  LB.w=w;
+  // a lama fica na casa mais longe do começo, no lado direito
+  const dist=lbDist(0);let best=n-1,bd=-1;for(let i=0;i<n;i++){const x=i%cols;if(x>=cols-Math.max(1,cols>>2)&&dist[i]>bd){bd=dist[i];best=i}}LB.alvo=best}
+function lbAberto(a,b){const {cols,w}=LB;if(b===a-cols)return !w[a].n;if(b===a+cols)return !w[a].s;if(b===a-1&&a%cols)return !w[a].o;if(b===a+1&&(a+1)%cols)return !w[a].l;return false}
+function lbDist(o){const n=LB.cols*LB.rows,d=new Int16Array(n).fill(-1),q=[o];d[o]=0;
+  while(q.length){const c=q.shift();for(const v of [c-LB.cols,c+LB.cols,c-1,c+1])if(v>=0&&v<n&&d[v]<0&&lbAberto(c,v)){d[v]=d[c]+1;q.push(v)}}return d}
+function lbStars(){$('lbStars').innerHTML=LB_FASES.map((_,i)=>`<button class="lbF${i<lbFeitas?' on':''}${i===LB.f?' at':''}" data-f="${i}" aria-label="Fase ${i+1}">${i<lbFeitas?I.estrela:`<b>${i+1}</b>`}</button>`).join('')}
+function lbFase(f){LB.f=f;[LB.cols,LB.rows]=LB_FASES[f];LB.seed=1+f*7919+((Math.random()*1e6)|0);lbGera();LB.pos=0;LB.trilha=[0];LB.fim=false;LB.arr=false;
+  $('lbAgain').classList.add('hidden');lbStars();lbDesenha();
+  if(f===0&&fala.ok)falar(['Leve o Bolota até a lama!'])}
+function lbXY(i){return [LB.ox+(i%LB.cols+.5)*LB.cel,LB.oy+(((i/LB.cols)|0)+.5)*LB.cel]}
+function lbDesenha(){const box=$('lbBoard'),W=box.clientWidth,H=box.clientHeight;if(!W||!H)return;
+  const {cols,rows,w}=LB,cel=Math.floor(Math.min((W-24)/cols,(H-24)/rows));LB.cel=cel;LB.ox=Math.round((W-cel*cols)/2);LB.oy=Math.round((H-cel*rows)/2);
+  const ox=LB.ox,oy=LB.oy,sw=Math.max(7,cel*.13);let p='';
+  for(let i=0;i<cols*rows;i++){const x=ox+(i%cols)*cel,y=oy+((i/cols)|0)*cel;
+    if(w[i].n)p+=`M${x} ${y}h${cel}`;if(w[i].o)p+=`M${x} ${y}v${cel}`;
+    if(i%cols===cols-1&&w[i].l)p+=`M${x+cel} ${y}v${cel}`;if(((i/cols)|0)===rows-1&&w[i].s)p+=`M${x} ${y+cel}h${cel}`}
+  const [ax,ay]=lbXY(LB.alvo);
+  box.querySelector('svg').innerHTML=
+    `<rect x="${ox}" y="${oy}" width="${cel*cols}" height="${cel*rows}" rx="${cel*.12}" fill="#F1F8E9"/>`+
+    LAMA(ax,ay,cel*.92)+`<path id="lbTrilha" d="" fill="none" stroke="#F48FB1" stroke-width="${cel*.16}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0 ${cel*.28}" opacity=".9"/>`+
+    `<path d="${p}" fill="none" stroke="#43A047" stroke-width="${sw}" stroke-linecap="round"/>`+
+    `<path d="${p}" fill="none" stroke="#81C784" stroke-width="${sw*.4}" stroke-linecap="round" transform="translate(${-sw*.12} ${-sw*.12})"/>`+
+    `<g id="lbPorco">${BOLOTA(0,0,cel*.74)}</g>`;
+  lbPoe(false)}
+function lbPoe(anim){const [x,y]=lbXY(LB.pos),g=$('lbPorco');if(!g)return;g.style.transition=anim?'transform .09s linear':'none';g.style.transform=`translate(${x}px,${y}px)`;
+  $('lbTrilha').setAttribute('d','M'+LB.trilha.map(i=>lbXY(i).join(' ')).join('L'));
+  const dash=$('lbTrilha');dash.setAttribute('stroke-dasharray',`0 ${LB.cel*.28}`)}
+function lbCelula(e){const r=$('lbBoard').getBoundingClientRect(),x=e.clientX-r.left-LB.ox,y=e.clientY-r.top-LB.oy;
+  const cx=Math.floor(x/LB.cel),cy=Math.floor(y/LB.cel);if(cx<0||cy<0||cx>=LB.cols||cy>=LB.rows)return -1;return cy*LB.cols+cx}
+function lbPasso(v){if(LB.trilha.length>1&&LB.trilha[LB.trilha.length-2]===v)LB.trilha.pop();else LB.trilha.push(v);
+  LB.pos=v;tone(520+(LB.trilha.length%8)*30,.05,'triangle',.06);lbPoe(true);
+  if(v===LB.alvo)lbChegou()}
+function lbAnda(alvo){ // anda pelo caminho, uma casa por vez, enquanto o dedo for para uma casa vizinha aberta
+  for(let k=0;k<4&&LB.pos!==alvo&&!LB.fim;k++){const c=LB.pos,cx=c%LB.cols,cy=(c/LB.cols)|0,tx=alvo%LB.cols,ty=(alvo/LB.cols)|0,dx=tx-cx,dy=ty-cy;
+    const op=[];if(Math.abs(dx)>=Math.abs(dy)){if(dx)op.push(c+Math.sign(dx));if(dy)op.push(c+Math.sign(dy)*LB.cols)}else{if(dy)op.push(c+Math.sign(dy)*LB.cols);if(dx)op.push(c+Math.sign(dx))}
+    const v=op.find(o=>lbAberto(c,o));if(v==null){lbBate();return}lbPasso(v)}}
+let lbUltBate=0;
+function lbBate(){const t=Date.now();if(t-lbUltBate<500)return;lbUltBate=t;const g=$('lbPorco');if(!g)return;const b=g.firstElementChild;b.classList.remove('treme');void b.getBBox();b.classList.add('treme')}
+function lbChegou(){LB.fim=true;const f=LB.f;if(lbFeitas<=f){lbFeitas=f+1;ls.set('labi.feitas',lbFeitas)}
+  const [x,y]=lbXY(LB.alvo),g=$('lbPorco');g.style.transition='transform .35s ease-out';g.style.transform=`translate(${x}px,${y}px)`;g.firstElementChild.classList.add('pula');
+  [0,.12].forEach(d=>tone(300,.18,'sawtooth',.06,.7,d));tone(240,.25,'sawtooth',.05,.6,.3);
+  setTimeout(()=>{SFX.save();const r=$('lbBoard').getBoundingClientRect(),fr=$('lbFx').getBoundingClientRect();burst(r.left-fr.left+x,r.top-fr.top+y,'#8D6E63',$('lbFx'),14);burst(r.left-fr.left+x,r.top-fr.top+y,null,$('lbFx'),10)},350);
+  if(fala.ok)setTimeout(()=>falar([['Oba! O Bolota chegou na lama!','Que sujeira boa!','Chegou! Oinc, oinc!','Muito bem!'][f%4]]),500);
+  lbStars();
+  setTimeout(()=>{if(!LB.fim||LB.f!==f)return;if(f+1<LB_FASES.length)lbFase(f+1);else $('lbAgain').classList.remove('hidden')},2600)}
+let lbDedo=null;
+$('lbBoard').addEventListener('pointerdown',e=>{if(LB.fim)return;e.preventDefault();const c=lbCelula(e);if(c<0)return;
+  const [px,py]=lbXY(LB.pos),r=$('lbBoard').getBoundingClientRect(),d=Math.hypot(e.clientX-r.left-px,e.clientY-r.top-py);
+  if(d>LB.cel*1.6){const g=$('lbPorco');g&&g.firstElementChild.classList.remove('chama');void $('lbBoard').offsetWidth;g&&g.firstElementChild.classList.add('chama');return}
+  lbDedo=e.pointerId;try{$('lbBoard').setPointerCapture(e.pointerId)}catch(_){}lbAnda(c)});
+$('lbBoard').addEventListener('pointermove',e=>{if(e.pointerId!==lbDedo||LB.fim)return;const c=lbCelula(e);if(c>=0)lbAnda(c)});
+['pointerup','pointercancel'].forEach(t=>$('lbBoard').addEventListener(t,e=>{if(e.pointerId===lbDedo)lbDedo=null}));
+tap($('lbStars'),e=>{const b=e.target.closest('.lbF');if(!b)return;const f=+b.dataset.f;if(f<=lbFeitas){SFX.tap();lbFase(f)}else SFX.no()});
+tap($('lbAgain'),()=>{SFX.tap();lbFase(0)});
+tap($('lbBack'),()=>{SFX.tap();calar();show(home)});
+html($('lbBack'),I.casa);html($('lbAgain'),I.deNovo);
+addEventListener('resize',()=>{if(!labScr.classList.contains('hidden'))lbDesenha()});
+function abreLabirinto(){show(labScr);requestAnimationFrame(()=>lbFase(Math.min(lbFeitas,LB_FASES.length-1)))}
+I.jogos=`<svg viewBox="0 0 48 48"><g transform="rotate(-12 15 26)"><path d="${R(3,14,22,22,5)}" fill="#fff" ${K}/>${[[9,20],[19,30],[14,25]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="#263238"/>`).join('')}</g><g transform="rotate(10 33 22)"><path d="${R(22,10,22,22,5)}" fill="#EF5350" ${K}/>${[[28,16],[38,16],[28,26],[38,26]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="#fff"/>`).join('')}</g><path d="${STAR(36,40,6,2.6,5)}" fill="#FFD54F" ${K}/></svg>`;
+
+if(!cat)renderGrid();
 tap($('hLetras'),()=>{SFX.tap();show(letrasScr);escolherVoz();lGridShow()});
 tap($('lBack'),()=>{SFX.tap();if(!lView.classList.contains('hidden'))lGridShow();else{lStop();calar();show(home)}});
 const lAba=m=>{if(lModo===m)return;SFX.tap();lModo=m;ls.set('colorir.letrasAba',m);lGridShow();falar([m==='N'?'números':'letras'])};
