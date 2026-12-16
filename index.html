@@ -38,7 +38,10 @@ button:disabled{opacity:.35}
 #grid{flex:1;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;padding:10px 6px 30px;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:20px;align-content:start}
 .card{height:140px;border-radius:26px;background:#fff;border:6px solid #fff;padding:8px;box-shadow:0 7px 0 rgba(0,0,0,.16)}
 .card svg{width:100%;height:100%}
-.card.blank svg{width:80px;height:80px}
+.card.blank svg,.card.back svg{width:80px;height:80px}
+.card.catTile{height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.card.catTile svg{width:100%;height:142px;flex:0 0 auto}
+.card.catTile b{font-size:26px;font-weight:800;color:#37474F;line-height:1}
 
 /* ===== Editor ===== */
 #editor{background:#FFE082;gap:10px;touch-action:none}
@@ -189,9 +192,7 @@ button:disabled{opacity:.35}
 <!-- ===== Tela inicial: escolha da figura ===== -->
 <div id="home" class="screen">
   <header>
-    <button class="cat on" data-cat="animais" aria-label="Animais"></button>
-    <button class="cat" data-cat="veiculos" aria-label="Veículos"></button>
-    <button class="cat" data-cat="monstros" aria-label="Monstrinhos"></button>
+    <button id="hDraw" class="cat on" aria-label="Desenhos"></button>
     <span class="sp"></span>
     <button id="hPuzzle" aria-label="Quebra-cabeça"></button>
     <button id="hDots" aria-label="Ligar os pontos"></button>
@@ -893,6 +894,68 @@ const FIGS=[
    fino('M150 116L140 110M154 108L146 100M250 116L260 110M246 108L254 100'),
    fino('M190 158C196 164 204 164 210 158'),
    ...OLHOS([170,124,11],[230,124,11]),BOCH(152,148),BOCH(248,148)]},
+ // ---------- FOLCLORE BRASILEIRO (traço original, fofo, para 4 e 5 anos) ----------
+ {id:'saci',cat:'folclore',L:[
+   fino('M132 290Q200 276 268 290M156 298Q200 290 244 298'),
+   cob(R(188,232,24,42,10)),cob(E(208,280,26,10)),
+   cob(E(146,204,12,24)),
+   cob('M238 190C256 174 266 154 270 136L288 142C284 166 270 192 250 206Z'),cob(C(280,128,13)),
+   cob('M158 182C148 210 154 236 168 246H232C246 236 252 210 242 182Z'),
+   fino('M160 220H240'),
+   cob(E(140,138,11,15)),cob(E(260,138,11,15)),
+   cob(E(200,134,62,56)),
+   cob('M142 116C140 76 166 48 206 46C240 44 274 60 298 92L306 116C292 106 278 102 262 106L258 116Z'),
+   cob(C(308,120,12)),
+   cob(R(136,104,128,22,11)),
+   fino('M184 162C192 172 208 172 216 162'),
+   ...OLHOS([178,140,11],[222,140,11]),BOCH(158,158),BOCH(242,158)]},
+ {id:'curupira',cat:'folclore',L:[
+   cob('M268 116C290 92 318 92 332 100C320 124 292 130 268 116Z'),fino('M274 114C292 106 310 102 326 102'),
+   cob('M234 196C252 178 260 154 262 132L280 134C280 162 268 192 248 210Z'),cob(C(270,124,12)),
+   cob(E(146,206,12,24)),
+   cob(R(168,246,20,28,9)),cob(R(212,246,20,28,9)),
+   cob(E(186,282,26,10)),cob(E(250,282,26,10)),fino('M168 280V286M174 278V286M232 280V286M238 278V286'),
+   cob(CORPO(42,182,246)),
+   cob('M152 222L168 252L184 226L200 256L216 226L232 252L248 222Z'),
+   cob('M130 146C110 108 126 74 148 58C148 78 158 86 168 80C166 52 184 30 202 16C208 40 224 50 236 44C238 64 252 72 266 62C280 88 286 114 272 146Z'),
+   cob(E(200,140,62,54)),
+   fino('M184 168C192 178 208 178 216 168'),
+   ...OLHOS([178,144,11],[222,144,11]),BOCH(158,162),BOCH(242,162)]},
+ {id:'iara',cat:'folclore',L:[
+   fino('M30 286Q60 274 90 286T150 286T210 286T270 286T330 286T390 286'),
+   cob('M134 140C120 98 150 62 200 62C250 62 280 98 266 140C278 182 270 218 252 236C244 212 240 194 236 180H164C160 194 156 212 148 236C130 218 122 182 134 140Z'),
+   cob('M300 230C312 250 334 262 356 258C350 240 336 226 318 222C334 214 346 198 346 180C326 184 312 196 304 212Z'),
+   cob('M162 204C156 248 186 272 236 272C268 272 292 262 310 222C290 236 266 240 246 238C220 236 208 222 206 204Z'),
+   rec('M162 204C156 248 186 272 236 272C268 272 292 262 310 222C290 236 266 240 246 238C220 236 208 222 206 204Z',fino('M176 236q12 10 24 0M200 252q12 10 24 0M226 258q12 10 24 0M250 250q12 10 24 0')),
+   cob(E(148,198,10,22)),cob(E(252,198,10,22)),
+   cob('M170 176C166 192 162 204 160 214H240C238 204 234 192 230 176Z'),
+   cob('M164 198C176 188 192 190 200 200C208 190 224 188 236 198'),
+   cob(E(200,134,56,52)),
+   cob('M146 126C148 94 172 78 200 78C228 78 252 94 254 126C238 110 220 106 200 112C180 106 162 110 146 126Z'),
+   cob(STAR(250,96,18,9,5)),cob(C(250,97,5)),
+   fino('M186 162C192 170 208 170 214 162'),
+   ...OLHOS([180,140,10],[220,140,10]),BOCH(162,156),BOCH(238,156)]},
+ {id:'boto',cat:'folclore',L:[
+   fino('M20 282Q50 270 80 282T140 282T200 282T260 282T320 282T380 282'),
+   cob('M178 116C186 90 204 74 224 70C218 88 218 104 224 118Z'),
+   cob('M104 206C80 196 60 176 54 152C72 158 86 168 94 178C90 158 94 138 104 126C114 150 116 176 110 200Z'),
+   cob('M92 200C92 150 142 112 202 112C252 112 286 132 302 160C320 158 340 162 354 172C340 182 322 186 304 184C292 224 252 250 202 250C142 250 92 238 92 200Z'),
+   rec('M92 200C92 150 142 112 202 112C252 112 286 132 302 160C320 158 340 162 354 172C340 182 322 186 304 184C292 224 252 250 202 250C142 250 92 238 92 200Z',fino('M110 222C170 240 250 236 304 186')),
+   cob('M186 216C178 238 162 252 142 256C150 238 164 222 178 212Z'),
+   cob(E(246,112,48,10)),
+   cob('M220 110C220 84 228 70 246 70C264 70 272 84 272 110Z'),
+   fino('M221 98H271'),
+   fino('M290 176Q302 182 316 176'),
+   ...OLHOS([264,150,10]),BOCH(258,174)]},
+ {id:'boitata',cat:'folclore',L:[
+   cob('M58 214C52 196 60 182 70 176C70 188 76 192 82 190C82 178 88 168 96 164C98 178 104 186 112 190Z'),
+   cob(C(92,220,22)),cob(C(130,238,27)),cob(C(176,246,31)),cob(C(224,238,34)),
+   fino('M84 226q8 6 16 0M120 246q10 7 20 0M164 256q12 8 24 0M212 250q12 8 24 0'),
+   cob('M218 124C212 98 224 76 240 64C240 82 250 88 256 82C256 60 270 44 286 36C288 56 302 64 310 58C322 80 324 106 314 124Z'),
+   cob(E(270,166,64,56)),
+   fino('M256 194C264 202 278 202 286 194'),
+   fino('M271 200V214M271 214L264 222M271 214L278 222'),
+   ...OLHOS([248,162,12],[292,162,12]),BOCH(232,184),BOCH(310,184)]},
 ];
 
 /* =========================================================
@@ -1046,6 +1109,258 @@ const LFIGS=[
 ];
 
 /* =========================================================
+   2b. MAIS DESENHOS: contos de fada, Sítio e Ovelhinha
+   Traço próprio, fofo, para 4 e 5 anos.
+   ========================================================= */
+// move/escala um caminho SVG (absoluto ou relativo); sx negativo espelha
+function TP(d,tx,ty,sx,sy=sx){
+  const t=d.match(/[A-Za-z]|-?\d*\.?\d+/g);let o='',i=0,cmd='';
+  const n=()=>+t[i++],f=v=>+v.toFixed(1),inv=sx*sy<0;
+  while(i<t.length){
+    if(/[A-Za-z]/.test(t[i]))cmd=t[i++];else if(cmd==='M')cmd='L';else if(cmd==='m')cmd='l';
+    const up=cmd.toUpperCase(),rel=cmd!==up;o+=cmd;
+    if(up==='Z')continue;
+    if(up==='H'){const v=n();o+=f(rel?v*sx:tx+v*sx)+' ';continue}
+    if(up==='V'){const v=n();o+=f(rel?v*sy:ty+v*sy)+' ';continue}
+    if(up==='A'){const rx=n(),ry=n(),r=n(),la=n(),sw=n(),x=n(),y=n();
+      o+=`${f(rx*Math.abs(sx))} ${f(ry*Math.abs(sy))} ${inv?-r:r} ${la} ${inv?1-sw:sw} ${f(rel?x*sx:tx+x*sx)} ${f(rel?y*sy:ty+y*sy)} `;continue}
+    const k={M:1,L:1,T:1,Q:2,S:2,C:3}[up];
+    for(let j=0;j<k;j++){const x=n(),y=n();o+=`${f(rel?x*sx:tx+x*sx)} ${f(rel?y*sy:ty+y*sy)} `}
+  }
+  return o.trim();
+}
+const TL=(L,tx,ty,sx,sy=sx)=>L.map(c=>typeof c==='string'?TP(c,tx,ty,sx,sy):c.o?{o:TP(c.o,tx,ty,sx,sy)}:c.t?{t:TP(c.t,tx,ty,sx,sy)}:
+  c.k?{k:TP(c.k,tx,ty,sx,sy)}:c.w?{w:TP(c.w,tx,ty,sx,sy)}:{c:TP(c.c,tx,ty,sx,sy),l:TL(c.l,tx,ty,sx,sy)});
+// elipse girada (graus)
+const ER=(x,y,a,b,r)=>{const c=Math.cos(r*Math.PI/180),s=Math.sin(r*Math.PI/180),x1=(x-a*c).toFixed(1),y1=(y-a*s).toFixed(1),x2=(x+a*c).toFixed(1),y2=(y+a*s).toFixed(1);
+  return `M${x1} ${y1}A${a} ${b} ${r} 1 0 ${x2} ${y2}A${a} ${b} ${r} 1 0 ${x1} ${y1}Z`};
+const CORA=(x,y,s=1)=>cob(TP('M0 18C-30 -4 -18 -28 0 -12C18 -28 30 -4 0 18Z',x,y,s));
+const FLOR=(x,y,s=1)=>[fino(TP('M0 0V40',x,y,s)),cob(TP('M0 26Q14 14 22 24Q12 34 0 26Z',x,y,s)),
+  ...[0,72,144,216,288].map(a=>{const r=a*Math.PI/180;return cob(C(+(x+13*s*Math.sin(r)).toFixed(1),+(y-13*s*Math.cos(r)).toFixed(1),9*s))}),cob(C(x,y,8*s))];
+const CHAO=(y=286)=>fino(`M14 ${y}Q110 ${y-8} 200 ${y}T386 ${y}`);
+const SOL=(x,y,r=26)=>[fino([0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return `M${(x+(r+8)*Math.cos(a)).toFixed(1)} ${(y+(r+8)*Math.sin(a)).toFixed(1)}L${(x+(r+18)*Math.cos(a)).toFixed(1)} ${(y+(r+18)*Math.sin(a)).toFixed(1)}`}).join('')),cob(C(x,y,r))];
+const LUA=(x,y,r=30)=>cob(`M${x} ${y-r}A${r} ${r} 0 1 0 ${x+r*.9} ${y+r*.5}A${r*.78} ${r*.78} 0 1 1 ${x} ${y-r}Z`);
+const ZZZ=(x,y)=>fino(`M${x} ${y}h12l-12 14h12M${x+18} ${y-18}h9l-9 11h9M${x+32} ${y-32}h7l-7 8h7`);
+
+// ---- pessoa padrão (cabeça grande), centrada em x=200, pés em y≈289 ----
+const BRACO_E=[cob(ER(158,188,10,28,20)),cob(C(147,212,9))];
+const BRACO_D=TL(BRACO_E,400,0,-1,1);
+const BRACO_E_CIMA=[cob(ER(152,136,10,28,-35)),cob(C(136,114,9))];
+const BRACO_D_CIMA=TL(BRACO_E_CIMA,400,0,-1,1);
+const BRACO_D_FRENTE=[cob(ER(246,188,26,10,-20)),cob(C(270,180,9))]; // segurando algo à direita
+const VESTIDO=[cob('M172 148C162 178 150 214 140 244C170 252 230 252 260 244C250 214 238 178 228 148Z')];
+const VESTIDO_LONGO=[cob('M172 148C160 184 150 230 146 270C176 278 224 278 254 270C250 230 240 184 228 148Z')];
+const CAMISA=[cob(R(164,204,72,36,10)),fino('M200 214V240'),cob('M170 148C162 168 160 192 162 212H238C240 192 238 168 230 148Z')];
+const FRANJA=[cob('M150 108C148 74 172 58 200 58C228 58 252 74 250 108C240 96 226 90 212 94C204 84 190 84 184 94C172 90 158 96 150 108Z')];
+const CURTO=[cob('M150 104C148 70 172 56 200 56C230 56 252 70 250 104C244 92 234 86 224 88L218 76L206 88L194 76L184 90C170 86 156 92 150 104Z')];
+const LONGO=[cob('M152 96C136 140 136 196 150 228C172 234 228 234 250 228C264 196 264 140 248 96Z')];
+const OCULOS=[fino(C(181,112,15)+C(219,112,15)+'M196 110Q200 106 204 110')];
+function PESSOA(o={}){
+  const L=[...(o.atras||[])];
+  if(o.pernas!==false)L.push(cob(R(178,236,18,38,8)),cob(R(204,236,18,38,8)),cob(E(184,281,19,9)),cob(E(216,281,19,9)));
+  L.push(...(o.bracoE||BRACO_E),...(o.bracoD||BRACO_D),...(o.corpo||VESTIDO),...(o.roupa||[]));
+  L.push(cob(E(200,108,50,46)),...(o.cabelo||FRANJA));
+  L.push(...(o.olhos==='fechados'?[fino('M171 114q10 8 20 0M209 114q10 8 20 0')]:OLHOS([181,112,9],[219,112,9])));
+  L.push(fino('M190 132C196 139 204 139 210 132'),BOCH(164,128),BOCH(236,128),...(o.frente||[]));
+  return L;
+}
+const ACHA=id=>FIGS.find(f=>f.id===id).L;
+const NOVOS=[];
+const add=(id,cat,L)=>NOVOS.push({id,cat,L});
+
+// ================= CONTOS DE FADA =================
+add('chapeuzinho','contos',[CHAO(),...FLOR(40,250),...FLOR(80,264,.8),...FLOR(360,254),...TL(PESSOA({
+  atras:[cob('M140 118C134 74 156 50 186 40L204 22L214 42C246 52 266 76 260 118C264 160 262 200 258 240C230 248 170 248 142 240C138 200 136 160 140 118Z')],
+  bracoD:BRACO_D_FRENTE,
+  roupa:[cob('M170 150C158 180 150 214 146 242H172C172 212 178 180 184 152Z'),cob('M230 150C242 180 250 214 254 242H228C228 212 222 180 216 152Z')],
+  frente:[cob('M200 154L184 144V164Z'),cob('M200 154L216 144V164Z'),cob(C(200,154,5)),
+    fino('M150 100C160 76 180 66 200 66C220 66 240 76 250 100'),
+    cob('M262 178H310L302 212H270Z'),fino('M268 178C270 150 302 150 304 178M270 190H304M272 200H302'),cob(C(276,174,9)),cob(C(294,172,9))]
+}),-36,0,1)]);
+add('lobo','contos',[CHAO(),...FLOR(54,262),...FLOR(346,262),
+  cob('M246 256C292 258 322 230 318 192C304 208 286 216 262 214Z'),fino('M282 230L298 222M270 240L290 236'),
+  cob(CORPO(48,166,282)),cob(E(200,234,28,36)),...PATA(168,280),...PATA(232,280),
+  cob(ER(166,224,12,28,15)),cob(ER(234,224,12,28,-15)),
+  cob('M152 96L138 34L188 74Z'),cob(ESP('M152 96L138 34L188 74Z')),fino('M154 84L148 54L172 74M246 84L252 54L228 74'),
+  cob('M124 118C124 80 158 62 200 62C242 62 276 80 276 118C276 140 268 154 252 164L200 178L148 164C132 154 124 140 124 118Z'),
+  cob(E(200,148,34,24)),cob('M192 162C192 176 208 176 208 162Z'),esc(E(200,134,12,8)),fino('M200 142V152M182 152C190 164 210 164 218 152'),
+  ...OLHOS([170,112,10],[230,112,10]),fino('M158 94Q170 88 182 94M218 94Q230 88 242 94'),BOCH(150,140),BOCH(250,140),
+  ...FLOR(204,212,.8)]);
+add('porquinhos','contos',[CHAO(292),
+  cob(R(124,96,152,104)),rec(R(124,96,152,104),fino('M124 116H276M124 136H276M124 156H276M124 176H276M150 96V116M200 96V116M250 96V116M175 116V136M225 116V136M150 136V156M250 136V156M175 156V176M225 156V176M150 176V200M250 176V200')),
+  cob(G([108,102],[200,30],[292,102])),fino('M140 86H260M164 66H236'),cob(R(236,38,18,36)),cob(R(232,32,26,10,3)),
+  cob('M180 200V164C180 146 220 146 220 164V200Z'),cob(C(212,178,3)),cob(R(136,122,30,28,4)),fino('M151 122V150M136 136H166'),cob(R(234,122,30,28,4)),fino('M249 122V150M234 136H264'),
+  ...TL(ACHA('porco'),-14,170,.34),...TL(ACHA('porco'),132,178,.34),...TL(ACHA('porco'),278,170,.34)]);
+add('doces','contos',[CHAO(292),
+  fino('M60 286V180M340 286V180'),cob(C(60,166,24)),fino('M60 142C76 150 76 178 60 182C50 172 54 156 66 156'),cob(C(340,166,24)),fino('M340 142C324 150 324 178 340 182C350 172 346 156 334 156'),
+  cob(R(110,130,180,152,6)),
+  rec(R(110,130,180,152,6),fino('M110 150H290')),
+  cob('M96 138L200 44L304 138C292 150 280 150 270 138C258 152 244 152 234 138C222 152 208 152 198 138C186 152 172 152 162 138C150 152 136 152 126 138C116 150 104 150 96 138Z'),
+  cob(C(200,92,16)),fino('M190 86L210 98M190 98L210 86'),cob(C(150,118,8)),cob(C(250,118,8)),
+  cob('M176 282V226C176 202 224 202 224 226V282Z'),fino('M182 236H218M182 250H218M182 264H218'),cob(C(214,256,4)),
+  cob(C(142,196,22)),fino('M142 174V218M120 196H164'),cob(C(258,196,22)),fino('M258 174V218M236 196H280'),
+  cob(E(130,250,16,10)),fino('M114 250L104 244V256ZM146 250L156 244V256Z'),cob(E(270,252,16,10)),fino('M254 252L244 246V258ZM286 252L296 246V258Z'),
+  cob(R(126,158,14,14,4)),cob(R(262,156,14,14,4)),cob(C(160,262,7)),cob(C(244,232,7))]);
+add('pinoquio','contos',[CHAO(),...PESSOA({
+  corpo:CAMISA,cabelo:[...CURTO,cob('M200 117H262C270 117 270 127 262 127H200Z'),cob('M152 96C158 54 196 36 232 44L292 30L254 70C262 80 252 94 248 96Z'),cob(C(292,30,10))],
+  roupa:[cob('M200 160L184 150V170Z'),cob('M200 160L216 150V170Z'),cob(C(200,160,5)),fino('M150 196a4 4 0 1 0 1 0M250 196a4 4 0 1 0 1 0M186 252a3 3 0 1 0 1 0M212 252a3 3 0 1 0 1 0')],
+  frente:[fino('M150 100H250')]}),
+  fino('M330 110v-30M322 98l8 -8l8 8'),cob(STAR(336,60,18,8,5)),cob(STAR(70,74,14,6,5))]);
+add('carruagem','contos',[CHAO(),
+  cob(STAR(200,40,22,10,5)),cob(R(190,52,20,22,4)),
+  cob(E(200,146,118,86)),rec(E(200,146,118,86),fino('M200 60C150 90 140 200 200 232M200 60C250 90 260 200 200 232M200 60C110 80 90 210 200 232M200 60C290 80 310 210 200 232')),
+  cob('M168 166V124C168 98 232 98 232 124V166Z'),fino('M200 104V166M168 136H232'),
+  fino('M82 150C60 140 52 118 66 108C78 100 90 112 82 122'),fino('M318 150C340 140 348 118 334 108C322 100 310 112 318 122'),
+  ...RODA(110,246,38),...RODA(290,246,38),fino('M110 208V284M72 246H148M290 208V284M252 246H328'),
+  cob('M330 276C330 262 344 258 356 262L380 270C388 274 386 282 378 282H336C332 282 330 280 330 276Z'),bri(C(352,268,3))]);
+const TRANCA=(()=>{const P=[[214,150],[268,172],[222,246],[290,290]],o=[];
+  for(let i=0;i<=10;i++){const t=i/10,u=1-t,x=u*u*u*P[0][0]+3*u*u*t*P[1][0]+3*u*t*t*P[2][0]+t*t*t*P[3][0],y=u*u*u*P[0][1]+3*u*u*t*P[1][1]+3*u*t*t*P[2][1]+t*t*t*P[3][1];
+    const dx=3*u*u*(P[1][0]-P[0][0])+6*u*t*(P[2][0]-P[1][0])+3*t*t*(P[3][0]-P[2][0]),dy=3*u*u*(P[1][1]-P[0][1])+6*u*t*(P[2][1]-P[1][1])+3*t*t*(P[3][1]-P[2][1]);
+    o.push(cob(ER(+x.toFixed(1),+y.toFixed(1),9,12,+(Math.atan2(dy,dx)*180/Math.PI-90).toFixed(1))))}
+  return o})();
+add('rapunzel','contos',[CHAO(),...FLOR(60,262),...FLOR(98,272,.8),
+  cob(R(150,92,100,196)),rec(R(150,92,100,196),fino('M150 180H250M150 200H250M150 220H250M150 240H250M150 260H250M200 180V200M175 200V220M225 200V220M200 220V240M175 240V260M225 240V260M200 260V288')),
+  cob(G([134,98],[200,14],[266,98])),fino('M200 14V-4'),cob('M200 -4L226 4L200 12Z'),
+  cob('M174 168V126C174 106 226 106 226 126V168Z'),
+  ...TRANCA,cob(C(200,140,20)),cob('M180 140C178 120 190 112 200 112C212 112 222 120 220 140C214 130 206 126 200 128C194 126 186 130 180 140Z'),
+  ...OLHOS([193,142,5],[207,142,5]),fino('M195 151Q200 155 205 151'),
+  cob(E(316,74,18,12)),cob('M310 70Q318 50 330 66Z'),fino('M334 74l10 -2'),...OLHOS([322,70,3])]);
+add('bela','contos',[
+  cob(LUA(330,58,26).o),cob(STAR(280,40,12,5,5)),cob(STAR(370,110,10,4,5)),ZZZ(232,96),
+  cob(R(56,110,34,170,14)),cob(R(330,170,30,110,12)),
+  cob(R(72,176,276,58,22)),cob(R(76,228,16,52,4)),cob(R(330,228,16,52,4)),
+  cob(E(130,178,48,24)),
+  cob('M88 170C92 136 112 124 132 124C152 124 168 136 166 166C154 160 140 160 132 164C118 158 100 160 88 170Z'),
+  cob(C(132,152,28)),cob('M106 146C106 128 118 120 132 120C146 120 158 128 158 146C150 138 140 136 132 140C124 136 114 138 106 146Z'),
+  cob('M116 124L120 106L128 118L132 102L136 118L144 106L148 124Z'),
+  fino('M117 156q6 6 12 0M135 156q6 6 12 0'),fino('M127 168Q132 172 137 168'),
+  cob('M154 176C200 160 300 162 344 178V232H154Z'),rec('M154 176C200 160 300 162 344 178V232H154Z',fino(STAR(200,200,10,4,5)+STAR(250,214,10,4,5)+STAR(300,196,10,4,5)+STAR(226,180,6,3,5)+STAR(320,222,6,3,5)))]);
+add('gatobotas','contos',[CHAO(),
+  cob('M164 170C148 204 142 246 146 266H254C258 246 252 204 236 170Z'),
+  cob('M244 236C292 230 308 196 298 166C290 176 282 180 270 180C274 198 264 212 248 214Z'),
+  cob(R(170,224,26,46,6)),cob(R(204,224,26,46,6)),cob(E(176,277,24,10)),cob(E(224,277,24,10)),
+  cob(R(164,220,38,14,6)),cob(R(198,220,38,14,6)),
+  cob(ER(156,194,10,26,18)),cob(C(147,218,9)),cob(ER(244,194,10,26,-18)),cob(C(253,218,9)),
+  cob(CORPO(36,164,236)),cob(R(164,198,72,12,4)),cob(R(192,196,16,16,3)),
+  cob('M146 108L126 66L178 84Z'),cob(ESP('M146 108L126 66L178 84Z')),
+  cob(E(200,122,62,50)),
+  esc(G([193,134],[207,134],[200,141])),fino('M200 141C196 149 188 149 186 144M200 141C204 149 212 149 214 144'),
+  fino('M150 132L118 126M150 140L120 142M250 132L282 126M250 140L280 142'),
+  ...OLHOS([176,120,11],[224,120,11]),
+  cob('M232 58C256 22 302 14 324 22C304 32 272 46 242 66Z'),fino('M242 62C266 42 290 30 316 24'),
+  cob('M162 80C162 52 180 40 200 40C220 40 238 52 238 80Z'),cob(E(200,82,80,15))]);
+add('patinho','contos',[
+  ...SOL(64,56,22),fino('M10 250Q40 242 70 250T130 250T190 250T250 250T310 250T390 250M30 274Q60 266 90 274T150 274T210 274T270 274T330 274T390 274'),
+  cob(E(272,214,74,36)),cob('M232 210C246 180 290 176 316 200C302 206 296 214 284 212C276 220 262 220 254 214C246 218 236 216 232 210Z'),
+  cob('M302 210C314 174 290 144 292 106C294 78 318 66 336 78C348 86 346 104 336 112C322 102 312 108 314 126C318 152 332 182 328 212Z'),
+  cob('M340 84L372 92L340 100Z'),...OLHOS([326,90,5]),
+  cob(E(118,228,46,26)),cob('M96 226C104 208 134 208 148 222C140 226 136 232 128 230C122 236 112 236 106 232C100 234 96 232 96 226Z'),
+  cob(C(94,180,26)),cob(E(64,186,16,8)),fino('M50 186H78'),...OLHOS([92,176,7]),fino('M96 154C92 146 100 140 104 146'),
+  cob(E(180,272,26,8)),cob(E(330,272,26,8))]);
+add('alice','contos',[CHAO(),...TL(PESSOA({
+  atras:LONGO,
+  roupa:[cob('M184 156H216L234 244H166Z'),cob(R(190,196,20,16,4))],
+  cabelo:[...FRANJA,cob('M152 92C162 64 184 54 200 54C216 54 238 64 248 92C242 92 236 82 226 74C210 64 190 64 174 74C164 82 158 92 152 92Z'),cob('M228 66L244 56L246 74Z')]
+}),-60,0,1),
+  ...TL(ACHA('coelho'),196,104,.56),
+  fino('M320 52V42'),cob(C(320,72,24)),cob(C(320,72,18)),fino('M320 72V60M320 72L330 78'),cob(C(320,38,5)),fino('M288 58l-8 -4M352 58l8 -4')]);
+add('peterpan','contos',[
+  LUA(64,58,28),cob(STAR(122,30,10,4,5)),cob(STAR(360,140,10,4,5)),
+  cob(STAR(320,70,24,11,5)),fino('M290 100l-12 12M350 98l10 10M320 38V24'),
+  ...PESSOA({bracoE:BRACO_E_CIMA,bracoD:BRACO_D_CIMA,corpo:[cob('M170 148C162 176 158 204 160 234L174 222L188 238L200 222L212 238L226 222L240 234C242 204 238 176 230 148Z'),fino('M200 156V218M200 176L186 166M200 176L214 166M200 196L186 186M200 196L214 186')],
+    cabelo:[...CURTO,cob('M148 98C150 62 184 44 222 52L272 80L250 98Z'),fino('M246 70C258 50 274 40 290 40C282 52 270 62 256 72')]}),
+  cob(TP('M-30 12C-46 12 -46 -10 -28 -8C-26 -26 -2 -30 6 -14C18 -26 42 -16 34 0C50 0 50 12 36 12Z',200,280,2.2))]);
+
+// ================= SÍTIO (livros de Monteiro Lobato, traço próprio) =================
+const EMILIA=PESSOA({
+  atras:[cob(S(200,104,64,16))],
+  cabelo:[cob('M150 104C150 76 172 60 200 60C228 60 250 76 250 104C244 96 236 92 228 94C222 86 212 84 204 90C196 84 184 84 176 92C166 90 156 96 150 104Z'),cob(C(244,72,10)),...[0,72,144,216,288].map(a=>{const r=a*Math.PI/180;return cob(C(+(244+12*Math.sin(r)).toFixed(1),+(72-12*Math.cos(r)).toFixed(1),7))}),cob(C(244,72,6))],
+  roupa:[cob(R(176,198,24,22,3)),fino('M176 198l4 4M200 198l-4 4M176 220l4 -4M200 220l-4 -4'),cob(R(214,170,16,16,3)),fino('M160 238l6 -4l6 4l6 -4l6 4M218 238l6 -4l6 4l6 -4l6 4'),cob(C(200,162,5))],
+  frente:[fino('M160 112l6 6M160 118l6 -6M234 112l6 6M234 118l6 -6')]});
+add('emilia','sitio',[CHAO(),...FLOR(60,262),...FLOR(340,262),...EMILIA]);
+add('narizinho','sitio',[CHAO(),...FLOR(54,262),...FLOR(346,262),...PESSOA({
+  atras:[cob(ER(142,110,16,30,25)),cob(ER(258,110,16,30,-25))],
+  cabelo:[...FRANJA,cob('M152 84L134 74L138 96Z'),cob('M152 84L162 68L166 90Z'),cob(C(152,84,5)),cob(ESP('M152 84L134 74L138 96Z')),cob(ESP('M152 84L162 68L166 90Z')),cob(C(248,84,5))],
+  roupa:[fino('M150 236Q200 228 250 236'),cob(C(184,196,6)),cob(C(216,214,6)),cob(C(196,226,6))],
+  frente:[fino('M198 120Q204 124 206 118')]})]);
+add('pedrinho','sitio',[CHAO(),
+  cob(G([320,40],[356,84],[320,128],[284,84])),fino('M320 40V128M284 84H356M320 128C312 150 330 168 318 190'),cob('M314 150L306 142V158Z'),cob('M322 176L314 168V184Z'),
+  fino('M318 190C300 196 282 192 270 182'),
+  ...PESSOA({corpo:[...CAMISA,fino('M180 150V210M220 150V210')],bracoD:BRACO_D_FRENTE,
+    cabelo:[...CURTO,cob('M156 90C158 60 178 48 200 48C222 48 242 60 244 90Z'),cob(E(200,90,74,14)),fino('M160 76H240')]})]);
+add('visconde','sitio',[CHAO(),
+  cob(R(180,250,10,30,4)),cob(R(210,250,10,30,4)),cob(E(180,282,16,7)),cob(E(220,282,16,7)),
+  cob(ER(158,186,8,30,30)),cob(C(144,210,8)),cob(ER(244,180,30,8,-25)),
+  cob(R(250,150,52,40,4)),fino('M276 150V190M256 160H270M282 160H296M256 170H270M282 170H296'),cob(C(268,168,8)),
+  cob('M200 62C238 62 254 122 250 182C246 232 228 264 200 264C172 264 154 232 150 182C146 122 162 62 200 62Z'),
+  rec('M200 62C238 62 254 122 250 182C246 232 228 264 200 264C172 264 154 232 150 182C146 122 162 62 200 62Z',
+    fino(Array.from({length:8},(_,i)=>`M140 ${170+i*14}H260`).join('')+Array.from({length:9},(_,i)=>`M${144+i*14} 160V270`).join(''))),
+  cob('M150 196C130 220 140 258 176 266C168 244 170 222 180 204Z'),cob(ESP('M150 196C130 220 140 258 176 266C168 244 170 222 180 204Z')),
+  cob(E(200,118,40,36)),...OLHOS([186,112,7],[214,112,7]),fino(C(186,112,12)+C(214,112,12)+'M198 110Q200 107 202 110'),fino('M190 134Q200 142 210 134'),
+  cob(R(176,30,48,46,4)),cob(R(158,72,84,12,6)),fino('M176 62H224')]);
+add('donabenta','sitio',[CHAO(),...FLOR(52,262),...FLOR(348,262),...PESSOA({
+  atras:[cob(C(200,58,20))],corpo:VESTIDO_LONGO,pernas:false,bracoD:BRACO_D_FRENTE,
+  roupa:[cob(E(178,276,18,8)),cob(E(222,276,18,8)),cob('M166 150C176 174 224 174 234 150C226 144 174 144 166 150Z'),
+    cob(R(258,160,46,36,4)),fino('M281 160V196')],
+  cabelo:[cob('M152 104C150 74 172 62 200 62C228 62 250 74 248 104C232 90 216 86 200 92C184 86 168 90 152 104Z'),fino('M170 74Q186 80 196 76M204 76Q216 80 232 74')],
+  frente:OCULOS})]);
+add('nastacia','sitio',[CHAO(),...PESSOA({
+  corpo:VESTIDO_LONGO,pernas:false,bracoD:BRACO_D_FRENTE,
+  roupa:[cob(E(178,276,18,8)),cob(E(222,276,18,8)),cob('M178 170H222L236 262H164Z'),cob(R(186,214,28,18,4)),
+    cob(E(276,178,36,8)),cob('M254 176C254 160 272 160 272 176Z'),cob('M276 176C276 158 296 158 296 176Z'),cob('M264 162C264 146 284 146 284 162Z')],
+  cabelo:[cob('M150 106C148 72 172 54 200 54C228 54 252 72 250 106C236 94 220 88 200 88C180 88 164 94 150 106Z'),cob(E(236,60,16,10)),cob(ER(254,48,9,16,30)),cob(ER(250,70,9,14,-30)),
+    fino('M166 78Q200 68 234 78')]})]);
+add('rabico','sitio',[CHAO(292),...FLOR(40,264),...FLOR(360,264),...TL(ACHA('porco'),20,36,.9),
+  cob('M150 70L156 34L180 56L200 26L220 56L244 34L250 70Z'),cob(C(156,32,6)),cob(C(200,24,6)),cob(C(244,32,6)),fino('M152 60H248')]);
+add('quindim','sitio',[CHAO(),...FLOR(50,262),
+  cob('M262 240C292 236 304 214 298 196'),
+  cob(CORPO(66,168,282)),cob(E(200,230,40,40)),
+  ...PATA(160,280,28,14),...PATA(240,280,28,14),
+  cob(ER(146,226,14,30,15)),cob(ER(254,226,14,30,-15)),
+  cob(E(138,84,13,20)),cob(E(262,84,13,20)),
+  cob(E(200,124,76,56)),cob(E(200,158,52,30)),
+  cob('M186 140C188 112 196 92 204 84C208 104 214 122 216 140Z'),cob('M206 106C210 94 214 86 220 82C220 94 220 102 218 110Z'),
+  esc(E(184,164,5,4)),esc(E(216,164,5,4)),fino('M182 176C192 184 208 184 218 176'),
+  ...OLHOS([162,116,9],[238,116,9]),BOCH(146,140),BOCH(254,140)]);
+add('cuca','sitio',[CHAO(),...PESSOA({
+  atras:[cob(S(150,128,24,9)),cob(S(250,128,24,9))],corpo:VESTIDO_LONGO,pernas:false,bracoD:[cob(ER(240,180,26,10,-30)),cob(C(262,166,9))],
+  cabelo:[cob('M150 104C150 80 172 66 200 66C228 66 250 80 250 104C240 96 228 92 216 96C208 88 192 88 184 96C172 92 160 96 150 104Z'),
+    cob('M156 80L222 0L244 80Z'),cob(E(200,82,76,13)),cob(R(160,62,82,12,4)),cob(STAR(214,40,9,4,5))],
+  frente:[fino('M200 118L206 126H198'),fino('M262 166L232 220')]}),
+  cob('M128 224C128 284 272 284 272 224Z'),cob(E(200,224,74,14)),fino('M150 280L144 290M250 280L256 290'),
+  cob(C(178,206,10)),cob(C(206,196,13)),cob(C(232,208,8)),cob(C(196,174,6)),cob(STAR(160,184,8,3,5))]);
+
+// ================= OVELHINHA =================
+function OVELHA(o={}){
+  const hy=o.pulo?-150:-14,hx=o.pulo?82:70;
+  return [cob(ER(-58,-232,30,14,-22)),cob(ER(58,-232,30,14,22)),
+    cob('M-24 -175C-50 -150 -82 -80 -80 0Q-60 14 -40 2Q-20 16 0 2Q20 16 40 2Q60 14 80 0C82 -80 50 -150 24 -175Z'),
+    fino('M-6 -160Q-14 -90 -22 -8M14 -158Q26 -90 30 -6'),
+    cob(E(-hx,hy,15,21)),cob(E(hx,hy,15,21)),
+    ...[[-30,-270,12],[-12,-278,12],[8,-278,12],[27,-270,12],[-44,-258,9],[43,-258,9]].map(([x,y,r])=>cob(C(x,y,r))),
+    cob(C(0,-215,62)),fino('M-30 -262Q-12 -272 8 -266Q26 -272 38 -260'),
+    
+    ...(o.dorme?[fino('M-38 -218Q-26 -206 -14 -218M14 -218Q26 -206 38 -218')]:OLHOS([-26,-218,13],[26,-218,13])),
+    fino('M-14 -184Q0 -172 14 -184'),fino('M-50 -192l6 -10M-42 -192l6 -10M38 -192l6 -10M46 -192l6 -10')];
+}
+const OV=(x,y,s,o)=>TL(OVELHA(o),x,y,s);
+add('ovelha','ovelhinha',[CHAO(),CORA(70,80,1.2),CORA(330,70,1.4),CORA(50,180),CORA(350,190,1.1),...FLOR(96,258,.9),...FLOR(306,258,.9),...OV(200,284,.9)]);
+add('ovelhapulo','ovelhinha',[CHAO(292),fino('M150 284l-10 8M200 286v10M250 284l10 8'),CORA(70,70,1.3),CORA(330,60,1.5),CORA(56,170),CORA(344,170,1.1),...OV(200,262,.82,{pulo:1})]);
+add('ovelhanana','ovelhinha',[LUA(330,60,32),cob(STAR(60,50,16,7,5)),cob(STAR(110,110,10,4,5)),cob(STAR(276,130,12,5,5)),cob(STAR(360,170,10,4,5)),
+  ZZZ(270,100),NUVEM(70,200,1.1),...OV(200,286,.9,{dorme:1})]);
+add('ovelhajardim','ovelhinha',[CHAO(),...SOL(330,60,26),NUVEM(90,60,1),...FLOR(50,240,1.1),...FLOR(96,264,.8),...FLOR(300,250),...FLOR(350,236,1.1),
+  fino('M70 130q10 -16 20 0q10 -16 20 0M276 140q8 -12 16 0q8 -12 16 0'),...OV(200,288,.8)]);
+add('ovelhadino','ovelhinha',[CHAO(),...SOL(56,50,22),CORA(200,60,1.5),CORA(160,104),CORA(246,96,.9),...TL(ACHA('dinossauro'),170,110,.58),...OV(106,288,.64)]);
+add('ovelhasaci','ovelhinha',[CHAO(),fino('M300 70q8 -10 18 -4q10 6 4 16q-6 8 -14 2M330 110q6 -8 14 -2q6 6 0 12'),CORA(200,70,1.3),...TL(ACHA('saci'),128,78,.74),...OV(104,288,.64)]);
+add('ovelhaemilia','ovelhinha',[CHAO(),CORA(200,50,1.4),CORA(160,92),CORA(240,96,.9),...TL(EMILIA,150,96,.64),...OV(98,288,.64,{pulo:1})]);
+add('ovelhabaloes','ovelhinha',[CHAO(),
+  ...[[120,60],[200,40],[280,64]].map(([x,y])=>fino(`M${x} ${y+40}Q${(x+250)/2} ${(y+230)/2} 251 196`)),
+  ...[[120,60],[200,40],[280,64]].flatMap(([x,y])=>[cob(E(x,y,30,38)),cob(`M${x-6} ${y+38}l6 8l6 -8Z`),fino(`M${x-16} ${y-16}q4 -11 14 -13`)]),
+  cob(STAR(46,170,14,6,5)),cob(STAR(354,180,14,6,5)),...OV(200,290,.62,{pulo:1})]);
+FIGS.push(...NOVOS);
+
+
+/* =========================================================
    3. CORES (30 normais + dourado, prateado e arco-íris)
    ========================================================= */
 const COLORS=['#E53935','#FB8C00','#FDD835','#7CB342','#2E7D32','#00ACC1','#1E88E5','#3949AB','#8E24AA','#EC407A',
@@ -1119,7 +1434,7 @@ const SIZES=[7,16,32];          // tamanho do traço em pixels de tela
 const MAXD=1500;                // maior lado do desenho em pixels (memória do tablet)
 const MAXH=10;                  // quantos passos de desfazer
 const DEBUG=location.hash==='#teste';
-let cat='animais',figure=null,tool='pincel',color=COLORS[0],sizeIdx=1,stampIdx=0;
+let cat=null,figure=null,tool='pincel',color=COLORS[0],sizeIdx=1,stampIdx=0;
 let W=0,H=0,scale=1,labels=null,boxes=null,hist=[],hi=-1,dirty=false,rect=null;
 const wip=new Map();            // desenhos em andamento por figura (enquanto o app está aberto)
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
@@ -1155,7 +1470,7 @@ const SFX={
    7. MONTAGEM DA INTERFACE
    ========================================================= */
 const html=(el,s)=>{el.innerHTML=s;return el};
-document.querySelectorAll('.cat').forEach(b=>html(b,I[b.dataset.cat]));
+html($('hDraw'),I.animais);
 html($('hGallery'),I.galeria);html($('bHome'),I.casa);html($('bUndo'),I.desfazer);html($('bRedo'),I.refazer);
 html($('bTrash'),I.lixo);html($('bSave'),I.guardar);html($('gBack'),I.casa);html($('gDel'),I.lixo+'<span class="bar"></span>'+`<span class="lock">${I.cadeado}</span>`);
 html($('vClose'),I.casa);html($('cIcon'),I.lixo);html($('cNo'),I.nao);html($('cYes'),I.sim);html($('rotate'),I.girar);
@@ -1180,9 +1495,16 @@ function svgLayers(L){return L.map(c=>typeof c==='string'?`<path d="${c}"/>`:
   c.k?`<path d="${c.k}" fill="#263238" stroke="none"/>`:c.w?`<path d="${c.w}" fill="#fff" stroke="none"/>`:
   c.c?(n=>`<clipPath id="r${n}"><path d="${c.c}"/></clipPath><g clip-path="url(#r${n})">${svgLayers(c.l)}</g>`)(++clipN):'').join('')}
 const thumb=f=>`<svg viewBox="0 0 400 300"><g fill="none" stroke="#263238" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">${svgLayers(f.L)}</g></svg>`;
+// categorias dentro do botão Desenhos
+const CATS=[['animais','Animais','gato'],['veiculos','Veículos','carro'],['monstros','Monstrinhos','dragaozinho'],
+  ['folclore','Folclore','saci'],['contos','Contos de fada','chapeuzinho'],['sitio','Sítio','emilia'],['ovelhinha','Ovelhinha','ovelha']];
 function renderGrid(){
+  if(!cat){
+    $('grid').innerHTML=CATS.map(([c,nome,id],i)=>`<button class="card catTile" data-c="${c}" aria-label="${nome}" style="border-color:${BORDERS[i%BORDERS.length]}">${thumb(FIGS.find(f=>f.id===id))}<b>${nome}</b></button>`).join('');
+    $('grid').scrollTop=0;return;
+  }
   const list=FIGS.filter(f=>f.cat===cat);
-  $('grid').innerHTML=`<button class="card blank" data-f="-1" aria-label="folha em branco" style="border-color:#90A4AE">${I.branco}</button>`+
+  $('grid').innerHTML=`<button class="card back" aria-label="voltar" style="border-color:#90A4AE">${I.voltar}</button><button class="card blank" data-f="-1" aria-label="folha em branco" style="border-color:#90A4AE">${I.branco}</button>`+
     list.map((f,i)=>`<button class="card" data-f="${FIGS.indexOf(f)}" aria-label="${f.id}" style="border-color:${BORDERS[i%BORDERS.length]}">${thumb(f)}</button>`).join('');
   $('grid').scrollTop=0;
 }
@@ -1606,8 +1928,11 @@ document.addEventListener('fullscreenchange',fullIcon);document.addEventListener
    17. LIGAÇÃO DOS BOTÕES
    ========================================================= */
 const tap=(el,fn)=>el.addEventListener('click',fn);
-document.querySelectorAll('.cat').forEach(b=>tap(b,()=>{cat=b.dataset.cat;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('on',x===b));renderGrid();SFX.tap()}));
-tap($('grid'),e=>{const b=e.target.closest('.card');if(!b)return;SFX.tap();const i=+b.dataset.f;openEditor(i<0?null:FIGS[i])});
+tap($('hDraw'),()=>{cat=null;renderGrid();SFX.tap()});
+tap($('grid'),e=>{const b=e.target.closest('.card');if(!b)return;SFX.tap();
+  if(b.dataset.c){cat=b.dataset.c;renderGrid();return}
+  if(b.classList.contains('back')){cat=null;renderGrid();return}
+ const i=+b.dataset.f;openEditor(i<0?null:FIGS[i])});
 tap($('toolgrid'),e=>{const b=e.target.closest('.tool');if(!b)return;setTool(b.dataset.t);SFX.pick(TOOLS.indexOf(b.dataset.t))});
 tap($('sizes'),e=>{const b=e.target.closest('.size');if(!b)return;sizeIdx=+b.dataset.s;document.querySelectorAll('.size').forEach(x=>x.classList.toggle('on',x===b));SFX.pick(sizeIdx*4)});
 tap($('stamps'),e=>{const b=e.target.closest('.stamp');if(!b)return;stampIdx=+b.dataset.st;document.querySelectorAll('.stamp').forEach(x=>x.classList.toggle('on',x===b));SFX.stamp()});
