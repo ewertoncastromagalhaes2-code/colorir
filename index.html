@@ -3931,6 +3931,7 @@ I.dfAcha=`<svg viewBox="0 0 48 48"><path d="${R(2,8,21,30,4)}" fill="#E3F2FD" ${
 I.dfOdd=`<svg viewBox="0 0 48 48">${[[4,6,'#EF5350'],[26,6,'#EF5350'],[4,26,'#EF5350'],[26,26,'#42A5F5']].map(([x,y,c])=>`<path d="${R(x,y,18,16,4)}" fill="#fff" ${K}/><circle cx="${x+9}" cy="${y+8}" r="5" fill="${c}" stroke="#263238" stroke-width="2"/>`).join('')}<circle cx="35" cy="34" r="11" fill="none" stroke="#43A047" stroke-width="3"/></svg>`;
 const dfScr=$('difer');
 const DF_CORES=[['#EF5350','vermelhos'],['#42A5F5','azuis'],['#66BB6A','verdes'],['#FFCA28','amarelos'],['#AB47BC','roxos'],['#EC407A','cor-de-rosa']];
+const DF_CENA=['#EF5350','#42A5F5','#66BB6A','#FFCA28','#AB47BC'],DF_LONGE={'#EF5350':['#42A5F5','#66BB6A','#FFCA28'],'#42A5F5':['#EF5350','#FFCA28','#66BB6A'],'#66BB6A':['#EF5350','#AB47BC','#42A5F5'],'#FFCA28':['#42A5F5','#AB47BC','#EF5350'],'#AB47BC':['#FFCA28','#66BB6A']};
 const DF_ANIM=['cachorro','gato','leao','elefante','girafa','macaco','peixe','tartaruga','borboleta','coruja','cavalo','vaca','pinguim','coelho','urso','panda','porco','pato','sapo','raposa','baleia','polvo'];
 const DF_VEIC=['carro','caminhao','onibus','trator','moto','aviao','helicoptero','barco','trem','foguete','bombeiro','ambulancia'];
 const DF_AGUA=['peixe','baleia','polvo'],DF_TERRA=['cachorro','gato','leao','elefante','girafa','macaco','cavalo','vaca','coelho','urso','panda','porco','raposa'];
@@ -3939,7 +3940,7 @@ const dfFig=(id,cor,extra='')=>{const f=figPorId(id);let s=svgLayers(f.L.slice(f
   return `<g fill="none" stroke="#263238" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" ${extra}>${s}</g>`};
 const sorteia=a=>a[(Math.random()*a.length)|0];
 let DF={modo:'menu'};
-function dfNivel(m){DF.modo=m;['dfMenu','dfAcha','dfOdd'].forEach(id=>$(id).classList.toggle('hidden',id!==({menu:'dfMenu',acha:'dfAcha',odd:'dfOdd'})[m]));
+function dfNivel(m){DF.modo=m;DF.trava=false;DF.erros=0;clearTimeout(DF.tAv);['dfMenu','dfAcha','dfOdd'].forEach(id=>$(id).classList.toggle('hidden',id!==({menu:'dfMenu',acha:'dfAcha',odd:'dfOdd'})[m]));
   $('dfStars').style.visibility=m==='menu'?'hidden':'';$('dfInfo').style.display=m==='acha'?'':'none';$('dfAgain').classList.add('hidden');clearTimeout(DF.dica)}
 function dfEstrelas(n,feitas){$('dfStars').innerHTML=Array.from({length:n},(_,i)=>`<span class="${i<feitas?'on':''}">${I.estrela}</span>`).join('')}
 function dfFesta(){const q=$('dfFx').getBoundingClientRect();SFX.save();for(let k=0;k<4;k++)setTimeout(()=>burst(q.width*(.2+.2*k),q.height*.4,null,$('dfFx'),16),k*160);setTimeout(()=>$('dfAgain').classList.remove('hidden'),500)}
@@ -3951,10 +3952,10 @@ let dfAchaFeitas=ls.get('difer.acha',0);
 function dfCena(){const nf=DF_FASES[DF.f],cols=nf.o<=4?2:nf.o<=6?3:4,rows=2,slots=[];
   for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)slots.push([c,r]);
   const sl=embaralha(slots).slice(0,nf.o),cw=400/cols,ch=170/rows,ids=embaralha([...DF_ANIM,...DF_VEIC]).slice(0,nf.o+2);
-  const obj=sl.map(([c,r],i)=>{const w=Math.min(cw,ch*1.33)*.82,h=w*.75;return {id:ids[i],cor:sorteia(DF_CORES)[0],x:c*cw+(cw-w)/2+(Math.random()-.5)*cw*.12,y:118+r*ch+(ch-h)/2,w,h}});
+  const obj=sl.map(([c,r],i)=>{const w=Math.min(cw,ch*1.33)*.82,h=w*.75;return {id:ids[i],cor:sorteia(DF_CENA),x:c*cw+(cw-w)/2+(Math.random()-.5)*cw*.12,y:118+r*ch+(ch-h)/2,w,h}});
   // diferenças: some (some do lado direito), cor (outra cor), troca (outro bicho/veículo), pequeno (fica menor)
   const tipos=['cor','some','troca','pequeno'],dif=embaralha(obj.map((_,i)=>i)).slice(0,nf.d).map((i,k)=>({i,t:k<2?tipos[k]:sorteia(tipos)}));
-  DF.obj=obj;DF.dif=dif.map(d=>{const o=obj[d.i];if(d.t==='cor'){let c;do c=sorteia(DF_CORES)[0];while(c===o.cor);d.cor=c}if(d.t==='troca')d.id=ids[nf.o+(d.i%2)];return d});
+  DF.obj=obj;DF.dif=dif.map(d=>{const o=obj[d.i];if(d.t==='cor')d.cor=sorteia(DF_LONGE[o.cor]);if(d.t==='troca')d.id=ids[nf.o+(d.i%2)];return d});
   DF.dif.forEach(d=>d.ok=false)}
 function dfPainel(lado){const sol=lado&&DF.dif.some(d=>d.t==='solcor');let s=`<svg viewBox="0 0 400 300" class="dfCena"><rect width="400" height="300" fill="#B3E5FC"/><path d="M0 200Q100 170 200 195T400 185V300H0z" fill="#AED581"/>
    <circle cx="350" cy="48" r="26" fill="#FFD54F"/><path d="M60 60a16 16 0 0 1 30-8a14 14 0 0 1 24 10a10 10 0 0 1-4 18H62a12 12 0 0 1-2-20z" fill="#fff"/>`;
@@ -3964,14 +3965,15 @@ function dfPainel(lado){const sol=lado&&DF.dif.some(d=>d.t==='solcor');let s=`<s
   return s+`<g class="dfMarcas"></g></svg>`}
 function dfAchaFase(f){DF.f=f;dfNivel('acha');dfCena();$('dfL').innerHTML=dfPainel(0);$('dfR').innerHTML=dfPainel(1);cortaSvgs(dfScr);
   $('dfInfo').innerHTML=DF.dif.map(()=>'<i></i>').join('');dfEstrelas(DF_FASES.length,dfAchaFeitas);
-  dfFala(f===0?'Ache as diferenças entre os dois desenhos!':`Ache ${DF.dif.length} diferenças!`);dfDica()}
-function dfDica(){clearTimeout(DF.dica);DF.dica=setTimeout(()=>{if(DF.modo!=='acha')return;const d=DF.dif.find(x=>!x.ok);if(!d)return;
+  dfFala(f===0?'Toque no que está diferente entre os dois desenhos!':`Ache ${DF.dif.length} diferenças!`);dfDica()}
+function dfDica(espera=12000){clearTimeout(DF.dica);DF.dica=setTimeout(()=>{if(DF.modo!=='acha')return;const d=DF.dif.find(x=>!x.ok);if(!d)return;
   const o=DF.obj[d.i];[$('dfL'),$('dfR')].forEach(p=>{const g=p.querySelector('.dfMarcas');g.insertAdjacentHTML('beforeend',`<circle class="dfDica" cx="${o.x+o.w/2}" cy="${o.y+o.h/2}" r="${Math.max(o.w,o.h)*.62}"/>`);
-    setTimeout(()=>g.querySelector('.dfDica')&&g.querySelector('.dfDica').remove(),2400)});dfDica()},22000)}
+    setTimeout(()=>g.querySelector('.dfDica')&&g.querySelector('.dfDica').remove(),2400)});dfDica()},espera)}
 function dfToqueAcha(e){const sv=e.target.closest('svg.dfCena');if(!sv||DF.trava)return;const r=sv.getBoundingClientRect(),
     sx=(e.clientX-r.left)/r.width*400,sy=(e.clientY-r.top)/r.height*300;
-  const d=DF.dif.find(d=>{if(d.ok)return false;const o=DF.obj[d.i],m=14;return sx>=o.x-m&&sx<=o.x+o.w+m&&sy>=o.y-m&&sy<=o.y+o.h+m});
-  if(!d){hmm();return}
+  let d=null,melhor=1e9;DF.dif.forEach(x=>{if(x.ok)return;const o=DF.obj[x.i],m=32;if(sx<o.x-m||sx>o.x+o.w+m||sy<o.y-m||sy>o.y+o.h+m)return;
+    const dd=Math.hypot(sx-o.x-o.w/2,sy-o.y-o.h/2);if(dd<melhor){melhor=dd;d=x}});
+  if(!d){hmm();if(++DF.erros>=3){DF.erros=0;dfDica(0)}return}
   d.ok=true;viva();const o=DF.obj[d.i];
   [$('dfL'),$('dfR')].forEach(p=>p.querySelector('.dfMarcas').insertAdjacentHTML('beforeend',`<circle class="dfOk" cx="${o.x+o.w/2}" cy="${o.y+o.h/2}" r="${Math.max(o.w,o.h)*.6}"/>`));
   const n=DF.dif.filter(x=>x.ok).length;$('dfInfo').querySelectorAll('i').forEach((el,k)=>el.classList.toggle('on',k<n));
@@ -3979,7 +3981,8 @@ function dfToqueAcha(e){const sv=e.target.closest('svg.dfCena');if(!sv||DF.trava
   if(n===DF.dif.length){DF.trava=true;if(dfAchaFeitas<=DF.f){dfAchaFeitas=DF.f+1;ls.set('difer.acha',dfAchaFeitas)}dfEstrelas(DF_FASES.length,dfAchaFeitas);
     dfFala(sorteia(['Achou todas! Muito bem!','Que olho bom!','Parabéns, achou tudo!']));clearTimeout(DF.dica);
     setTimeout(()=>{DF.trava=false;if(DF.modo!=='acha')return;if(DF.f+1<DF_FASES.length)dfAchaFase(DF.f+1);else dfFesta()},2600)}}
-$('dfPaineis').addEventListener('pointerdown',e=>{e.preventDefault();dfToqueAcha(e)});
+let dfUlt=0;$('dfPaineis').addEventListener('pointerdown',e=>{e.preventDefault();dfUlt=Date.now();dfToqueAcha(e)});
+$('dfPaineis').addEventListener('click',e=>{if(Date.now()-dfUlt>800)dfToqueAcha(e)});
 
 /* ---------- Qual não combina? ---------- */
 function dfRodadaOdd(r){ // dificuldade sobe com a rodada
