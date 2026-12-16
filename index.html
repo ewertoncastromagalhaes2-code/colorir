@@ -266,6 +266,32 @@ svg.pauta{width:100%;height:100%;max-height:100%}
 @media (orientation:portrait){#dfPaineis{flex-direction:column}.dfP{max-width:100%;max-height:calc((100% - 14px)/2)}#dfCards{grid-template-columns:repeat(2,1fr);max-width:560px}#dfMenu{flex-direction:column}}
 @media (max-height:640px){#dfBack{height:64px;width:80px}#dfStars span{width:30px;height:30px}.dfMb b{font-size:21px}}
 
+
+#domi{flex-direction:column;gap:10px;background:#E0F2F1;--dmS:min(calc((100vw - 70px)/(var(--dmN,4)*2.25)),calc((100vh - 150px)/4.2),120px)}
+#domi header{display:flex;gap:12px;align-items:center}
+#dmBack{width:96px;height:80px;border-radius:24px;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.15);flex:0 0 auto}
+#dmBack svg{width:54px;height:54px}
+#dmStars{display:flex;gap:4px}#dmStars span{width:38px;height:38px;opacity:.25;filter:grayscale(1)}#dmStars span.on{opacity:1;filter:none}#dmStars svg{width:100%;height:100%}
+#dmWrap{flex:1;position:relative;min-height:0;display:flex;flex-direction:column;justify-content:space-around;align-items:center;gap:10px}
+#dmMesa{display:flex;align-items:center;justify-content:center;gap:4px;padding:16px 10px;border-radius:30px;background:#80CBC4;box-shadow:inset 0 4px 0 rgba(0,0,0,.08);min-height:calc(var(--dmS) + 32px);max-width:100%}
+#dmMao{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;max-width:100%}
+.dmT{display:flex;align-items:center;gap:0;padding:5px;border-radius:18px;background:#fff;border:0;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.dmT i{width:4px;align-self:stretch;margin:4px 3px;border-radius:2px;background:#263238}
+.dmH{width:var(--dmS);height:var(--dmS);border-radius:13px;display:flex;align-items:center;justify-content:center}
+.dmH svg{width:86%;height:86%}
+#dmMao .dmT{transform:scale(1.08)}
+.dmT.mesa{box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.dmT.novo{animation:dmpop .45s ease-out}
+.dmH.ponta{box-shadow:0 0 0 5px #FFEB3B;animation:pulse 1.2s ease-in-out infinite}
+.dmT.mexe{animation:mexe .45s}
+.dmT.dica{animation:dmdica .7s 3}
+@keyframes dmpop{from{transform:scale(1.5);opacity:.3}}
+@keyframes dmdica{50%{transform:scale(1.2) translateY(-8px)}}
+#dmFx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#dmAgain{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:75px;background:#7E57C2;box-shadow:0 0 0 8px #fff,0 12px 0 8px rgba(0,0,0,.18);animation:pulse 1.1s ease-in-out infinite;z-index:3}
+#dmAgain svg{width:96px;height:96px}#dmAgain.hidden{display:none}
+@media (max-height:640px){#dmBack{height:64px;width:80px}#dmStars span{width:30px;height:30px}}
+
 @keyframes mexe{20%{transform:translateX(-12px) rotate(-3deg)}40%{transform:translateX(10px) rotate(3deg)}60%{transform:translateX(-7px)}80%{transform:translateX(5px)}}
 .card.menuTile{height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-width:0}
 .card.menuTile svg{width:auto;height:56%;max-width:78%}
@@ -618,6 +644,10 @@ svg.pauta{width:100%;height:100%;max-height:100%}
     <div id="dfOdd" class="hidden"><div id="dfCards"></div></div>
     <div id="dfFx"></div><button id="dfAgain" class="hidden" aria-label="Jogar de novo"></button>
   </div>
+</div>
+<div id="domi" class="screen hidden">
+  <header><button id="dmBack" aria-label="Voltar"></button><div id="dmStars"></div><span class="sp"></span></header>
+  <div id="dmWrap"><div id="dmMesa"></div><div id="dmMao"></div><div id="dmFx"></div><button id="dmAgain" class="hidden" aria-label="Jogar de novo"></button></div>
 </div>
 <div id="anim" class="hidden"><button id="aBack" aria-label="Voltar"></button><canvas id="aCv"></canvas><div id="aFx"></div></div>
 
@@ -1828,7 +1858,7 @@ const CATS=[['animais','Animais','gato'],['veiculos','Veículos','carro'],['mons
   ['folclore','Folclore','saci'],['contos','Contos de fada','chapeuzinho'],['sitio','Sítio','emilia'],['ovelhinha','Ovelhinha','ovelha']];
 const MENU=[['desenhos','Desenhos','pincel','#C8E6C9'],['quebra','Quebra-cabeça','quebra','#FFF59D'],['pontos','Ligar os pontos','pontos','#FFE0B2'],
   ['letras','Letras e números','letras','#E1BEE7'],['musica','Música','piano','#B3E5FC'],['jogos','Jogos','jogos','#C5CAE9'],['galeria','Galeria','galeria','#FFCCBC']];
-const JOGOS=[['memoria','Jogo da memória','memoria','#C5CAE9'],['sombras','Sombras','sombras','#FFE082'],['sons','Sons dos bichos','sons','#FFCCBC'],['labirinto','Labirinto','labirinto','#DCEDC8'],['diferente','Diferenças','diferente','#FFE0B2']];
+const JOGOS=[['memoria','Jogo da memória','memoria','#C5CAE9'],['sombras','Sombras','sombras','#FFE082'],['sons','Sons dos bichos','sons','#FFCCBC'],['labirinto','Labirinto','labirinto','#DCEDC8'],['diferente','Diferenças','diferente','#FFE0B2'],['domino','Dominó','domino','#B2DFDB']];
 function renderGrid(){
   $('grid').classList.toggle('menu',!cat||cat==='jogos');$('grid').classList.toggle('jogosMenu',cat==='jogos');$('hDraw').style.visibility=cat?'':'hidden';
   if(!cat||cat==='jogos'){
@@ -1861,7 +1891,7 @@ function setTool(t){
 /* =========================================================
    8. NAVEGAÇÃO ENTRE TELAS
    ========================================================= */
-function show(el){[home,editor,gallery,puzzle,dotsScr,letrasScr,document.getElementById('piano'),document.getElementById('memo'),document.getElementById('sombras'),document.getElementById('sons'),document.getElementById('papai'),document.getElementById('labi'),document.getElementById('difer')].forEach(s=>s.classList.toggle('hidden',s!==el))}
+function show(el){[home,editor,gallery,puzzle,dotsScr,letrasScr,document.getElementById('piano'),document.getElementById('memo'),document.getElementById('sombras'),document.getElementById('sons'),document.getElementById('papai'),document.getElementById('labi'),document.getElementById('difer'),document.getElementById('domi')].forEach(s=>s.classList.toggle('hidden',s!==el))}
 const figKey=()=>figure?figure.id:'livre';
 function openEditor(f){
   figure=f;show(editor);$('bAnim').style.display=f?'':'none';
@@ -2425,7 +2455,7 @@ tap($('bAnim'),()=>{SFX.tap();animStart()});
 tap($('aBack'),()=>{SFX.tap();animStop()});
 
 tap($('grid'),e=>{const b=e.target.closest('.card');if(!b)return;SFX.tap();
-  if(b.dataset.menu){const m=b.dataset.menu;if(m==='desenhos'){cat='desenhos';renderGrid()}else if(m==='jogos'){SFX.tap();cat='jogos';renderGrid()}else if(m==='labirinto')abreLabirinto();else if(m==='diferente')abreDiferencas();else if(m==='musica')abrePiano();else if(m==='memoria')abreMemo();else if(m==='sombras')abreSombras();else if(m==='sons')abreSons();else $({quebra:'hPuzzle',pontos:'hDots',letras:'hLetras',galeria:'hGallery'}[m]).click();return}
+  if(b.dataset.menu){const m=b.dataset.menu;if(m==='desenhos'){cat='desenhos';renderGrid()}else if(m==='jogos'){SFX.tap();cat='jogos';renderGrid()}else if(m==='labirinto')abreLabirinto();else if(m==='diferente')abreDiferencas();else if(m==='domino')abreDomino();else if(m==='musica')abrePiano();else if(m==='memoria')abreMemo();else if(m==='sombras')abreSombras();else if(m==='sons')abreSons();else $({quebra:'hPuzzle',pontos:'hDots',letras:'hLetras',galeria:'hGallery'}[m]).click();return}
   if(b.dataset.c){cat=b.dataset.c;renderGrid();return}
   if(b.classList.contains('back')){cat=cat==='desenhos'?null:'desenhos';renderGrid();return}
  const i=+b.dataset.f;openEditor(i<0?null:FIGS[i])});
@@ -4015,6 +4045,52 @@ tap($('dfBack'),()=>{SFX.tap();calar();if(DF.modo==='menu')show(home);else dfNiv
 html($('dfBack'),I.casa);html($('dfAgain'),I.deNovo);
 html($('dfMAcha'),I.dfAcha+'<b>Ache as diferenças</b>');html($('dfMOdd'),I.dfOdd+'<b>Qual não combina?</b>');
 function abreDiferencas(){show(dfScr);dfNivel('menu')}
+
+/* ===== Dominó de bichos (4 e 5 anos): encaixe a peça com o bicho igual na ponta ===== */
+I.domino=`<svg viewBox="0 0 48 48"><g transform="rotate(-18 24 24)"><path d="${R(6,15,36,18,5)}" fill="#fff" ${K}/><path d="M24 16v16" stroke="#263238" stroke-width="3"/><circle cx="15" cy="24" r="4.5" fill="#FFCA28" stroke="#263238" stroke-width="2"/><circle cx="33" cy="24" r="4.5" fill="#42A5F5" stroke="#263238" stroke-width="2"/></g></svg>`;
+const dmScr=$('domi');
+const DM_BICHOS=[['girafa','girafa','#FFE082'],['cachorro','cachorro','#FFCC80'],['gato','gato','#B39DDB'],['porco','porquinho','#F8BBD0'],['pato','pato','#FFF59D'],['leao','leão','#FFB74D'],
+  ['elefante','elefante','#B0BEC5'],['coelho','coelho','#E1BEE7'],['sapo','sapo','#A5D6A7'],['macaco','macaco','#BCAAA4'],['vaca','vaca','#E0E0E0'],['pinguim','pinguim','#90CAF9'],['urso','urso','#D7CCC8']];
+const DM_FASES=[2,3,3,4,5,6];
+let DM={f:0,mesa:[],mao:[],trava:false},dmFeitas=ls.get('domino.feitas',0);
+const dmBicho=id=>DM_BICHOS.find(b=>b[0]===id);
+const dmMeia=(id,cls='')=>{const b=dmBicho(id);return `<span class="dmH ${cls}" style="background:${b[2]}">${bichoSvg(figPorId(id))}</span>`};
+function dmEstrelas(){$('dmStars').innerHTML=DM_FASES.map((_,i)=>`<span class="${i<dmFeitas?'on':''}">${I.estrela}</span>`).join('')}
+function dmDesenha(novo=-1){const n=DM.mesa.length;
+  $('dmMesa').innerHTML=DM.mesa.map((p,i)=>`<span class="dmT mesa${i===novo?' novo':''}">${dmMeia(p[0],i===0&&DM.mao.length?'ponta':'')}<i></i>${dmMeia(p[1],i===n-1&&DM.mao.length?'ponta':'')}</span>`).join('');
+  $('dmMao').innerHTML=DM.mao.map((p,i)=>`<button class="dmT" data-i="${i}" aria-label="peça ${i+1}">${dmMeia(p[0])}<i></i>${dmMeia(p[1])}</button>`).join('');
+  const tot=n+DM.mao.length;dmScr.style.setProperty('--dmN',Math.max(tot,4));
+  cortaSvgs(dmScr)}
+function dmFase(f){DM.f=f;DM.trava=false;$('dmAgain').classList.add('hidden');
+  const k=DM_FASES[f],seq=embaralha(DM_BICHOS.map(b=>b[0])).slice(0,k+2);   // bichos todos diferentes: sempre tem jeito de terminar
+  const pecas=[];for(let i=0;i<=k;i++)pecas.push([seq[i],seq[i+1]]);
+  const ini=(Math.random()*(k+1))|0;DM.mesa=[pecas[ini]];
+  DM.mao=embaralha(pecas.filter((_,i)=>i!==ini)).map(p=>Math.random()<.5?[p[1],p[0]]:p);
+  dmEstrelas();dmDesenha();dmDica();
+  if(fala.ok)falar([f===0?'Ache a peça que tem o mesmo bicho da ponta!':'Qual peça encaixa?'])}
+function dmEncaixe(p){const L=DM.mesa[0][0],Rr=DM.mesa[DM.mesa.length-1][1];
+  if(p[1]===L)return ['e',p];if(p[0]===L)return ['e',[p[1],p[0]]];
+  if(p[0]===Rr)return ['d',p];if(p[1]===Rr)return ['d',[p[1],p[0]]];return null}
+function dmDica(){clearTimeout(DM.dica);DM.dica=setTimeout(()=>{if(!dmScr.classList.contains('hidden')&&!DM.trava){
+  const i=DM.mao.findIndex(p=>dmEncaixe(p));const b=$('dmMao').querySelector(`[data-i="${i}"]`);if(b){b.classList.remove('dica');void b.offsetWidth;b.classList.add('dica')}dmDica()}},12000)}
+tap($('dmMao'),e=>{const b=e.target.closest('.dmT');if(!b||DM.trava)return;const i=+b.dataset.i,enc=dmEncaixe(DM.mao[i]);
+  if(!enc){hmm();b.classList.remove('mexe');void b.offsetWidth;b.classList.add('mexe');return}
+  const bicho=enc[0]==='e'?DM.mesa[0][0]:DM.mesa[DM.mesa.length-1][1];
+  DM.mao.splice(i,1);if(enc[0]==='e')DM.mesa.unshift(enc[1]);else DM.mesa.push(enc[1]);
+  viva();dmDesenha(enc[0]==='e'?0:DM.mesa.length-1);dmDica();
+  const nv=$('dmMesa').querySelector('.novo'),q=$('dmFx').getBoundingClientRect();
+  if(nv){const r=nv.getBoundingClientRect();burst(r.left-q.left+r.width/2,r.top-q.top+r.height/2,null,$('dmFx'),12)}
+  const nome=dmBicho(bicho)[1];
+  if(!DM.mao.length){DM.trava=true;clearTimeout(DM.dica);if(dmFeitas<=DM.f){dmFeitas=DM.f+1;ls.set('domino.feitas',dmFeitas)}dmEstrelas();
+    if(fala.ok)falar([sorteia(['Muito bem! Terminou o dominó!','Isso! Encaixou todas!','Parabéns!'])]);
+    setTimeout(()=>{if(dmScr.classList.contains('hidden'))return;
+      if(DM.f+1<DM_FASES.length)dmFase(DM.f+1);
+      else{SFX.save();const q2=$('dmFx').getBoundingClientRect();for(let k=0;k<4;k++)setTimeout(()=>burst(q2.width*(.2+.2*k),q2.height*.4,null,$('dmFx'),16),k*160);setTimeout(()=>$('dmAgain').classList.remove('hidden'),500)}},2400)}
+  else if(fala.ok)falar([`${nome[0].toUpperCase()+nome.slice(1)} com ${nome}!`])});
+tap($('dmAgain'),()=>{SFX.tap();dmFase(0)});
+tap($('dmBack'),()=>{SFX.tap();calar();clearTimeout(DM.dica);DM.trava=false;show(home)});
+html($('dmBack'),I.casa);html($('dmAgain'),I.deNovo);
+function abreDomino(){show(dmScr);dmFase(Math.min(dmFeitas,DM_FASES.length-1))}
 
 if(!cat)renderGrid();
 tap($('hLetras'),()=>{SFX.tap();show(letrasScr);escolherVoz();lGridShow()});
