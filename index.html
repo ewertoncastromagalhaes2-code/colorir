@@ -215,6 +215,7 @@ svg.pauta{width:100%;height:100%;max-height:100%}
 .lbF{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.55);border:0;padding:4px;font:800 20px system-ui;color:#558B2F}
 .lbF.on{background:#fff}.lbF svg{width:100%;height:100%}
 .lbF.at{box-shadow:0 0 0 4px #33691E}
+#lbStars{--lbS:min(48px,calc((100vw - 150px)/18 - 5px));gap:5px;flex-wrap:nowrap}#lbStars .lbF{flex:0 0 auto;width:var(--lbS);height:var(--lbS);min-width:0;min-height:0;padding:3px;border-radius:12px;font-size:calc(var(--lbS)*.42)}
 #lbWrap{flex:1;position:relative;min-height:0}
 #lbBoard{position:absolute;inset:0;touch-action:none;-webkit-user-select:none;user-select:none}
 #lbBoard svg{width:100%;height:100%;display:block}
@@ -3885,17 +3886,19 @@ const LAMA=(cx,cy,s)=>{const k=s/100,e=(x,y,a,b,f)=>`<ellipse cx="${cx+x*k}" cy=
    `<circle cx="${cx+14*k}" cy="${cy-2*k}" r="${4*k}" fill="none" stroke="#A1887F" stroke-width="${2.5*k}"/><circle cx="${cx-22*k}" cy="${cy+16*k}" r="${3*k}" fill="none" stroke="#A1887F" stroke-width="${2*k}"/></g>`};
 I.labirinto=`<svg viewBox="0 0 48 48"><path d="${R(3,5,42,38,7)}" fill="#C5E1A5" ${K}/><path d="M9 11h30M9 11v26M17 19h14v10M17 19v18M25 27v10M39 11v18M31 37h8" fill="none" stroke="#2E7D32" stroke-width="3.2" stroke-linecap="round"/>${BOLOTA(13,15,11)}${LAMA(35,33,12)}</svg>`;
 
-const LB_FASES=[[3,2],[4,2],[4,3],[5,3],[6,3],[6,4],[7,4],[8,4],[8,5],[9,5],[10,5],[10,6]];
+const LB_FASES=[[3,2],[4,2],[4,3],[5,3],[6,3],[6,4],[7,4],[8,4],[8,5],[9,5],[10,5],[10,6],[11,6],[12,6],[12,7],[13,7],[14,7],[14,8]];
 const labScr=$('labi');
 let LB={f:0,cols:0,rows:0,w:null,pos:0,trilha:[],alvo:0,arr:false,fim:false,cel:0,ox:0,oy:0,seed:1};
 let lbFeitas=ls.get('labi.feitas',0);
 function lbRand(){LB.seed=(LB.seed*16807)%2147483647;return LB.seed/2147483647}
 function lbGera(){const {cols,rows}=LB,n=cols*rows,w=[];for(let i=0;i<n;i++)w.push({n:1,s:1,l:1,o:1});
   const vis=new Uint8Array(n),pilha=[0];vis[0]=1;
-  while(pilha.length){const c=pilha[pilha.length-1],x=c%cols,y=(c/cols)|0,viz=[];
+  // das fases 7 em diante, às vezes o caminho volta a crescer de um ponto antigo: mais bifurcações e becos sem saída
+  const galho=LB.f>=6?(LB.f>=12?.4:.25):0;
+  while(pilha.length){const k=galho&&lbRand()<galho?(lbRand()*pilha.length)|0:pilha.length-1,c=pilha[k],x=c%cols,y=(c/cols)|0,viz=[];
     if(y>0&&!vis[c-cols])viz.push(['n',c-cols,'s']);if(y<rows-1&&!vis[c+cols])viz.push(['s',c+cols,'n']);
     if(x>0&&!vis[c-1])viz.push(['o',c-1,'l']);if(x<cols-1&&!vis[c+1])viz.push(['l',c+1,'o']);
-    if(!viz.length){pilha.pop();continue}
+    if(!viz.length){pilha.splice(k,1);continue}
     const [d,v,dv]=viz[(lbRand()*viz.length)|0];w[c][d]=0;w[v][dv]=0;vis[v]=1;pilha.push(v)}
   LB.w=w;
   // a lama fica na casa mais longe do começo, no lado direito
@@ -4143,7 +4146,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 }
 // número da versão, discreto no canto da tela inicial, para conferir se o tablet já pegou a versão nova
-(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 17/12 09h08</div>')})();
+(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 17/12 09h13</div>')})();
 </script>
 <style>#versao{position:fixed;right:12px;bottom:6px;font:600 13px system-ui,sans-serif;color:rgba(0,0,0,.38);pointer-events:none;z-index:5}</style>
 </body>
