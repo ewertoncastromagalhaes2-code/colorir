@@ -68,6 +68,8 @@ button:disabled{opacity:.35}
 #moBack,#soBack{width:96px;height:80px;border-radius:24px;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.15);flex:0 0 auto}
 #moBack svg,#soBack svg{width:54px;height:54px}
 #moLevels{display:flex;gap:12px}
+@media (max-width:1100px){#moLevels{gap:8px}.mol{width:78px;height:70px}}
+@media (max-width:900px){.mol{width:66px;height:62px}}
 .mol{width:96px;height:80px;border-radius:24px;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.15);padding:4px}
 .mol svg{width:100%;height:100%}
 .mol.on{background:#EDE7F6;box-shadow:0 0 0 6px #7E57C2,0 6px 0 6px rgba(0,0,0,.15)}
@@ -3540,15 +3542,15 @@ const SINT={
  vaca:()=>{tone(140,1.1,'sawtooth',.08,1.25);tone(280,1.1,'triangle',.05,1.2)},
  pato:()=>[0,.22,.44].forEach(d=>tone(480,.14,'square',.06,.8,d)),
  sapo:()=>[0,.12,.5,.62].forEach(d=>tone(110,.1,'square',.08,.9,d)),
- porco:()=>[0,.3].forEach(d=>{tone(260,.2,'sawtooth',.08,.7,d);chiado(.2,900,400,.1,d)}),
+ porco:()=>[0,.32,.62].forEach(d=>{tone(210,.17,'sawtooth',.09,.68,d);tone(105,.17,'square',.05,.7,d);chiado(.16,1100,350,.14,d)}),
  ovelha:()=>[0,.06,.12,.18,.24,.3].forEach((d,i)=>tone(i%2?380:420,.08,'sawtooth',.06,1,d)),
  cavalo:()=>[0,.16,.38,.54,.76,.92].forEach((d,i)=>tone(i%2?620:880,.06,'triangle',.16,.5,d)),
  macaco:()=>[0,.18,.42,.6].forEach((d,i)=>tone(i<2?420:700,.15,'square',.05,i<2?1.4:.8,d)),
  leao:()=>{chiado(1.3,500,140,.35);tone(95,1.2,'sawtooth',.09,.7)},
  coruja:()=>[0,.55].forEach(d=>tone(420,.42,'sine',.18,.86,d))};
-function somBicho(id){const temVoz=fala.ok&&(fala.voz||(escolherVoz(),fala.voz));
-  const antes=id==='coruja'||id==='cavalo'||id==='leao'||id==='porco'||id==='sapo';if(antes||!temVoz)SINT[id]&&SINT[id]();
-  if(temVoz)setTimeout(()=>falar([SONS[id]]),id==='cavalo'||id==='leao'?1100:antes?800:0);
+// o som do bicho é sempre gerado pelo app (a voz do tablet soletrava as onomatopeias); a voz só fala frases normais
+const SN_NOME={cachorro:'o cachorro',gato:'o gato',vaca:'a vaca',pato:'o pato',sapo:'o sapo',porco:'o porco',ovelha:'a ovelha',cavalo:'o cavalo',macaco:'o macaco',leao:'o leão',coruja:'a coruja'};
+function somBicho(id){SINT[id]&&SINT[id]();
   const b=$('snPlay');b.classList.remove('toca');void b.offsetWidth;b.classList.add('toca')}
 let SN={fila:[],r:0,alvo:null,trava:false};
 function snStars(){$('snStars').innerHTML=Object.keys(SONS).map((_,i)=>`<span class="${i<SN.r?'on':''}">${I.estrela}</span>`).join('')}
@@ -3559,7 +3561,7 @@ function snRodada(){const alvo=SN.fila[SN.r];SN.alvo=alvo;SN.trava=false;
 function snNovo(){SN.fila=embaralha(Object.keys(SONS));SN.r=0;$('snAgain').classList.add('hidden');snRodada()}
 tap($('snPlay'),()=>{if(SN.alvo)somBicho(SN.alvo)});
 tap($('snOpts'),e=>{const b=e.target.closest('.so');if(!b||SN.trava)return;
-  if(b.dataset.id===SN.alvo){SN.trava=true;calar();viva();b.classList.add('ok');
+  if(b.dataset.id===SN.alvo){SN.trava=true;calar();viva();b.classList.add('ok');if(fala.ok)setTimeout(()=>falar([`Isso! É ${SN_NOME[SN.alvo]}!`]),350);
     const q=$('snFx').getBoundingClientRect(),r=b.getBoundingClientRect();burst(r.left-q.left+r.width/2,r.top-q.top+r.height/2,null,$('snFx'),18);
     SN.r++;snStars();
     if(SN.r>=SN.fila.length)setTimeout(()=>{SFX.save();for(let k=0;k<4;k++)setTimeout(()=>burst(q.width*(.2+.2*k),q.height*.4,null,$('snFx'),16),k*160);$('snAgain').classList.remove('hidden')},700);
@@ -4138,8 +4140,11 @@ if(DEBUG){
 <script>
 // versão instalável: guarda o app no tablet para abrir sem internet
 if('serviceWorker' in navigator&&location.protocol==='https:'){
-  addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+  addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 }
+// número da versão, discreto no canto da tela inicial, para conferir se o tablet já pegou a versão nova
+(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 17/12 09h00</div>')})();
 </script>
+<style>#versao{position:fixed;right:12px;bottom:6px;font:600 13px system-ui,sans-serif;color:rgba(0,0,0,.38);pointer-events:none;z-index:5}</style>
 </body>
 </html>
