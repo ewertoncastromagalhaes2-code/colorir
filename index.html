@@ -267,7 +267,7 @@ svg.pauta{width:100%;height:100%;max-height:100%}
 @media (max-height:640px){#dfBack{height:64px;width:80px}#dfStars span{width:30px;height:30px}.dfMb b{font-size:21px}}
 
 
-#domi{flex-direction:column;gap:10px;background:#E0F2F1;--dmS:min(calc((100vw - 70px)/(var(--dmN,4)*2.25)),calc((100vh - 150px)/4.2),120px)}
+#domi{flex-direction:column;gap:10px;background:#E0F2F1;--dmS:min(calc((100vw - 70px)/(var(--dmN,4)*2.25)),calc((100vh - 170px)/5),120px)}
 #domi header{display:flex;gap:12px;align-items:center}
 #dmBack{width:96px;height:80px;border-radius:24px;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.15);flex:0 0 auto}
 #dmBack svg{width:54px;height:54px}
@@ -284,6 +284,7 @@ svg.pauta{width:100%;height:100%;max-height:100%}
 .dmT.novo{animation:dmpop .45s ease-out}
 .dmH.ponta{box-shadow:0 0 0 5px #FFEB3B;animation:pulse 1.2s ease-in-out infinite}
 .dmT.mexe{animation:mexe .45s}
+.dmT.sobra{opacity:.25;transform:scale(.85);transition:.5s}
 .dmT.dica{animation:dmdica .7s 3}
 @keyframes dmpop{from{transform:scale(1.5);opacity:.3}}
 @keyframes dmdica{50%{transform:scale(1.2) translateY(-8px)}}
@@ -4051,21 +4052,23 @@ I.domino=`<svg viewBox="0 0 48 48"><g transform="rotate(-18 24 24)"><path d="${R
 const dmScr=$('domi');
 const DM_BICHOS=[['girafa','girafa','#FFE082'],['cachorro','cachorro','#FFCC80'],['gato','gato','#B39DDB'],['porco','porquinho','#F8BBD0'],['pato','pato','#FFF59D'],['leao','leão','#FFB74D'],
   ['elefante','elefante','#B0BEC5'],['coelho','coelho','#E1BEE7'],['sapo','sapo','#A5D6A7'],['macaco','macaco','#BCAAA4'],['vaca','vaca','#E0E0E0'],['pinguim','pinguim','#90CAF9'],['urso','urso','#D7CCC8']];
-const DM_FASES=[2,3,3,4,5,6];
+const DM_FASES=[2,3,3,4,5,6],DM_FALSAS=[1,1,2,2,3,3];   // peças que não encaixam em lugar nenhum, para ter desafio
 let DM={f:0,mesa:[],mao:[],trava:false},dmFeitas=ls.get('domino.feitas',0);
 const dmBicho=id=>DM_BICHOS.find(b=>b[0]===id);
 const dmMeia=(id,cls='')=>{const b=dmBicho(id);return `<span class="dmH ${cls}" style="background:${b[2]}">${bichoSvg(figPorId(id))}</span>`};
 function dmEstrelas(){$('dmStars').innerHTML=DM_FASES.map((_,i)=>`<span class="${i<dmFeitas?'on':''}">${I.estrela}</span>`).join('')}
 function dmDesenha(novo=-1){const n=DM.mesa.length;
-  $('dmMesa').innerHTML=DM.mesa.map((p,i)=>`<span class="dmT mesa${i===novo?' novo':''}">${dmMeia(p[0],i===0&&DM.mao.length?'ponta':'')}<i></i>${dmMeia(p[1],i===n-1&&DM.mao.length?'ponta':'')}</span>`).join('');
+  $('dmMesa').innerHTML=DM.mesa.map((p,i)=>`<span class="dmT mesa${i===novo?' novo':''}">${dmMeia(p[0],i===0&&DM.mao.some(q=>dmEncaixe(q))?'ponta':'')}<i></i>${dmMeia(p[1],i===n-1&&DM.mao.some(q=>dmEncaixe(q))?'ponta':'')}</span>`).join('');
   $('dmMao').innerHTML=DM.mao.map((p,i)=>`<button class="dmT" data-i="${i}" aria-label="peça ${i+1}">${dmMeia(p[0])}<i></i>${dmMeia(p[1])}</button>`).join('');
-  const tot=n+DM.mao.length;dmScr.style.setProperty('--dmN',Math.max(tot,4));
+  dmScr.style.setProperty('--dmN',Math.max(DM_FASES[DM.f]+1,4));
   cortaSvgs(dmScr)}
 function dmFase(f){DM.f=f;DM.trava=false;$('dmAgain').classList.add('hidden');
   const k=DM_FASES[f],seq=embaralha(DM_BICHOS.map(b=>b[0])).slice(0,k+2);   // bichos todos diferentes: sempre tem jeito de terminar
   const pecas=[];for(let i=0;i<=k;i++)pecas.push([seq[i],seq[i+1]]);
   const ini=(Math.random()*(k+1))|0;DM.mesa=[pecas[ini]];
-  DM.mao=embaralha(pecas.filter((_,i)=>i!==ini)).map(p=>Math.random()<.5?[p[1],p[0]]:p);
+  const fora=embaralha(DM_BICHOS.map(b=>b[0]).filter(id=>!seq.includes(id)));   // bichos que não estão na fila: nunca encaixam
+  const falsas=Array.from({length:DM_FALSAS[f]},(_,i)=>[fora[(2*i)%fora.length],fora[(2*i+1)%fora.length]]);
+  DM.mao=embaralha([...pecas.filter((_,i)=>i!==ini),...falsas]).map(p=>Math.random()<.5?[p[1],p[0]]:p);
   dmEstrelas();dmDesenha();dmDica();
   if(fala.ok)falar([f===0?'Ache a peça que tem o mesmo bicho da ponta!':'Qual peça encaixa?'])}
 function dmEncaixe(p){const L=DM.mesa[0][0],Rr=DM.mesa[DM.mesa.length-1][1];
@@ -4081,7 +4084,7 @@ tap($('dmMao'),e=>{const b=e.target.closest('.dmT');if(!b||DM.trava)return;const
   const nv=$('dmMesa').querySelector('.novo'),q=$('dmFx').getBoundingClientRect();
   if(nv){const r=nv.getBoundingClientRect();burst(r.left-q.left+r.width/2,r.top-q.top+r.height/2,null,$('dmFx'),12)}
   const nome=dmBicho(bicho)[1];
-  if(!DM.mao.length){DM.trava=true;clearTimeout(DM.dica);if(dmFeitas<=DM.f){dmFeitas=DM.f+1;ls.set('domino.feitas',dmFeitas)}dmEstrelas();
+  if(!DM.mao.some(p=>dmEncaixe(p))){DM.trava=true;$('dmMao').querySelectorAll('.dmT').forEach(b=>b.classList.add('sobra'));clearTimeout(DM.dica);if(dmFeitas<=DM.f){dmFeitas=DM.f+1;ls.set('domino.feitas',dmFeitas)}dmEstrelas();
     if(fala.ok)falar([sorteia(['Muito bem! Terminou o dominó!','Isso! Encaixou todas!','Parabéns!'])]);
     setTimeout(()=>{if(dmScr.classList.contains('hidden'))return;
       if(DM.f+1<DM_FASES.length)dmFase(DM.f+1);
