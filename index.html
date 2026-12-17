@@ -98,7 +98,7 @@ button:disabled{opacity:.35}
 #soShadow{flex:1.15;min-height:0;background:#fff;border-radius:28px;box-shadow:0 8px 0 rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;padding:12px}
 #soShadow svg{height:100%;width:auto;max-width:100%}
 #soShadow.revela svg{animation:mbate .5s ease-out}
-#soOpts{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,3vw,30px)}
+#soOpts{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,3vw,30px)}
 .so{border-radius:26px;background:#fff;box-shadow:0 8px 0 rgba(0,0,0,.15);padding:10px;min-height:0}
 .so{position:relative;overflow:hidden}.so svg{position:absolute;left:10px;top:10px;width:calc(100% - 20px);height:calc(100% - 20px)}
 .so.ok{box-shadow:0 0 0 7px #43A047,0 8px 0 7px rgba(0,0,0,.15)}
@@ -3509,7 +3509,7 @@ let SO={fila:[],r:0,alvo:null,trava:false};
 function soStars(){$('soStars').innerHTML=SOMB.map((_,i)=>`<span class="${i<SO.r?'on':''}">${I.estrela}</span>`).join('')}
 function soRodada(){
   const alvo=SO.fila[SO.r];SO.alvo=alvo;SO.trava=false;
-  const ids=[alvo,...embaralha(POOL.filter(x=>x!==alvo)).slice(0,2)];
+  const ids=[alvo,...embaralha(POOL.filter(x=>x!==alvo)).slice(0,3)];
   $('soShadow').innerHTML=sombraSvg(figPorId(alvo));$('soShadow').classList.remove('revela');
   $('soOpts').innerHTML=embaralha(ids).map(id=>`<button class="so" data-id="${id}" aria-label="bichinho">${bichoSvg(figPorId(id))}</button>`).join('');
   cortaSvgs(sombScr);soStars()}
@@ -4143,7 +4143,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 }
 // número da versão, discreto no canto da tela inicial, para conferir se o tablet já pegou a versão nova
-(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 17/12 09h04</div>')})();
+(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 17/12 09h08</div>')})();
 </script>
 <style>#versao{position:fixed;right:12px;bottom:6px;font:600 13px system-ui,sans-serif;color:rgba(0,0,0,.38);pointer-events:none;z-index:5}</style>
 </body>
