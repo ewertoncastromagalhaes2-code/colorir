@@ -2996,6 +2996,9 @@ I.outra=`<svg viewBox="0 0 48 48"><path d="M38 20A15 15 0 0 0 10 16M10 28A15 15 
 const FALA_MODO='nome';
 const NOME_LETRA={A:'á',B:'bê',C:'cê',D:'dê',E:'é',F:'éfe',G:'gê',H:'agá',I:'í',J:'jóta',K:'cá',L:'éle',M:'ême',N:'êne',O:'ó',P:'pê',Q:'quê',R:'érre',S:'ésse',T:'tê',U:'ú',V:'vê',W:'dáblio',X:'xis',Y:'ípsilon',Z:'zê'};
 const SOM_LETRA={A:'aaa',B:'bá',C:'cá',D:'dá',E:'éee',F:'fá',G:'gá',H:'agá',I:'iii',J:'já',K:'cá',L:'lá',M:'má',N:'ná',O:'óoo',P:'pá',Q:'cuá',R:'rá',S:'sá',T:'tá',U:'uuu',V:'vá',W:'uá',X:'xá',Y:'iii',Z:'zá'};
+// palavras que a voz do tablet lê errado: só o que vai para a voz muda, o texto na tela fica igual
+const FALA_PAL={IGLU:'iglú'};
+const falaPal=p=>FALA_PAL[p]||p.toLowerCase();
 const falaLetra=l=>(FALA_MODO==='som'?SOM_LETRA:NOME_LETRA)[l];
 
 // palavras de cada letra: [como aparece escrito, figura]
@@ -3056,8 +3059,8 @@ const GLIFOS={
  F:[gL(24,0,24,100),gL(24,0,80,0),gL(24,50,70,50)],
  G:[gS(gA(56,50,42,50,-35,-360),gL(98,50,62,50))],
  H:[gL(20,0,20,100),gL(80,0,80,100),gL(20,50,80,50)],
- I:[gL(50,0,50,100)],
- J:[gS(gL(70,0,70,68),gA(44,68,26,32,0,180))],
+ I:[gL(50,0,50,100),gL(26,0,74,0),gL(26,100,74,100)],
+ J:[gS(gL(70,0,70,68),gA(44,68,26,32,0,180)),gL(44,0,92,0)],
  K:[gL(24,0,24,100),gL(80,0,24,58),gL(42,42,82,100)],
  L:[gS(gL(24,0,24,100),gL(24,100,80,100))],
  M:[gS(gL(14,100,14,0),gL(14,0,50,64),gL(50,64,86,0),gL(86,0,86,100))],
@@ -3185,7 +3188,7 @@ const LKEY='colorir.letrasFeitas';
 const lGrid=$('lgrid'),lView=$('lView'),lCv=$('lCv'),lFx=$('lFx'),lctx=lCv.getContext('2d');
 let lModo=ls.get('colorir.letrasAba','L')==='N'?'N':'L',lCountT=[];
 const lLista=()=>lModo==='N'?NUMS:LETRAS;
-let lt=null,lIdx=0,lCaixa=ls.get('colorir.letraCaixa','M')==='m'?'m':'M',lRaf=0,lShowT=0;
+let lt=null,lIdx=0,lCaixa='M',lRaf=0,lShowT=0;
 const lPick=new Map();   // qual figura está aparecendo em cada letra
 html($('hLetras'),I.letras);html($('lBack'),I.casa);html($('lPrev'),I.voltar);html($('lNext'),I.seguir);
 html($('lSay'),I.ouvir);html($('lOther'),I.outra);html($('lClear'),I.borracha);html($('lAgain'),I.deNovo);html($('lGo'),I.seguir);
@@ -3239,19 +3242,19 @@ function lCard(){
   if(lModo==='N')return lCardNum();
   $('lImg').classList.remove('hidden');$('lCount').classList.add('hidden');
   const [l,ps]=LETRAS[lIdx],cor=LCORES[lIdx%LCORES.length],[pal,id]=lPalavra();
-  html($('lBig'),`<svg viewBox="-14 -14 230 170">${glifoSVG(l,cor,0,15)}${glifoSVG(l.toLowerCase(),cor,112,15)}</svg>`);
+  html($('lBig'),`<svg viewBox="-14 -14 230 170">${glifoSVG(l,cor,51,15)}</svg>`);
   const im=$('lImg');im.src=lPicture(lFig(id));im.alt=pal.toLowerCase();
   const pic=$('lPic');pic.classList.remove('pop');void pic.offsetWidth;pic.classList.add('pop');
   const wd=$('lWord');wd.style.fontSize=(pal.length>9?36:pal.length>6?44:54)+'px';
   wd.innerHTML=`<span style="color:${cor}">${pal[0]}</span>${pal.slice(1)}`;
   $('lOther').classList.toggle('hidden',ps.length<2);
 }
-const lFalaTudo=()=>{if(lModo==='N')return lContar(true);const [l]=LETRAS[lIdx],[pal]=lPalavra();falar([falaLetra(l),`${falaLetra(l)} de ${pal.toLowerCase()}`])};
+const lFalaTudo=()=>{if(lModo==='N')return lContar(true);const [l]=LETRAS[lIdx],[pal]=lPalavra();falar([falaLetra(l),`${falaLetra(l)} de ${falaPal(pal)}`])};
 function lOpen(i){
   lStop();const L=lLista();lIdx=(i+L.length)%L.length;
   lGrid.classList.add('hidden');lView.classList.remove('hidden');
   $('lTabL').classList.add('hidden');$('lTabN').classList.add('hidden');
-  $('lCase').classList.toggle('hidden',lModo==='N');
+  $('lCase').classList.add('hidden');
   $('lPrev').classList.remove('hidden');$('lNext').classList.remove('hidden');
   lCard();lFalaTudo();
   // a área de traçar aparece logo depois da figura
@@ -3260,7 +3263,7 @@ function lOpen(i){
   requestAnimationFrame(()=>lTraceStart());
 }
 function lTraceStart(){
-  const l=lModo==='N'?String(lIdx):LETRAS[lIdx][0],ch=lModo==='N'?l:lCaixa==='M'?l:l.toLowerCase(),strokes=GLIFOS[ch];
+  const l=lModo==='N'?String(lIdx):LETRAS[lIdx][0],ch=l,strokes=GLIFOS[ch];
   const samples=[];
   strokes.forEach((s,k)=>{
     if(s.length===1){samples.push({x:s[0][0],y:s[0][1],k,hit:false});return}
@@ -4110,9 +4113,9 @@ tap($('lPrev'),()=>{SFX.tap();lOpen(lIdx-1)});
 tap($('lNext'),()=>{SFX.tap();lOpen(lIdx+1)});
 tap($('lGo'),()=>{SFX.tap();lOpen(lIdx+1)});
 tap($('lBig'),()=>falar([lModo==='N'?NUM_NOME[lIdx]:falaLetra(LETRAS[lIdx][0])]));
-tap($('lPic'),()=>{if(lModo==='N')lContar(false);else falar([lPalavra()[0].toLowerCase()])});
+tap($('lPic'),()=>{if(lModo==='N')lContar(false);else falar([falaPal(lPalavra()[0])])});
 tap($('lSay'),lFalaTudo);
-tap($('lOther'),()=>{if(lModo==='N'){const k='n'+lIdx;lPick.set(k,(lPick.get(k)||0)+1);lCardNum();lContar(false);return}const l=LETRAS[lIdx][0];lPick.set(l,(lPick.get(l)||0)+1);lCard();falar([lPalavra()[0].toLowerCase()])});
+tap($('lOther'),()=>{if(lModo==='N'){const k='n'+lIdx;lPick.set(k,(lPick.get(k)||0)+1);lCardNum();lContar(false);return}const l=LETRAS[lIdx][0];lPick.set(l,(lPick.get(l)||0)+1);lCard();falar([falaPal(lPalavra()[0])])});
 tap($('lClear'),()=>{SFX.undo();lTraceStart()});
 tap($('lAgain'),()=>{SFX.tap();lTraceStart()});
 tap($('lCase'),()=>{SFX.tap();lCaixa=lCaixa==='M'?'m':'M';ls.set('colorir.letraCaixa',lCaixa);lCaseIcon();lTraceStart()});
@@ -4146,7 +4149,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 }
 // número da versão, discreto no canto da tela inicial, para conferir se o tablet já pegou a versão nova
-(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 17/12 09h13</div>')})();
+(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 18/12 09h58</div>')})();
 </script>
 <style>#versao{position:fixed;right:12px;bottom:6px;font:600 13px system-ui,sans-serif;color:rgba(0,0,0,.38);pointer-events:none;z-index:5}</style>
 </body>
