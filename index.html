@@ -296,6 +296,57 @@ svg.pauta{width:100%;height:100%;max-height:100%}
 #dmAgain svg{width:96px;height:96px}#dmAgain.hidden{display:none}
 @media (max-height:640px){#dmBack{height:64px;width:80px}#dmStars span{width:30px;height:30px}}
 
+
+#silabas{flex-direction:column;gap:10px;background:#FFF8E1}
+#silabas header{display:flex;gap:12px;align-items:center}
+#silBack{width:96px;height:80px;border-radius:24px;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.15);flex:0 0 auto}
+#silBack svg{width:54px;height:54px}
+.silTab{width:104px;height:80px;border-radius:24px;background:rgba(255,255,255,.45);border:0;transition:transform .15s;padding:10px;flex:0 0 auto}
+.silTab svg{width:100%;height:100%}
+.silTab.on{background:#fff;box-shadow:0 0 0 5px #FFB300,0 6px 0 5px rgba(0,0,0,.14);transform:scale(1.06)}
+#silStars{display:flex;gap:4px;flex-wrap:wrap}#silStars span{width:34px;height:34px;opacity:.25;filter:grayscale(1)}#silStars span.on{opacity:1;filter:none}#silStars svg{width:100%;height:100%}
+#silWrap{flex:1;position:relative;min-height:0;display:flex}
+#silWrap>div:not(#silFx){flex:1;min-height:0}
+#silWrap>div.hidden{display:none!important}
+#silGrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,20px);padding:4px 4px 12px}
+.silT{position:relative;border:0;border-radius:26px;background:#fff;box-shadow:0 8px 0 rgba(0,0,0,.14);padding:8px 14px;min-height:0}
+.silT svg{width:100%;height:100%}
+.silT i{position:absolute;right:6px;top:6px;width:34px;height:34px}
+.silT.ok{box-shadow:0 0 0 5px #FFCA28,0 8px 0 5px rgba(0,0,0,.12)}
+#silFam{display:flex;flex-direction:column;gap:16px;padding-bottom:12px}
+#silSyl{flex:1.1;min-height:0;display:flex;gap:clamp(10px,2vw,20px);justify-content:center}
+.silS{flex:1;max-width:230px;border:0;border-radius:30px;background:#fff;box-shadow:0 8px 0 rgba(0,0,0,.14);padding:14px;min-height:0}
+.silS svg{width:100%;height:100%}
+.silS.visto{box-shadow:0 0 0 5px #66BB6A,0 8px 0 5px rgba(0,0,0,.12)}
+.pula{animation:silpula .55s ease-out}
+@keyframes silpula{40%{transform:scale(1.15) translateY(-10px)}}
+#silEx{flex:1;min-height:0;display:flex;gap:20px;justify-content:center}
+.silEx{flex:0 1 480px;border:0;border-radius:28px;background:#fff;box-shadow:0 8px 0 rgba(0,0,0,.14);display:flex;align-items:center;gap:10px;padding:10px;min-height:0}
+.silEx img{height:100%;max-width:45%;object-fit:contain;border-radius:18px}
+.silEx span{flex:1;display:flex;gap:4px;height:58%;min-width:0}
+.silEx b{flex:1;min-width:0;display:flex}.silEx b svg{flex:1 1 0;min-width:0;width:100%;height:100%}
+#silJogo{display:flex;gap:18px;padding-bottom:12px}
+#silPic{flex:0 0 38%;border:0;border-radius:30px;background:#fff;box-shadow:0 8px 0 rgba(0,0,0,.14);padding:12px;min-height:0;display:flex;align-items:center;justify-content:center}
+#silPic img{max-width:100%;max-height:100%;object-fit:contain;border-radius:20px}
+#silPic.pop{animation:mbate .5s ease-out}
+#silMonta{flex:1;min-width:0;display:flex;flex-direction:column;gap:18px}
+#silSlots{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:12px;max-height:200px;align-self:stretch}
+.silV{border-radius:22px;border:5px dashed #BCAAA4;background:rgba(255,255,255,.5);padding:8px;min-height:0;display:flex}
+.silV{min-width:0;overflow:hidden}.silV svg{flex:1 1 0;min-width:0;width:100%;height:100%}
+.silV.agora{border-color:#FFB300;animation:pulse 1.2s ease-in-out infinite}
+.silV.cheio{border:5px solid #66BB6A;background:#fff;animation:mbate .4s ease-out}
+#silSlots.feito .silV{animation:silpula .6s ease-out}
+#silPecas{flex:1.4;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:14px}
+.silP{border:0;border-radius:24px;background:#fff;box-shadow:0 7px 0 rgba(0,0,0,.15);padding:10px;min-height:0}
+.silP svg{width:100%;height:100%}
+.silP.usada{visibility:hidden}
+.silP.mexe{animation:mexe .45s}
+.silP.dica{animation:silpula .7s 3}
+#silFx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#silAgain{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:75px;background:#7E57C2;box-shadow:0 0 0 8px #fff,0 12px 0 8px rgba(0,0,0,.18);animation:pulse 1.1s ease-in-out infinite;z-index:3}
+#silAgain svg{width:96px;height:96px}#silAgain.hidden{display:none}
+@media (max-height:640px){#silBack,.silTab{height:64px;width:80px}#silStars span{width:26px;height:26px}}
+
 @keyframes mexe{20%{transform:translateX(-12px) rotate(-3deg)}40%{transform:translateX(10px) rotate(3deg)}60%{transform:translateX(-7px)}80%{transform:translateX(5px)}}
 .card.menuTile{height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-width:0}
 .card.menuTile svg{width:auto;height:56%;max-width:78%}
@@ -446,8 +497,8 @@ svg.pauta{width:100%;height:100%;max-height:100%}
 #lDone button{width:112px;height:112px;border-radius:56px;box-shadow:0 0 0 6px #9575CD,0 10px 0 6px rgba(0,0,0,.16);animation:pulse 1.1s ease-in-out infinite}
 #lDone #lAgain{background:#43A047}
 #lDone svg{width:70px;height:70px}
-#lTabL,#lTabN{width:104px;height:80px;background:rgba(255,255,255,.45);box-shadow:none;transition:transform .15s}
-#lTabL svg,#lTabN svg{width:58px;height:58px}
+#lTabL,#lTabN,#lTabS{width:104px;height:80px;background:rgba(255,255,255,.45);box-shadow:none;transition:transform .15s}
+#lTabL svg,#lTabN svg,#lTabS svg{width:58px;height:58px}
 #lTabL.on,#lTabN.on{background:#fff;box-shadow:0 0 0 5px #FFEB3B,0 6px 0 5px rgba(0,0,0,.14);transform:scale(1.06)}
 .lcard.num{background:#E3F2FD}.lcard.dez{grid-column:span 2}
 #lCount{position:absolute;inset:0;display:grid;gap:6px;padding:6px;place-items:center;align-content:center;container-type:size}
@@ -582,6 +633,7 @@ svg.pauta{width:100%;height:100%;max-height:100%}
     <button id="lBack" aria-label="Voltar"></button>
     <button id="lTabL" aria-label="Letras"></button>
     <button id="lTabN" aria-label="Números"></button>
+    <button id="lTabS" aria-label="Sílabas"></button>
     <button id="lPrev" class="hidden" aria-label="Letra anterior"></button>
     <button id="lNext" class="hidden" aria-label="Próxima letra"></button>
     <span class="sp"></span>
@@ -652,6 +704,15 @@ svg.pauta{width:100%;height:100%;max-height:100%}
 <div id="domi" class="screen hidden">
   <header><button id="dmBack" aria-label="Voltar"></button><div id="dmStars"></div><span class="sp"></span></header>
   <div id="dmWrap"><div id="dmMesa"></div><div id="dmMao"></div><div id="dmFx"></div><button id="dmAgain" class="hidden" aria-label="Jogar de novo"></button></div>
+</div>
+<div id="silabas" class="screen hidden">
+  <header><button id="silBack" aria-label="Voltar"></button><button id="silTabF" class="silTab" aria-label="Famílias de sílabas"></button><button id="silTabP" class="silTab" aria-label="Formar palavras"></button><div id="silStars"></div><span class="sp"></span></header>
+  <div id="silWrap">
+    <div id="silGrid"></div>
+    <div id="silFam" class="hidden"><div id="silSyl"></div><div id="silEx"></div></div>
+    <div id="silJogo" class="hidden"><button id="silPic" aria-label="Ouvir a palavra"><img id="silImg" alt=""></button><div id="silMonta"><div id="silSlots"></div><div id="silPecas"></div></div></div>
+    <div id="silFx"></div><button id="silAgain" class="hidden" aria-label="Jogar de novo"></button>
+  </div>
 </div>
 <div id="anim" class="hidden"><button id="aBack" aria-label="Voltar"></button><canvas id="aCv"></canvas><div id="aFx"></div></div>
 
@@ -1895,7 +1956,7 @@ function setTool(t){
 /* =========================================================
    8. NAVEGAÇÃO ENTRE TELAS
    ========================================================= */
-function show(el){[home,editor,gallery,puzzle,dotsScr,letrasScr,document.getElementById('piano'),document.getElementById('memo'),document.getElementById('sombras'),document.getElementById('sons'),document.getElementById('papai'),document.getElementById('labi'),document.getElementById('difer'),document.getElementById('domi')].forEach(s=>s.classList.toggle('hidden',s!==el))}
+function show(el){[home,editor,gallery,puzzle,dotsScr,letrasScr,document.getElementById('piano'),document.getElementById('memo'),document.getElementById('sombras'),document.getElementById('sons'),document.getElementById('papai'),document.getElementById('labi'),document.getElementById('difer'),document.getElementById('domi'),document.getElementById('silabas')].forEach(s=>s.classList.toggle('hidden',s!==el))}
 const figKey=()=>figure?figure.id:'livre';
 function openEditor(f){
   figure=f;show(editor);$('bAnim').style.display=f?'':'none';
@@ -3209,7 +3270,7 @@ function renderLetras(){
 function lGridShow(){
   lStop();calar();lView.classList.add('hidden');lGrid.classList.remove('hidden');
   $('lPrev').classList.add('hidden');$('lNext').classList.add('hidden');
-  $('lTabL').classList.remove('hidden');$('lTabN').classList.remove('hidden');renderLetras();lGrid.scrollTop=0;
+  $('lTabL').classList.remove('hidden');$('lTabN').classList.remove('hidden');$('lTabS').classList.remove('hidden');renderLetras();lGrid.scrollTop=0;
 }
 function lStop(){cancelAnimationFrame(lRaf);lRaf=0;clearTimeout(lShowT);lCountT.forEach(clearTimeout);lCountT=[];lt=null;lFx.innerHTML='';$('lDone').classList.add('hidden')}
 function lPalavra(){const [l,ps]=LETRAS[lIdx];return ps[(lPick.get(l)||0)%ps.length]}
@@ -3253,7 +3314,7 @@ const lFalaTudo=()=>{if(lModo==='N')return lContar(true);const [l]=LETRAS[lIdx],
 function lOpen(i){
   lStop();const L=lLista();lIdx=(i+L.length)%L.length;
   lGrid.classList.add('hidden');lView.classList.remove('hidden');
-  $('lTabL').classList.add('hidden');$('lTabN').classList.add('hidden');
+  $('lTabL').classList.add('hidden');$('lTabN').classList.add('hidden');$('lTabS').classList.add('hidden');
   $('lCase').classList.add('hidden');
   $('lPrev').classList.remove('hidden');$('lNext').classList.remove('hidden');
   lCard();lFalaTudo();
@@ -4103,6 +4164,92 @@ tap($('dmBack'),()=>{SFX.tap();calar();clearTimeout(DM.dica);DM.trava=false;show
 html($('dmBack'),I.casa);html($('dmAgain'),I.deNovo);
 function abreDomino(){show(dmScr);dmFase(Math.min(dmFeitas,DM_FASES.length-1))}
 
+/* ===== Sílabas: famílias (BA BE BI BO BU) e Monte a palavra ===== */
+const silScr=$('silabas');
+// consoantes com som regular no começo da sílaba; C e G só com A, O, U (antes de E e I o som muda)
+const SIL_FAM=[['B','AEIOU'],['C','AOU'],['D','AEIOU'],['F','AEIOU'],['G','AOU'],['J','AEIOU'],['L','AEIOU'],['M','AEIOU'],
+  ['N','AEIOU'],['P','AEIOU'],['R','AEIOU'],['S','AEIOU'],['T','AEIOU'],['V','AEIOU'],['Z','AEIOU']];
+const SIL_TODAS=SIL_FAM.flatMap(([c,v])=>[...v].map(x=>c+x));
+// palavras só com sílabas simples (consoante + vogal), cada uma com figura
+const SIL_PAL=[['BOTO','boto'],['CAVALO','cavalo'],['CORUJA','coruja'],['CUCA','cuca'],['CURUPIRA','curupira'],['DADO','dado'],
+  ['GATO','gato'],['GIRAFA','girafa'],['LOBO','lobo'],['MACACO','macaco'],['MOTO','moto'],['PATO','pato'],['RABICO','rabico'],
+  ['RAPOSA','raposa'],['SACI','saci'],['SAPO','sapo'],['VACA','vaca']];
+const SIL_AC={A:'á',E:'é',I:'í',O:'ó',U:'ú'};
+// o que vai para a voz: com acento, para o tablet falar a sílaba e não soletrar as letras
+const silFala=s=>s[0].toLowerCase()+SIL_AC[s[1]];
+const silPartes=p=>p.match(/../g);
+const SIL_CORES=['#E53935','#1E88E5','#43A047','#FB8C00','#8E24AA','#00897B','#D81B60','#3949AB','#7CB342','#F4511E','#00ACC1','#5E35B1','#C0CA33','#6D4C41','#039BE5'];
+const silCor=c=>SIL_CORES[SIL_FAM.findIndex(f=>f[0]===c)%SIL_CORES.length];
+function silSVG(s,cor,w=15){return `<svg viewBox="-16 -16 242 132">${glifoSVG(s[0],cor,0,w)}${glifoSVG(s[1],'#37474F',110,w)}</svg>`}
+const SIL_RODADAS=10;
+let SIL={modo:'F',fam:-1,fila:[],r:0,pal:null,k:0,erros:0,trava:false,t:[],vistos:new Set()};
+let silFeitas=ls.get('silabas.familias',[]);
+function silLimpa(){SIL.t.forEach(clearTimeout);SIL.t=[]}
+function silTabs(){$('silTabF').classList.toggle('on',SIL.modo==='F');$('silTabP').classList.toggle('on',SIL.modo==='P')}
+function silVer(id){['silGrid','silFam','silJogo'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('silAgain').classList.add('hidden')}
+
+/* --- famílias --- */
+function silGridShow(){silLimpa();calar();SIL.modo='F';SIL.fam=-1;silTabs();silVer('silGrid');$('silStars').innerHTML='';
+  $('silGrid').innerHTML=SIL_FAM.map(([c],i)=>`<button class="silT${silFeitas.includes(c)?' ok':''}" data-i="${i}" aria-label="Família ${c}">${silSVG(c+'A',silCor(c),17)}${silFeitas.includes(c)?`<i>${I.estrela}</i>`:''}</button>`).join('')}
+function silFamShow(i){silLimpa();SIL.fam=i;SIL.vistos=new Set();const [c,v]=SIL_FAM[i],cor=silCor(c);silVer('silFam');
+  $('silSyl').innerHTML=[...v].map(x=>`<button class="silS" data-s="${c+x}" aria-label="${c+x}">${silSVG(c+x,cor,16)}</button>`).join('');
+  const ex=SIL_PAL.filter(([p])=>p[0]===c);
+  $('silEx').innerHTML=ex.length?ex.slice(0,2).map(([p,id])=>`<button class="silEx" data-p="${p}"><img src="${lPicture(lFig(id))}" alt=""><span>${silPartes(p).map(s=>`<b class="${s[0]===c?'fam':''}">${silSVG(s,s[0]===c?cor:'#90A4AE',14)}</b>`).join('')}</span></button>`).join(''):'';
+  $('silEx').classList.toggle('hidden',!ex.length);
+  // fala a família inteira, acendendo uma sílaba de cada vez
+  const bs=[...$('silSyl').children];
+  if(fala.ok)falar(bs.map(b=>silFala(b.dataset.s)));
+  bs.forEach((b,k)=>SIL.t.push(setTimeout(()=>{b.classList.remove('pula');void b.offsetWidth;b.classList.add('pula')},250+k*900)))}
+tap($('silGrid'),e=>{const b=e.target.closest('.silT');if(!b)return;SFX.tap();silFamShow(+b.dataset.i)});
+tap($('silSyl'),e=>{const b=e.target.closest('.silS');if(!b)return;silLimpa();falar([silFala(b.dataset.s)]);
+  b.classList.remove('pula');void b.offsetWidth;b.classList.add('pula');b.classList.add('visto');SIL.vistos.add(b.dataset.s);
+  const [c,v]=SIL_FAM[SIL.fam];
+  if(SIL.vistos.size===v.length&&!silFeitas.includes(c)){silFeitas.push(c);ls.set('silabas.familias',silFeitas);
+    SIL.t.push(setTimeout(()=>{SFX.save();const q=$('silFx').getBoundingClientRect();for(let k=0;k<3;k++)setTimeout(()=>burst(q.width*(.3+.2*k),q.height*.3,null,$('silFx'),14),k*150)},700))}});
+tap($('silEx'),e=>{const b=e.target.closest('.silEx');if(!b)return;silLimpa();const p=b.dataset.p;
+  falar([...silPartes(p).map(silFala),p.toLowerCase()]);
+  [...b.querySelectorAll('b')].forEach((x,k)=>SIL.t.push(setTimeout(()=>{x.classList.remove('pula');void x.offsetWidth;x.classList.add('pula')},200+k*800)))});
+
+/* --- monte a palavra --- */
+function silStars(){$('silStars').innerHTML=Array.from({length:SIL_RODADAS},(_,i)=>`<span class="${i<SIL.r?'on':''}">${I.estrela}</span>`).join('')}
+function silJogoNovo(){silLimpa();calar();SIL.modo='P';silTabs();silVer('silJogo');SIL.fila=embaralha(SIL_PAL).slice(0,SIL_RODADAS);SIL.r=0;silRodada(true)}
+function silRodada(primeira){silLimpa();const [p,id]=SIL.fila[SIL.r],ps=silPartes(p);SIL.pal=p;SIL.k=0;SIL.erros=0;SIL.trava=false;silStars();
+  $('silImg').src=lPicture(lFig(id));
+  $('silSlots').style.setProperty('--n',ps.length);
+  $('silSlots').innerHTML=ps.map((_,k)=>`<div class="silV${k===0?' agora':''}" data-k="${k}"></div>`).join('');
+  const falsas=embaralha(SIL_TODAS.filter(s=>!ps.includes(s))).slice(0,2);
+  $('silPecas').innerHTML=embaralha([...ps,...falsas]).map(s=>`<button class="silP" data-s="${s}" aria-label="${s}">${silSVG(s,silCor(s[0]),16)}</button>`).join('');
+  const pic=$('silPic');pic.classList.remove('pop');void pic.offsetWidth;pic.classList.add('pop');
+  if(fala.ok)falar(primeira?['Forme a palavra!',p.toLowerCase()]:[p.toLowerCase()])}
+function silDica(){const alvo=silPartes(SIL.pal)[SIL.k],b=[...$('silPecas').children].find(x=>x.dataset.s===alvo&&!x.classList.contains('usada'));
+  if(b){b.classList.remove('dica');void b.offsetWidth;b.classList.add('dica')}}
+tap($('silPecas'),e=>{const b=e.target.closest('.silP');if(!b||SIL.trava||b.classList.contains('usada'))return;
+  const ps=silPartes(SIL.pal),s=b.dataset.s;
+  if(s!==ps[SIL.k]){hmm();b.classList.remove('mexe');void b.offsetWidth;b.classList.add('mexe');if(++SIL.erros>=2)silDica();return}
+  falar([silFala(s)]);tone(523+SIL.k*90,.12,'triangle',.1);
+  b.classList.add('usada');const v=$('silSlots').children[SIL.k];v.innerHTML=silSVG(s,silCor(s[0]),16);v.classList.remove('agora');v.classList.add('cheio');
+  SIL.k++;SIL.erros=0;
+  if(SIL.k<ps.length){$('silSlots').children[SIL.k].classList.add('agora');return}
+  // palavra pronta
+  SIL.trava=true;SIL.r++;silStars();
+  SIL.t.push(setTimeout(()=>{viva();falar([SIL.pal.toLowerCase()]);$('silSlots').classList.remove('feito');void $('silSlots').offsetWidth;$('silSlots').classList.add('feito');
+    const q=$('silFx').getBoundingClientRect();burst(q.width*.5,q.height*.35,null,$('silFx'),16)},650));
+  if(SIL.r>=SIL_RODADAS)SIL.t.push(setTimeout(()=>{SFX.save();const q=$('silFx').getBoundingClientRect();for(let k=0;k<4;k++)setTimeout(()=>burst(q.width*(.2+.2*k),q.height*.4,null,$('silFx'),16),k*160);$('silAgain').classList.remove('hidden')},2200));
+  else SIL.t.push(setTimeout(()=>silRodada(false),2800))});
+tap($('silPic'),()=>{if(SIL.pal)falar([SIL.pal.toLowerCase()])});
+tap($('silAgain'),()=>{SFX.tap();silJogoNovo()});
+
+/* --- navegação --- */
+tap($('silTabF'),()=>{if(SIL.modo==='F'&&SIL.fam<0)return;SFX.tap();silGridShow();falar(['sílabas'])});
+tap($('silTabP'),()=>{if(SIL.modo==='P')return;SFX.tap();silJogoNovo()});
+tap($('silBack'),()=>{SFX.tap();silLimpa();calar();if(SIL.modo==='F'&&SIL.fam>=0)return silGridShow();show(letrasScr)});
+html($('silBack'),I.voltar);html($('silAgain'),I.deNovo);
+I.silabas=`<svg viewBox="0 0 48 48"><path d="${R(2,8,44,32,8)}" fill="#FFB74D" ${K}/><svg x="6" y="14" width="36" height="20" viewBox="-16 -16 242 132">${glifoSVG('B','#fff',0,20)}${glifoSVG('A','#263238',110,20)}</svg></svg>`;
+html($('silTabF'),`<svg viewBox="-16 -16 242 132">${glifoSVG('B','#E53935',0,18)}${glifoSVG('A','#37474F',110,18)}</svg>`);
+html($('silTabP'),`<svg viewBox="0 0 48 48"><path d="${R(3,6,18,36,4)}" fill="#fff" ${K}/><path d="${R(27,6,18,36,4)}" fill="#fff" ${K}/><path d="M9 24h6M33 24h6" stroke="#90A4AE" stroke-width="3" stroke-linecap="round"/><path d="M21 24h6" stroke="#43A047" stroke-width="4" stroke-linecap="round"/></svg>`);
+html($('lTabS'),I.silabas);
+tap($('lTabS'),()=>{SFX.tap();lStop();calar();show(silScr);silGridShow();falar(['sílabas'])});
+
 if(!cat)renderGrid();
 tap($('hLetras'),()=>{SFX.tap();show(letrasScr);escolherVoz();lGridShow()});
 tap($('lBack'),()=>{SFX.tap();if(!lView.classList.contains('hidden'))lGridShow();else{lStop();calar();show(home)}});
@@ -4149,7 +4296,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 }
 // número da versão, discreto no canto da tela inicial, para conferir se o tablet já pegou a versão nova
-(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 18/12 09h58</div>')})();
+(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 18/12 10h08</div>')})();
 </script>
 <style>#versao{position:fixed;right:12px;bottom:6px;font:600 13px system-ui,sans-serif;color:rgba(0,0,0,.38);pointer-events:none;z-index:5}</style>
 </body>
