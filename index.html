@@ -418,6 +418,21 @@ svg.pauta{width:100%;height:100%;max-height:100%}
 .spMonte{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;font-size:min(4.4vw,6.5vh,46px);line-height:1.1;font-family:"Noto Color Emoji",sans-serif}
 .spMonte span{animation:mbate .4s ease-out}
 
+
+#sgTopo{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:24px;min-height:110px}
+.sgVez{width:110px;height:100px;border-radius:30px;background:#fff;box-shadow:0 7px 0 rgba(0,0,0,.15)}
+.sgVez svg{width:66px;height:66px}
+.sgVez.ouve{box-shadow:0 0 0 6px #42A5F5,0 7px 0 6px rgba(0,0,0,.12);animation:pulse 1s ease-in-out infinite}
+.sgVez.vez{box-shadow:0 0 0 6px #66BB6A,0 7px 0 6px rgba(0,0,0,.12)}
+#sgPontos{display:flex;gap:12px}
+#sgPontos i{width:30px;height:30px;border-radius:50%;background:#fff;border:4px solid #A5D6A7}
+#sgPontos i.on{background:#66BB6A;border-color:#43A047;animation:mbate .3s ease-out}
+#sgKeys{flex:1;min-height:0;display:flex;gap:clamp(14px,2.5vw,32px);justify-content:center;align-items:center}
+.sgK{width:min(17vw,46vh,230px);height:min(17vw,46vh,230px);border-radius:50%;background:var(--kc);box-shadow:0 10px 0 rgba(0,0,0,.2);padding:0;transition:transform .1s,filter .1s}
+.sgK svg{width:72%;height:72%}
+.sgK svg path,.sgK svg circle,.sgK svg ellipse{stroke:#fff}
+.sgK.acesa{transform:scale(1.12);filter:brightness(1.25);box-shadow:0 0 0 10px #fff,0 0 40px 14px var(--kc)}
+
 @keyframes mexe{20%{transform:translateX(-12px) rotate(-3deg)}40%{transform:translateX(10px) rotate(3deg)}60%{transform:translateX(-7px)}80%{transform:translateX(5px)}}
 .card.menuTile{height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-width:0}
 .card.menuTile svg{width:auto;height:56%;max-width:78%}
@@ -432,10 +447,10 @@ svg.pauta{width:100%;height:100%;max-height:100%}
 #mPick.hidden{display:none}
 #mMenu{position:absolute;inset:0 0 -14px;z-index:6;background:#B3E5FC;display:flex;align-items:center;justify-content:center;gap:clamp(20px,5vw,60px)}
 #mMenu.hidden{display:none}
-.mmb{width:min(40vw,400px);height:min(62vh,420px);border-radius:36px;background:#fff;box-shadow:0 10px 0 rgba(0,0,0,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.mmb{width:min(29vw,340px);height:min(62vh,400px);border-radius:36px;background:#fff;box-shadow:0 10px 0 rgba(0,0,0,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
 .mmb svg{width:62%;height:auto;max-height:68%}
 .mmb b{font-size:clamp(22px,3vw,34px);font-weight:800;color:#37474F}
-#mLivre{background:#FFF9C4}#mLista{background:#E1BEE7}
+#mLivre{background:#FFF9C4}#mLista{background:#E1BEE7}#mSiga{background:#C8E6C9}
 #mSongs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(10px,2vw,22px);width:100%;max-width:1200px;padding:16px}
 .ms{aspect-ratio:1;max-height:30vh;border-radius:26px;background:#fff;padding:12%;box-shadow:0 7px 0 rgba(0,0,0,.15)}
 .ms svg{width:100%;height:100%}
@@ -739,7 +754,7 @@ svg.pauta{width:100%;height:100%;max-height:100%}
 <div id="piano" class="screen hidden">
   <header><button id="mBack" aria-label="Voltar"></button><button id="mSongBtn" aria-label="Escolher música"></button><span class="sp"></span><button id="mSound" aria-label="Som"></button></header>
   <div id="mBar" class="hidden"><div id="mProg"></div></div>
-  <div id="mWrap"><div id="mKeys"></div><div id="mFx"></div><div id="mPick" class="hidden"><div id="mSongs"></div></div><div id="mMenu" class="hidden"><button id="mLivre" class="mmb" aria-label="Piano livre"></button><button id="mLista" class="mmb" aria-label="Escolher música"></button></div></div>
+  <div id="mWrap"><div id="mKeys"></div><div id="mFx"></div><div id="mPick" class="hidden"><div id="mSongs"></div></div><div id="mMenu" class="hidden"><button id="mLivre" class="mmb" aria-label="Piano livre"></button><button id="mLista" class="mmb" aria-label="Escolher música"></button><button id="mSiga" class="mmb" aria-label="Siga o som"></button></div></div>
 </div>
 <div id="memo" class="screen hidden">
   <header><button id="moBack" aria-label="Voltar"></button><div id="moLevels"></div><span class="sp"></span></header>
@@ -801,6 +816,10 @@ svg.pauta{width:100%;height:100%;max-height:100%}
 <div id="separa" class="screen hidden ats" style="background:#E0F7FA">
   <header><button id="spBack" class="atBack" aria-label="Voltar"></button><div id="spLv" class="atLvs"></div><div id="spStars" class="atStars"></div><span class="sp"></span></header>
   <div id="spWrap" class="atWrap"><div id="spItens"></div><div id="spCaixas"></div><div id="spFx" class="atFx"></div><button id="spAgain" class="atAgain hidden" aria-label="Jogar de novo"></button></div>
+</div>
+<div id="siga" class="screen hidden ats" style="background:#E8F5E9">
+  <header><button id="sgBack" class="atBack" aria-label="Voltar"></button><div id="sgLv" class="atLvs"></div><div id="sgStars" class="atStars"></div><span class="sp"></span></header>
+  <div id="sgWrap" class="atWrap"><div id="sgTopo"><button id="sgVez" class="sgVez" aria-label="Ouvir de novo"></button><div id="sgPontos"></div></div><div id="sgKeys"></div><div id="sgFx" class="atFx"></div><button id="sgAgain" class="atAgain hidden" aria-label="Jogar de novo"></button></div>
 </div>
 <div id="anim" class="hidden"><button id="aBack" aria-label="Voltar"></button><canvas id="aCv"></canvas><div id="aFx"></div></div>
 
@@ -2044,7 +2063,7 @@ function setTool(t){
 /* =========================================================
    8. NAVEGAÇÃO ENTRE TELAS
    ========================================================= */
-function show(el){[home,editor,gallery,puzzle,dotsScr,letrasScr,document.getElementById('piano'),document.getElementById('memo'),document.getElementById('sombras'),document.getElementById('sons'),document.getElementById('papai'),document.getElementById('labi'),document.getElementById('difer'),document.getElementById('domi'),document.getElementById('silabas'),document.getElementById('separa'),document.getElementById('ordem'),document.getElementById('conta'),document.getElementById('seque')].forEach(s=>s.classList.toggle('hidden',s!==el))}
+function show(el){[home,editor,gallery,puzzle,dotsScr,letrasScr,document.getElementById('piano'),document.getElementById('memo'),document.getElementById('sombras'),document.getElementById('sons'),document.getElementById('papai'),document.getElementById('labi'),document.getElementById('difer'),document.getElementById('domi'),document.getElementById('silabas'),document.getElementById('siga'),document.getElementById('separa'),document.getElementById('ordem'),document.getElementById('conta'),document.getElementById('seque')].forEach(s=>s.classList.toggle('hidden',s!==el))}
 const figKey=()=>figure?figure.id:'livre';
 function openEditor(f){
   figure=f;show(editor);$('bAnim').style.display=f?'':'none';
@@ -4535,6 +4554,34 @@ tap($('spCaixas'),e=>{const c=e.target.closest('.spBox');if(!c||SP.trava)return;
 I.separa=`<svg viewBox="0 0 48 48"><path d="M4 28H22V44H4Z" fill="#FFB74D" ${K}/><path d="M26 28H44V44H26Z" fill="#81D4FA" ${K}/><circle cx="13" cy="14" r="7" fill="#EF5350" ${K}/><path d="M13 7q1-4 4-4" stroke="#263238" stroke-width="2.5" fill="none"/><path d="M28 10q7-6 14 0q2 8-7 10q-9-2-7-10z" fill="#A1887F" ${K}/><path d="M13 22v4M35 22v4" stroke="#263238" stroke-width="2.5" stroke-dasharray="2 2"/></svg>`;
 function abreSepara(){SP.abre()}
 
+/* ===== Siga o som (o piano toca, a criança repete) ===== */
+const SG_TECLAS=[[0,2,4],[0,2,4,5],[0,2,4,5,6]];
+const SG_TAM=[[2,2,3,3,4],[2,3,3,4,5],[3,4,4,5,6]];
+const sigaScr=$('siga');
+function sgAjusta(){sigaScr.querySelectorAll('.sgK svg').forEach(s=>{try{const v=s.viewBox.baseVal;if(v.width!==400)return;const b=s.getBBox();if(!b.width)return;
+  const m=10,l=Math.max(b.width,b.height)+2*m;s.setAttribute('viewBox',`${b.x+b.width/2-l/2} ${b.y+b.height/2-l/2} ${l} ${l}`)}catch(e){}})}
+function sgAcende(k,ms=420){const b=$('sgKeys').children[k];if(!b)return;b.classList.add('acesa');notaPiano(+b.dataset.n);setTimeout(()=>b.classList.remove('acesa'),ms)}
+function sgTocaSeq(G){G.ouvindo=true;$('sgVez').innerHTML=I.ouvir;$('sgVez').className='sgVez ouve';const passo=G.nivel===2?560:680;
+  G.seq.forEach((k,i)=>G.vez(()=>sgAcende(k,passo*.65),500+i*passo));
+  G.vez(()=>{G.ouvindo=false;G.pos=0;$('sgVez').innerHTML=I.maozinha;$('sgVez').className='sgVez vez'},500+G.seq.length*passo)}
+const SG=atJogo({p:'sg',scr:sigaScr,niveis:3,chave:'at.siga',rodadas:()=>5,intro:'Escute e toque igual!',volta:()=>abrePiano(),voltaIcone:I.voltar,
+  rodada(G){const tec=SG_TECLAS[G.nivel];
+    if(G.r===0||$('sgKeys').children.length!==tec.length){$('sgKeys').innerHTML=tec.map((n,k)=>`<button class="sgK" data-k="${k}" data-n="${n}" style="--kc:${TECLAS[n][0]}">${soPers(FIGS.find(f=>f.id===TECLAS[n][1]))}</button>`).join('');requestAnimationFrame(sgAjusta)}
+    const tam=SG_TAM[G.nivel][G.r];G.seq=Array.from({length:tam},()=>(Math.random()*tec.length)|0);
+    $('sgPontos').innerHTML=G.seq.map(()=>'<i></i>').join('');
+    sgTocaSeq(G)}});
+tap($('sgKeys'),e=>{const b=e.target.closest('.sgK');if(!b||SG.trava)return;const k=+b.dataset.k;
+  sgAcende(k,300);if(SG.ouvindo)return;
+  if(k!==SG.seq[SG.pos]){hmm();atReage(b,'mexe');SG.erros++;SG.ouvindo=true;[...$('sgPontos').children].forEach(i=>i.classList.remove('on'));
+    SG.vez(()=>{sgTocaSeq(SG);if(SG.erros>=2)SG.vez(()=>atReage($('sgKeys').children[SG.seq[0]],'dica'),600+SG.seq.length*680)},900);return}
+  $('sgPontos').children[SG.pos].classList.add('on');SG.pos++;
+  if(SG.pos>=SG.seq.length){SG.vez(()=>{viva();atBrilho(SG,$('sgKeys'))},350);SG.acertou(2300)}});
+tap($('sgVez'),()=>{if(SG.trava||SG.ouvindo)return;SG.limpa();sgTocaSeq(SG)});
+I.maozinha=`<svg viewBox="0 0 48 48"><path d="M18 26V10a3 3 0 0 1 6 0v12V8a3 3 0 0 1 6 0v14V10a3 3 0 0 1 6 0v14v-6a3 3 0 0 1 6 0v12q0 14-14 14h-2q-8 0-12-6l-8-10a3 3 0 0 1 5-4z" fill="#FFCC80" ${K}/></svg>`;
+I.siga=`<svg viewBox="0 0 48 48"><circle cx="11" cy="30" r="8" fill="#EF5350" ${K}/><circle cx="24" cy="30" r="8" fill="#FFD600" ${K}/><circle cx="37" cy="30" r="8" fill="#42A5F5" ${K}/><path d="M16 4v12a3.5 3.5 0 1 1-2.5-3.3V4zM30 4h10v4H32v8a3.5 3.5 0 1 1-2-3.2z" fill="#7E57C2"/></svg>`;
+html($('mSiga'),I.siga+'<b>Siga o som</b>');
+tap($('mSiga'),()=>{SFX.tap();SG.abre()});
+
 if(!cat)renderGrid();
 tap($('hLetras'),()=>{SFX.tap();show(letrasScr);escolherVoz();lGridShow()});
 tap($('lBack'),()=>{SFX.tap();if(!lView.classList.contains('hidden'))lGridShow();else{lStop();calar();show(home)}});
@@ -4581,7 +4628,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 }
 // número da versão, discreto no canto da tela inicial, para conferir se o tablet já pegou a versão nova
-(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 23/12 10h57</div>')})();
+(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 23/12 11h06</div>')})();
 </script>
 <style>#versao{position:fixed;right:12px;bottom:6px;font:600 13px system-ui,sans-serif;color:rgba(0,0,0,.38);pointer-events:none;z-index:5}</style>
 </body>
