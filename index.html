@@ -433,6 +433,15 @@ svg.pauta{width:100%;height:100%;max-height:100%}
 .sgK svg path,.sgK svg circle,.sgK svg ellipse{stroke:#fff}
 .sgK.acesa{transform:scale(1.12);filter:brightness(1.25);box-shadow:0 0 0 10px #fff,0 0 40px 14px var(--kc)}
 
+
+#riAlvo{flex:1;min-height:0;display:flex;justify-content:center;align-items:center}
+.riA{height:100%;max-height:250px;aspect-ratio:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 0 0 6px #F06292,0 8px 0 6px rgba(0,0,0,.12)}
+.riA .atE{--es:min(11vw,16vh,120px)}
+.atCard b{font:800 clamp(16px,2.4vw,28px) system-ui;color:#37474F;letter-spacing:1px}
+#riOpc{flex:1.1;min-height:0;display:flex;gap:clamp(14px,2.6vw,34px);justify-content:center;align-items:center}
+.riO{height:min(100%,250px);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.riO .atE{--es:min(9vw,13vh,104px)}
+
 @keyframes mexe{20%{transform:translateX(-12px) rotate(-3deg)}40%{transform:translateX(10px) rotate(3deg)}60%{transform:translateX(-7px)}80%{transform:translateX(5px)}}
 .card.menuTile{height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-width:0}
 .card.menuTile svg{width:auto;height:56%;max-width:78%}
@@ -721,6 +730,7 @@ svg.pauta{width:100%;height:100%;max-height:100%}
     <button id="lTabN" aria-label="Números"></button>
     <button id="lTabS" aria-label="Sílabas"></button>
     <button id="lTabC" aria-label="Conta e soma"></button>
+    <button id="lTabR" aria-label="Rimas"></button>
     <button id="lPrev" class="hidden" aria-label="Letra anterior"></button>
     <button id="lNext" class="hidden" aria-label="Próxima letra"></button>
     <span class="sp"></span>
@@ -820,6 +830,10 @@ svg.pauta{width:100%;height:100%;max-height:100%}
 <div id="siga" class="screen hidden ats" style="background:#E8F5E9">
   <header><button id="sgBack" class="atBack" aria-label="Voltar"></button><div id="sgLv" class="atLvs"></div><div id="sgStars" class="atStars"></div><span class="sp"></span></header>
   <div id="sgWrap" class="atWrap"><div id="sgTopo"><button id="sgVez" class="sgVez" aria-label="Ouvir de novo"></button><div id="sgPontos"></div></div><div id="sgKeys"></div><div id="sgFx" class="atFx"></div><button id="sgAgain" class="atAgain hidden" aria-label="Jogar de novo"></button></div>
+</div>
+<div id="rimas" class="screen hidden ats" style="background:#FCE4EC">
+  <header><button id="riBack" class="atBack" aria-label="Voltar"></button><div id="riLv" class="atLvs"></div><div id="riStars" class="atStars"></div><span class="sp"></span></header>
+  <div id="riWrap" class="atWrap"><div id="riAlvo"></div><div id="riOpc"></div><div id="riFx" class="atFx"></div><button id="riAgain" class="atAgain hidden" aria-label="Jogar de novo"></button></div>
 </div>
 <div id="anim" class="hidden"><button id="aBack" aria-label="Voltar"></button><canvas id="aCv"></canvas><div id="aFx"></div></div>
 
@@ -2063,7 +2077,7 @@ function setTool(t){
 /* =========================================================
    8. NAVEGAÇÃO ENTRE TELAS
    ========================================================= */
-function show(el){[home,editor,gallery,puzzle,dotsScr,letrasScr,document.getElementById('piano'),document.getElementById('memo'),document.getElementById('sombras'),document.getElementById('sons'),document.getElementById('papai'),document.getElementById('labi'),document.getElementById('difer'),document.getElementById('domi'),document.getElementById('silabas'),document.getElementById('siga'),document.getElementById('separa'),document.getElementById('ordem'),document.getElementById('conta'),document.getElementById('seque')].forEach(s=>s.classList.toggle('hidden',s!==el))}
+function show(el){[home,editor,gallery,puzzle,dotsScr,letrasScr,document.getElementById('piano'),document.getElementById('memo'),document.getElementById('sombras'),document.getElementById('sons'),document.getElementById('papai'),document.getElementById('labi'),document.getElementById('difer'),document.getElementById('domi'),document.getElementById('silabas'),document.getElementById('rimas'),document.getElementById('siga'),document.getElementById('separa'),document.getElementById('ordem'),document.getElementById('conta'),document.getElementById('seque')].forEach(s=>s.classList.toggle('hidden',s!==el))}
 const figKey=()=>figure?figure.id:'livre';
 function openEditor(f){
   figure=f;show(editor);$('bAnim').style.display=f?'':'none';
@@ -4582,6 +4596,37 @@ I.siga=`<svg viewBox="0 0 48 48"><circle cx="11" cy="30" r="8" fill="#EF5350" ${
 html($('mSiga'),I.siga+'<b>Siga o som</b>');
 tap($('mSiga'),()=>{SFX.tap();SG.abre()});
 
+/* ===== Rimas ===== */
+// grupos de palavras que rimam: [palavra, figura]
+const RI_GRUPOS=[[['gato','🐱'],['pato','🦆'],['rato','🐭'],['sapato','👞']],[['leão','🦁'],['avião','✈️'],['balão','🎈'],['pão','🍞'],['mão','✋'],['limão','🍋'],['violão','🎸'],['caminhão','🚚']],
+  [['abelha','🐝'],['ovelha','🐑'],['orelha','👂']],[['uva','🍇'],['chuva','🌧️'],['luva','🧤']],[['flor','🌸'],['trator','🚜'],['tambor','🥁']],
+  [['dente','🦷'],['presente','🎁']],[['sorvete','🍦'],['foguete','🚀'],['patinete','🛴']],[['tomate','🍅'],['chocolate','🍫'],['abacate','🥑']],
+  [['sino','🔔'],['menino','👦']],[['vela','🕯️'],['estrela','⭐']],[['sol','☀️'],['caracol','🐌'],['futebol','⚽']],[['chapéu','🎩'],['troféu','🏆']],
+  [['cama','🛏️'],['lhama','🦙']],[['boca','👄'],['pipoca','🍿']],[['bota','👢'],['gota','💧']]];
+// nível 1 usa as rimas mais fáceis de ouvir
+const RI_FACEIS=[0,1,3,6,7,10];
+const RI_OPC=[2,3,4];
+const rimScr=$('rimas');
+function riFalaOpcoes(G){$('riOpc').querySelectorAll('.riO').forEach((b,i)=>G.vez(()=>{atReage(b,'pula');atFala(b.dataset.p)},1900+i*1100))}
+const RI=atJogo({p:'ri',scr:rimScr,niveis:3,chave:'at.rimas',rodadas:()=>8,volta:()=>show(letrasScr),voltaIcone:I.voltar,
+  rodada(G){if(G.r===0)G.usados=new Set();
+    const idx=G.nivel===0?RI_FACEIS:RI_GRUPOS.map((_,i)=>i);
+    let gi=embaralha(idx.filter(i=>!G.usados.has(i)))[0];if(gi===undefined){G.usados.clear();gi=embaralha(idx)[0]}G.usados.add(gi);
+    const [alvo,par]=embaralha(RI_GRUPOS[gi]);G.alvo=alvo;G.par=par;
+    const outros=embaralha(RI_GRUPOS.filter((_,i)=>i!==gi)).slice(0,RI_OPC[G.nivel]-1).map(g=>embaralha(g)[0]);
+    $('riAlvo').innerHTML=`<button class="atCard riA" aria-label="${alvo[0]}">${atE(alvo[1])}<b>${alvo[0].toUpperCase()}</b></button>`;
+    $('riOpc').innerHTML=embaralha([par,...outros]).map(([p,e])=>`<button class="atCard riO" data-p="${p}" aria-label="${p}">${atE(e)}<b>${p.toUpperCase()}</b></button>`).join('');
+    G.vez(()=>atFala([alvo[0],`O que rima com ${alvo[0]}?`]),300);
+    if(G.nivel<2||G.r<2)riFalaOpcoes(G)}});
+tap($('riAlvo'),()=>{if(RI.alvo){RI.limpa();atFala([RI.alvo[0],`O que rima com ${RI.alvo[0]}?`]);if(!RI.trava)riFalaOpcoes(RI)}});
+tap($('riOpc'),e=>{const b=e.target.closest('.riO');if(!b||RI.trava)return;RI.limpa();
+  if(b.dataset.p!==RI.par[0]){RI.errou(b);atFala([b.dataset.p]);if(RI.erros>=2)atReage([...$('riOpc').children].find(x=>x.dataset.p===RI.par[0]),'dica');return}
+  viva();b.classList.add('ok');atBrilho(RI,b);atReage($('riAlvo').firstElementChild,'pula');
+  atFala([`${RI.alvo[0]}, ${RI.par[0]}!`,'Rimou!']);RI.acertou(2600)});
+I.rimas=`<svg viewBox="0 0 48 48"><path d="${R(2,8,20,30,6)}" fill="#fff" ${K}/><path d="${R(26,8,20,30,6)}" fill="#fff" ${K}/><circle cx="12" cy="20" r="6" fill="#FFB74D" ${K}/><circle cx="36" cy="20" r="6" fill="#FFB74D" ${K}/><path d="M7 31h10M31 31h10" stroke="#7E57C2" stroke-width="3" stroke-linecap="round"/><path d="M14 43q10 6 20 0" fill="none" stroke="#E91E63" stroke-width="3" stroke-linecap="round"/></svg>`;
+html($('lTabR'),I.rimas);
+tap($('lTabR'),()=>{SFX.tap();lStop();calar();RI.abre()});
+
 if(!cat)renderGrid();
 tap($('hLetras'),()=>{SFX.tap();show(letrasScr);escolherVoz();lGridShow()});
 tap($('lBack'),()=>{SFX.tap();if(!lView.classList.contains('hidden'))lGridShow();else{lStop();calar();show(home)}});
@@ -4628,7 +4673,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 }
 // número da versão, discreto no canto da tela inicial, para conferir se o tablet já pegou a versão nova
-(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 23/12 11h06</div>')})();
+(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 23/12 11h16</div>')})();
 </script>
 <style>#versao{position:fixed;right:12px;bottom:6px;font:600 13px system-ui,sans-serif;color:rgba(0,0,0,.38);pointer-events:none;z-index:5}</style>
 </body>
