@@ -392,6 +392,19 @@ svg.pauta{width:100%;height:100%;max-height:100%}
 .ctO{width:min(22vw,30vh,200px);height:min(22vw,30vh,200px);padding:24px}
 .ctO svg{width:100%;height:100%}
 
+
+#orSlots{flex:1;min-height:0;display:flex;gap:12px;justify-content:center;align-items:center}
+.orV{position:relative;height:100%;max-height:240px;aspect-ratio:1;border-radius:24px;border:5px dashed #FFCC80;background:rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center}
+.orV>b{font:900 clamp(30px,5vw,54px) system-ui;color:#FFB74D}
+.orV.cheio{border:5px solid #66BB6A;background:#fff;animation:mbate .4s ease-out}
+.orV.cheio>b{position:absolute;left:8px;top:4px;font-size:26px;color:#43A047}
+.orV.agora{border-color:#FB8C00;animation:pulse 1.2s ease-in-out infinite}
+.orV svg{width:92%;height:92%}
+#orCartas{flex:1;min-height:0;display:flex;gap:clamp(12px,2.5vw,30px);justify-content:center;align-items:center}
+.orC{height:100%;max-height:240px;aspect-ratio:1;padding:6px}
+.orC svg{width:100%;height:100%}
+.orC.usada{visibility:hidden}
+
 @keyframes mexe{20%{transform:translateX(-12px) rotate(-3deg)}40%{transform:translateX(10px) rotate(3deg)}60%{transform:translateX(-7px)}80%{transform:translateX(5px)}}
 .card.menuTile{height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-width:0}
 .card.menuTile svg{width:auto;height:56%;max-width:78%}
@@ -767,6 +780,10 @@ svg.pauta{width:100%;height:100%;max-height:100%}
 <div id="conta" class="screen hidden ats" style="background:#F1F8E9">
   <header><button id="ctBack" class="atBack" aria-label="Voltar"></button><div id="ctLv" class="atLvs"></div><div id="ctStars" class="atStars"></div><span class="sp"></span></header>
   <div id="ctWrap" class="atWrap"><div id="ctCena"></div><div id="ctOpc"></div><div id="ctFx" class="atFx"></div><button id="ctAgain" class="atAgain hidden" aria-label="Jogar de novo"></button></div>
+</div>
+<div id="ordem" class="screen hidden ats" style="background:#FFF3E0">
+  <header><button id="orBack" class="atBack" aria-label="Voltar"></button><div id="orLv" class="atLvs"></div><div id="orStars" class="atStars"></div><span class="sp"></span></header>
+  <div id="orWrap" class="atWrap"><div id="orSlots"></div><div id="orCartas"></div><div id="orFx" class="atFx"></div><button id="orAgain" class="atAgain hidden" aria-label="Jogar de novo"></button></div>
 </div>
 <div id="anim" class="hidden"><button id="aBack" aria-label="Voltar"></button><canvas id="aCv"></canvas><div id="aFx"></div></div>
 
@@ -1977,7 +1994,7 @@ const CATS=[['animais','Animais','gato'],['veiculos','Veículos','carro'],['mons
   ['folclore','Folclore','saci'],['contos','Contos de fada','chapeuzinho'],['sitio','Sítio','emilia'],['ovelhinha','Ovelhinha','ovelha']];
 const MENU=[['desenhos','Desenhos','pincel','#C8E6C9'],['quebra','Quebra-cabeça','quebra','#FFF59D'],['pontos','Ligar os pontos','pontos','#FFE0B2'],
   ['letras','Letras e números','letras','#E1BEE7'],['musica','Música','piano','#B3E5FC'],['jogos','Jogos','jogos','#C5CAE9'],['galeria','Galeria','galeria','#FFCCBC']];
-const JOGOS=[['memoria','Jogo da memória','memoria','#C5CAE9'],['sombras','Sombras','sombras','#FFE082'],['sons','Sons dos bichos','sons','#FFCCBC'],['labirinto','Labirinto','labirinto','#DCEDC8'],['diferente','Diferenças','diferente','#FFE0B2'],['domino','Dominó','domino','#B2DFDB'],['sequencia','Sequência','sequencia','#C5CAE9']];
+const JOGOS=[['memoria','Jogo da memória','memoria','#C5CAE9'],['sombras','Sombras','sombras','#FFE082'],['sons','Sons dos bichos','sons','#FFCCBC'],['labirinto','Labirinto','labirinto','#DCEDC8'],['diferente','Diferenças','diferente','#FFE0B2'],['domino','Dominó','domino','#B2DFDB'],['sequencia','Sequência','sequencia','#C5CAE9'],['ordem','Qual vem primeiro?','ordem','#FFE0B2']];
 function renderGrid(){
   $('grid').classList.toggle('menu',!cat||cat==='jogos');$('grid').classList.toggle('jogosMenu',cat==='jogos');$('hDraw').style.visibility=cat?'':'hidden';
   if(!cat||cat==='jogos'){
@@ -2010,7 +2027,7 @@ function setTool(t){
 /* =========================================================
    8. NAVEGAÇÃO ENTRE TELAS
    ========================================================= */
-function show(el){[home,editor,gallery,puzzle,dotsScr,letrasScr,document.getElementById('piano'),document.getElementById('memo'),document.getElementById('sombras'),document.getElementById('sons'),document.getElementById('papai'),document.getElementById('labi'),document.getElementById('difer'),document.getElementById('domi'),document.getElementById('silabas'),document.getElementById('conta'),document.getElementById('seque')].forEach(s=>s.classList.toggle('hidden',s!==el))}
+function show(el){[home,editor,gallery,puzzle,dotsScr,letrasScr,document.getElementById('piano'),document.getElementById('memo'),document.getElementById('sombras'),document.getElementById('sons'),document.getElementById('papai'),document.getElementById('labi'),document.getElementById('difer'),document.getElementById('domi'),document.getElementById('silabas'),document.getElementById('ordem'),document.getElementById('conta'),document.getElementById('seque')].forEach(s=>s.classList.toggle('hidden',s!==el))}
 const figKey=()=>figure?figure.id:'livre';
 function openEditor(f){
   figure=f;show(editor);$('bAnim').style.display=f?'':'none';
@@ -2574,7 +2591,7 @@ tap($('bAnim'),()=>{SFX.tap();animStart()});
 tap($('aBack'),()=>{SFX.tap();animStop()});
 
 tap($('grid'),e=>{const b=e.target.closest('.card');if(!b)return;SFX.tap();
-  if(b.dataset.menu){const m=b.dataset.menu;if(m==='desenhos'){cat='desenhos';renderGrid()}else if(m==='jogos'){SFX.tap();cat='jogos';renderGrid()}else if(m==='labirinto')abreLabirinto();else if(m==='diferente')abreDiferencas();else if(m==='domino')abreDomino();else if(m==='sequencia')abreSequencia();else if(m==='musica')abrePiano();else if(m==='memoria')abreMemo();else if(m==='sombras')abreSombras();else if(m==='sons')abreSons();else $({quebra:'hPuzzle',pontos:'hDots',letras:'hLetras',galeria:'hGallery'}[m]).click();return}
+  if(b.dataset.menu){const m=b.dataset.menu;if(m==='desenhos'){cat='desenhos';renderGrid()}else if(m==='jogos'){SFX.tap();cat='jogos';renderGrid()}else if(m==='labirinto')abreLabirinto();else if(m==='diferente')abreDiferencas();else if(m==='domino')abreDomino();else if(m==='ordem')abreOrdem();else if(m==='sequencia')abreSequencia();else if(m==='musica')abrePiano();else if(m==='memoria')abreMemo();else if(m==='sombras')abreSombras();else if(m==='sons')abreSons();else $({quebra:'hPuzzle',pontos:'hDots',letras:'hLetras',galeria:'hGallery'}[m]).click();return}
   if(b.dataset.c){cat=b.dataset.c;renderGrid();return}
   if(b.classList.contains('back')){cat=cat==='desenhos'?null:'desenhos';renderGrid();return}
  const i=+b.dataset.f;openEditor(i<0?null:FIGS[i])});
@@ -4403,6 +4420,66 @@ I.conta=`<svg viewBox="0 0 48 48"><path d="${R(2,6,44,36,8)}" fill="#AED581" ${K
 html($('lTabC'),I.conta);
 tap($('lTabC'),()=>{SFX.tap();lStop();calar();CT.abre()});
 
+/* ===== Qual vem primeiro? (historinhas para pôr em ordem) ===== */
+let orClip=0;
+const OR_T='stroke="#263238" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+const orSvg=(c,fundo='')=>`<svg viewBox="0 0 200 200">${fundo}${c}</svg>`;
+const orChao='<path d="M10 178H190" stroke="#8D6E63" stroke-width="6" stroke-linecap="round"/>';
+// cada cena desenhada por etapa
+const OR_CENAS={
+  copo:f=>{const y=168-f*124,xl=64-(172-y)/138*14,xr=136+(172-y)/138*14;
+    return orSvg(`${f>0?`<path d="M66 169L${xl+3} ${y}H${xr-3}L134 169Z" fill="#4FC3F7"/><path d="M${xl+4} ${y}H${xr-4}" stroke="#0288D1" stroke-width="4"/>`:''}<path d="M50 34L64 172H136L150 34" fill="none" ${OR_T}/>`)},
+  maca:m=>{if(m===3)return orSvg(`<path d="M100 28v18" ${OR_T} fill="none"/><path d="M72 52Q100 40 128 52Q120 70 108 76Q104 100 108 124Q120 132 128 152Q100 166 72 152Q80 132 92 124Q96 100 92 76Q80 70 72 52Z" fill="#FFF8E1" ${OR_T}/><path d="M72 52Q100 40 128 52Q118 64 100 64Q82 64 72 52Z" fill="#E53935" ${OR_T}/><path d="M72 152Q100 166 128 152Q118 140 100 140Q82 140 72 152Z" fill="#E53935" ${OR_T}/><ellipse cx="100" cy="100" rx="3" ry="6" fill="#5D4037"/>`);
+    const id='orc'+(++orClip),bites=[[160,96],[150,146]].slice(0,m);
+    return orSvg(`<defs><clipPath id="${id}"><circle cx="100" cy="115" r="58"/></clipPath></defs><circle cx="100" cy="115" r="58" fill="#E53935" ${OR_T}/><path d="M100 60Q98 40 106 28" fill="none" ${OR_T}/><path d="M106 40Q130 26 140 42Q122 54 106 40Z" fill="#66BB6A" ${OR_T}/><circle cx="78" cy="92" r="9" fill="#fff" opacity=".5"/>${bites.map(([x,y])=>`<g clip-path="url(#${id})"><circle cx="${x}" cy="${y}" r="24" fill="#FFF8E1" ${OR_T}/></g><circle cx="${x}" cy="${y}" r="21.5" fill="#fff"/>`).join('')}`)},
+  balao:s=>s===0?orSvg(`${orChao}<path d="M70 176Q66 156 84 150Q96 140 110 150Q128 148 132 164Q136 176 120 176Z" fill="#EC407A" ${OR_T}/><path d="M86 160q6-4 10 2M106 156q6 0 8 6" fill="none" stroke="#263238" stroke-width="3"/>`)
+    :s===1?orSvg(`${orChao}<path d="M100 120Q104 150 96 176" fill="none" stroke="#263238" stroke-width="3"/><ellipse cx="100" cy="72" rx="42" ry="50" fill="#EC407A" ${OR_T}/><path d="M94 122h12l-6-8z" fill="#EC407A" ${OR_T}/><ellipse cx="84" cy="54" rx="8" ry="14" fill="#fff" opacity=".45"/>`)
+    :orSvg(`<path d="M20 70q10-16 26-6q14-10 22 6q10 2 6 12H18q-8-6 2-12z" fill="#fff" stroke="#B0BEC5" stroke-width="4"/><path d="M130 150q10-16 26-6q14-10 22 6q10 2 6 12h-56q-8-6 2-12z" fill="#fff" stroke="#B0BEC5" stroke-width="4"/><path d="M118 96Q112 124 124 150" fill="none" stroke="#263238" stroke-width="3"/><ellipse cx="120" cy="54" rx="30" ry="36" fill="#EC407A" ${OR_T}/><path d="M114 90h12l-6-6z" fill="#EC407A" ${OR_T}/>`,`<rect width="200" height="200" rx="18" fill="#E1F5FE"/>`),
+  sorvete:f=>orSvg(`<path d="M70 104L100 186L130 104Z" fill="#FFCC80" ${OR_T}/><path d="M82 120l30 30M80 140l20-20M92 160l26-26" stroke="#E0A060" stroke-width="3"/>${f<2?`<circle cx="100" cy="94" r="30" fill="#F48FB1" ${OR_T}/>`:''}${f<1?`<circle cx="100" cy="52" r="26" fill="#FFF59D" ${OR_T}/><circle cx="100" cy="24" r="7" fill="#E53935" ${OR_T}/>`:''}`),
+  vela:s=>orSvg(`<path d="M40 120H160V176H40Z" fill="#F8BBD0" ${OR_T}/><path d="M40 120Q60 138 80 120Q100 138 120 120Q140 138 160 120" fill="#fff" ${OR_T}/>${s>0?`<path d="M94 72H106V120H94Z" fill="#81D4FA" ${OR_T}/>`:''}${s===1?`<path d="M100 36Q116 56 100 66Q84 56 100 36Z" fill="#FFB300" ${OR_T}/>`:''}${s===2?`<path d="M100 66q-10-10 0-18t0-20" fill="none" stroke="#90A4AE" stroke-width="5" stroke-linecap="round"/>`:''}`),
+  planta:(s,n)=>{const st=n===4?s:[0,1,3][s];
+    return orSvg(`<path d="M14 160H186V186H14Z" fill="#8D6E63" ${OR_T}/>${st===0?`<ellipse cx="100" cy="172" rx="12" ry="8" fill="#FFCA28" ${OR_T}/>`:''}
+      ${st>=1?`<path d="M100 160V${st===1?132:st===2?96:72}" ${OR_T} fill="none"/><path d="M100 ${st===1?140:126}Q80 ${st===1?124:104} 72 ${st===1?132:116}Q86 ${st===1?150:134} 100 ${st===1?140:126}Z" fill="#66BB6A" ${OR_T}/>`:''}
+      ${st>=2?`<path d="M100 112Q122 92 132 102Q118 122 100 112Z" fill="#66BB6A" ${OR_T}/>`:''}
+      ${st===3?[0,1,2,3,4].map(k=>{const a=k*Math.PI*2/5-Math.PI/2;return `<circle cx="${100+Math.cos(a)*18}" cy="${54+Math.sin(a)*18}" r="13" fill="#F06292" ${OR_T}/>`}).join('')+`<circle cx="100" cy="54" r="10" fill="#FFEB3B" ${OR_T}/>`:''}`)},
+  ovo:s=>orSvg(`<path d="M40 150Q100 196 160 150" fill="#A1887F" ${OR_T}/><path d="M44 150q14-8 28 0t28 0t28 0t28 0" fill="none" stroke="#6D4C41" stroke-width="4"/>
+    ${s<2?`<ellipse cx="100" cy="104" rx="40" ry="52" fill="#FFF8E1" ${OR_T}/>`:''}${s===1?`<path d="M62 100l14-10l10 12l12-14l12 12l12-10l14 10" fill="none" stroke="#263238" stroke-width="4"/>`:''}
+    ${s===2?`<path d="M58 120Q60 150 100 152Q140 150 142 120l-12 8l-10-10l-10 10l-10-10l-10 10l-10-10l-10 10z" fill="#FFF8E1" ${OR_T}/><circle cx="100" cy="88" r="30" fill="#FFEB3B" ${OR_T}/><circle cx="90" cy="82" r="4" fill="#263238"/><circle cx="110" cy="82" r="4" fill="#263238"/><path d="M94 94h12l-6 8z" fill="#FF9800" ${OR_T}/><path d="M86 40q-14-24 30-26q-14 10 -6 24z" fill="#FFF8E1" ${OR_T}/>`:''}`),
+  dia:s=>{const fundos=['#FFCC80','#81D4FA','#283593'];
+    return orSvg(`${s===0?`<circle cx="100" cy="150" r="34" fill="#FFB300" ${OR_T}/>`:''}${s===1?`<circle cx="100" cy="62" r="30" fill="#FFEB3B" ${OR_T}/>${[0,1,2,3,4,5,6,7].map(k=>{const a=k*Math.PI/4;return `<path d="M${100+Math.cos(a)*40} ${62+Math.sin(a)*40}L${100+Math.cos(a)*52} ${62+Math.sin(a)*52}" stroke="#FFB300" stroke-width="6" stroke-linecap="round"/>`}).join('')}`:''}
+      ${s===2?`<path d="M118 30A34 34 0 1 0 150 80A26 26 0 1 1 118 30Z" fill="#FFF59D" ${OR_T}/>${[[40,50],[70,110],[160,140],[40,130],[150,40]].map(([x,y])=>`<path d="M${x} ${y-8}l3 6l7 1l-5 4l1 7l-6-3l-6 3l1-7l-5-4l7-1z" fill="#FFF59D"/>`).join('')}`:''}
+      <path d="M0 160Q50 140 100 160T200 160V200H0Z" fill="${s===2?'#2E7D32':'#66BB6A'}" ${OR_T}/>`,`<rect width="200" height="200" rx="18" fill="${fundos[s]}"/>`)},
+  lagarta:(s,n)=>{const st=n===4?s:s+1;
+    const folha=`<path d="M20 150Q100 90 180 150Q100 190 20 150Z" fill="#81C784" ${OR_T}/><path d="M30 150H170" stroke="#388E3C" stroke-width="3"/>`;
+    if(st===0)return orSvg(folha+[0,1,2].map(k=>`<circle cx="${88+k*12}" cy="142" r="6" fill="#FFF9C4" ${OR_T}/>`).join(''));
+    if(st===1)return orSvg(folha+[0,1,2,3,4].map(k=>`<circle cx="${60+k*20}" cy="${132-(k%2)*6}" r="13" fill="#9CCC65" ${OR_T}/>`).join('')+`<circle cx="146" cy="120" r="15" fill="#9CCC65" ${OR_T}/><circle cx="151" cy="116" r="3" fill="#263238"/><path d="M144 105l-4-12M152 105l4-12" stroke="#263238" stroke-width="3"/>`);
+    if(st===2)return orSvg(`<path d="M20 30H180" stroke="#6D4C41" stroke-width="10" stroke-linecap="round"/><path d="M100 34v14" stroke="#263238" stroke-width="3"/><path d="M100 48Q126 70 118 120Q110 150 100 160Q90 150 82 120Q74 70 100 48Z" fill="#BCAAA4" ${OR_T}/><path d="M84 80q16 6 32 0M82 104q18 6 36 0M86 128q14 6 28 0" fill="none" stroke="#8D6E63" stroke-width="3"/>`);
+    return orSvg(`<path d="M100 60V150" stroke="#263238" stroke-width="7" stroke-linecap="round"/><path d="M96 90Q40 20 26 70Q22 104 96 100Z" fill="#BA68C8" ${OR_T}/><path d="M104 90Q160 20 174 70Q178 104 104 100Z" fill="#BA68C8" ${OR_T}/><path d="M96 104Q50 120 56 150Q76 160 98 120Z" fill="#4FC3F7" ${OR_T}/><path d="M104 104Q150 120 144 150Q124 160 102 120Z" fill="#4FC3F7" ${OR_T}/><path d="M96 60l-12-20M104 60l12-20" stroke="#263238" stroke-width="3"/>`)},
+  torre:(s)=>{const cores=['#EF5350','#42A5F5','#FFCA28','#66BB6A'];
+    return orSvg(orChao+Array.from({length:s+1},(_,k)=>`<path d="${R(62,138-k*38,76,36,6)}" fill="${cores[k]}" ${OR_T}/>`).join(''))}};
+// níveis: [cena, etapas]
+const OR_NIV=[[['copo',3],['maca',3],['balao',3],['sorvete',3],['vela',3]],[['planta',3],['ovo',3],['dia',3],['lagarta',3],['torre',3]],[['planta',4],['maca',4],['copo',4],['lagarta',4],['torre',4]]];
+function orEtapa(cena,k,n){const f=OR_CENAS[cena];
+  if(cena==='copo')return f(n===4?k/3:k/2);if(cena==='maca')return f(n===4?k:[0,1,3][k]);
+  return f(k,n)}
+const ordScr=$('ordem');
+const OR=atJogo({p:'or',scr:ordScr,niveis:3,chave:'at.ordem',rodadas:n=>OR_NIV[n].length,intro:'O que acontece primeiro?',volta:()=>show(home),
+  rodada(G){if(G.r===0)G.fila=embaralha(OR_NIV[G.nivel]);const [cena,n]=G.fila[G.r];G.n=n;G.k=0;
+    $('orSlots').style.setProperty('--n',n);
+    $('orSlots').innerHTML=Array.from({length:n},(_,k)=>`<div class="orV${k===0?' agora':''}"><b>${k+1}</b></div>`).join('');
+    $('orCartas').style.setProperty('--n',n);
+    let ord=embaralha([...Array(n).keys()]);if(ord.every((v,i)=>v===i))ord=ord.reverse();
+    $('orCartas').innerHTML=ord.map(k=>`<button class="atCard orC" data-k="${k}">${orEtapa(cena,k,n)}</button>`).join('')}});
+tap($('orCartas'),e=>{const b=e.target.closest('.orC');if(!b||OR.trava||b.classList.contains('usada'))return;
+  if(+b.dataset.k!==OR.k){OR.errou(b);if(OR.erros>=2)atReage([...$('orCartas').children].find(x=>+x.dataset.k===OR.k),'dica');return}
+  tone(523+OR.k*110,.14,'triangle',.1);b.classList.add('usada');
+  const v=$('orSlots').children[OR.k];v.innerHTML=b.innerHTML+`<b>${OR.k+1}</b>`;v.classList.remove('agora');v.classList.add('cheio');OR.k++;OR.erros=0;
+  if(OR.k<OR.n){$('orSlots').children[OR.k].classList.add('agora');return}
+  viva();[...$('orSlots').children].forEach((x,i)=>OR.vez(()=>atReage(x,'pula'),200+i*140));atBrilho(OR,$('orSlots'));
+  OR.acertou(2400)});
+I.ordem=`<svg viewBox="0 0 48 48"><path d="${R(2,14,13,20,3)}" fill="#fff" ${K}/><path d="${R(17.5,14,13,20,3)}" fill="#fff" ${K}/><path d="${R(33,14,13,20,3)}" fill="#fff" ${K}/><ellipse cx="8.5" cy="27" rx="3" ry="2" fill="#FFCA28"/><path d="M24 31v-8" stroke="#43A047" stroke-width="2.5"/><path d="M24 25q-4-4-6-1q3 3 6 1z" fill="#66BB6A"/><circle cx="39.5" cy="21" r="3.5" fill="#F06292"/><path d="M39.5 25v7" stroke="#43A047" stroke-width="2.5"/><text x="8.5" y="11" font-family="system-ui" font-weight="900" font-size="9" text-anchor="middle" fill="#263238">1</text><text x="24" y="11" font-family="system-ui" font-weight="900" font-size="9" text-anchor="middle" fill="#263238">2</text><text x="39.5" y="11" font-family="system-ui" font-weight="900" font-size="9" text-anchor="middle" fill="#263238">3</text></svg>`;
+function abreOrdem(){OR.abre()}
+
 if(!cat)renderGrid();
 tap($('hLetras'),()=>{SFX.tap();show(letrasScr);escolherVoz();lGridShow()});
 tap($('lBack'),()=>{SFX.tap();if(!lView.classList.contains('hidden'))lGridShow();else{lStop();calar();show(home)}});
@@ -4449,7 +4526,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 }
 // número da versão, discreto no canto da tela inicial, para conferir se o tablet já pegou a versão nova
-(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 23/12 10h50</div>')})();
+(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 23/12 10h54</div>')})();
 </script>
 <style>#versao{position:fixed;right:12px;bottom:6px;font:600 13px system-ui,sans-serif;color:rgba(0,0,0,.38);pointer-events:none;z-index:5}</style>
 </body>
