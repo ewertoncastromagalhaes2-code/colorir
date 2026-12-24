@@ -482,6 +482,15 @@ svg.pauta{width:100%;height:100%;max-height:100%}
 #carro .atAgain{top:auto;bottom:max(70px,12vh);margin-top:0}
 @media (max-height:640px){#crBack{width:72px;height:60px}#crPlacar{font-size:22px}#crBuz{width:76px;height:76px;font-size:40px}}
 
+.ffBox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:30;display:flex;gap:clamp(22px,4vw,52px);animation:ffEntra .35s ease-out both}
+.ffBox.ffBaixo{top:auto;bottom:max(26px,5vh);transform:translateX(-50%)}
+.ffB{width:clamp(150px,19vw,210px);height:clamp(150px,19vw,210px);min-width:0;min-height:0;padding:0;border-radius:38px;border:6px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 10px 0 rgba(0,0,0,.2),0 0 0 7px rgba(255,255,255,.4)}
+.ffB svg{width:56%;height:auto;max-width:none;max-height:none}
+.ffB b{font:800 clamp(19px,2.3vw,27px) system-ui,sans-serif;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.3);line-height:1}
+.ffProx{background:#43A047;animation:ffPulsa 1.2s ease-in-out .4s infinite}.ffNovo{background:#7E57C2}
+@keyframes ffEntra{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+@keyframes ffPulsa{0%,100%{scale:1}50%{scale:1.07}}
+@media (prefers-reduced-motion:reduce){.ffBox,.ffProx{animation:none}}
 @keyframes mexe{20%{transform:translateX(-12px) rotate(-3deg)}40%{transform:translateX(10px) rotate(3deg)}60%{transform:translateX(-7px)}80%{transform:translateX(5px)}}
 .card.menuTile{height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-width:0}
 .card.menuTile svg{width:auto;height:56%;max-width:78%}
@@ -2130,7 +2139,7 @@ function setTool(t){
 /* =========================================================
    8. NAVEGAÇÃO ENTRE TELAS
    ========================================================= */
-function show(el){[home,editor,gallery,puzzle,dotsScr,letrasScr,document.getElementById('piano'),document.getElementById('memo'),document.getElementById('sombras'),document.getElementById('sons'),document.getElementById('papai'),document.getElementById('labi'),document.getElementById('difer'),document.getElementById('domi'),document.getElementById('silabas'),document.getElementById('carro'),document.getElementById('aviao'),document.getElementById('rimas'),document.getElementById('siga'),document.getElementById('separa'),document.getElementById('ordem'),document.getElementById('conta'),document.getElementById('seque')].forEach(s=>s.classList.toggle('hidden',s!==el))}
+function show(el){if(typeof ffFecha==='function')ffFecha();[home,editor,gallery,puzzle,dotsScr,letrasScr,document.getElementById('piano'),document.getElementById('memo'),document.getElementById('sombras'),document.getElementById('sons'),document.getElementById('papai'),document.getElementById('labi'),document.getElementById('difer'),document.getElementById('domi'),document.getElementById('silabas'),document.getElementById('carro'),document.getElementById('aviao'),document.getElementById('rimas'),document.getElementById('siga'),document.getElementById('separa'),document.getElementById('ordem'),document.getElementById('conta'),document.getElementById('seque')].forEach(s=>s.classList.toggle('hidden',s!==el))}
 const figKey=()=>figure?figure.id:'livre';
 function openEditor(f){
   figure=f;show(editor);$('bAnim').style.display=f?'':'none';
@@ -2813,11 +2822,11 @@ function renderPicker(){
     FIGS.map((f,i)=>`<button class="card" data-f="${i}" aria-label="${f.id}" style="border-color:${BORDERS[i%BORDERS.length]}">${thumb(f)}</button>`).join('');
   $('pgrid').scrollTop=0;
 }
-function pzPicker(){
+function pzPicker(){ffFecha();
   pzStop();pzItem=null;pzArea.classList.add('hidden');$('pgrid').classList.remove('hidden');html($('pBack'),I.casa);renderPicker();
 }
 async function pzStart(item){
-  pzStop();pzItem=item;const run=pzRun;
+  ffFecha();pzStop();pzItem=item;const run=pzRun;
   $('pgrid').classList.add('hidden');pzArea.classList.remove('hidden');html($('pBack'),I.voltar);
   await new Promise(r=>requestAnimationFrame(r));
   const A=pzArea.getBoundingClientRect(),pad=14,[cols,rows]=PZ_GRID[pzN];
@@ -2919,7 +2928,9 @@ function pzWin(){
   setTimeout(()=>{if(run!==pzRun)return;
     const wide=P.tw>=170;
     pzAgain.style.left=(wide?P.tx0+P.tw/2-75:cx-75)+'px';pzAgain.style.top=(wide?P.A.height/2-75:P.by+P.bh-95)+'px';
-    pzAgain.classList.remove('hidden')},900);
+    const tam=Object.keys(PZ_GRID).map(Number).sort((a,b)=>a-b),i=tam.indexOf(pzN),item=pzItem;
+    fimFase(puzzle,{prox:i>=0&&i+1<tam.length?()=>{pzN=tam[i+1];ls.set('colorir.pzNivel',pzN);document.querySelectorAll('.lvl').forEach(x=>x.classList.toggle('on',+x.dataset.n===pzN));pzStart(item)}:null,deNovo:()=>pzStart(item),
+      frase:i>=0&&i+1<tam.length?'Muito bem! Vamos continuar com mais peças? Ou quer montar de novo?':'Você montou o maior! Quer montar de novo?'})},900);
 }
 tap($('hPuzzle'),()=>{SFX.tap();show(puzzle);pzPicker()});
 tap($('pBack'),()=>{SFX.tap();if(!pzArea.classList.contains('hidden'))pzPicker();else{pzStop();show(home)}});
@@ -3728,7 +3739,7 @@ $('moLevels').innerHTML=NIVEIS.map((n,i)=>`<button class="mol${i===0?' on':''}" 
 let MO={n:0,cartas:[],abertas:[],trava:false,acertos:0};
 function moLayout(){const [p,c,r]=NIVEIS[MO.n],W=moBoard.clientWidth,H=moBoard.clientHeight,g=Math.max(12,Math.min(W,H)*.03);
   const s=Math.floor(Math.min((W-g*(c-1))/c,(H-g*(r-1))/r/1.0)*.96);moBoard.style.gridTemplateColumns=`repeat(${c},${s}px)`;moBoard.style.gridAutoRows=s+'px';moBoard.style.gap=g+'px'}
-function moNovo(n){if(n!=null)MO.n=n;document.querySelectorAll('.mol').forEach(b=>b.classList.toggle('on',+b.dataset.n===MO.n));
+function moNovo(n){ffFecha();if(n!=null)MO.n=n;document.querySelectorAll('.mol').forEach(b=>b.classList.toggle('on',+b.dataset.n===MO.n));
   const [p]=NIVEIS[MO.n],ids=embaralha(POOL).slice(0,p),cs=embaralha([...ids,...ids]);
   MO={...MO,cartas:cs,abertas:[],trava:false,acertos:0};$('moAgain').classList.add('hidden');
   moBoard.innerHTML=cs.map((id,i)=>`<button class="mc" data-i="${i}" data-id="${id}" aria-label="carta"><span class="in"><span class="b">${I.estrela||''}</span><span class="f" style="background:${PASTEIS[POOL.indexOf(id)%PASTEIS.length]}">${bichoSvg(figPorId(id))}</span></span></button>`).join('');
@@ -3741,7 +3752,7 @@ tap(moBoard,e=>{const b=e.target.closest('.mc');if(!b||MO.trava||b.classList.con
     setTimeout(()=>{a.classList.add('ok');c.classList.add('ok');viva();const q=moFx.getBoundingClientRect();
       [a,c].forEach(x=>{const r=x.getBoundingClientRect();burst(r.left-q.left+r.width/2,r.top-q.top+r.height/2,null,moFx,12)});
       MO.abertas=[];MO.trava=false;MO.acertos++;
-      if(MO.acertos===NIVEIS[MO.n][0])setTimeout(()=>{SFX.save();const q=moFx.getBoundingClientRect();for(let k=0;k<4;k++)setTimeout(()=>burst(q.width*(.2+.2*k),q.height*.4,null,moFx,16),k*160);$('moAgain').classList.remove('hidden')},500)},380);
+      if(MO.acertos===NIVEIS[MO.n][0])setTimeout(()=>{SFX.save();const q=moFx.getBoundingClientRect();for(let k=0;k<4;k++)setTimeout(()=>burst(q.width*(.2+.2*k),q.height*.4,null,moFx,16),k*160);const n=MO.n;fimFase(moBoard.closest('.screen'),{prox:n+1<NIVEIS.length?()=>moNovo(n+1):null,deNovo:()=>moNovo(n)})},500)},380);
   }else setTimeout(()=>{hmm();a.classList.remove('up');c.classList.remove('up');MO.abertas=[];MO.trava=false},1100)});
 tap($('moLevels'),e=>{const b=e.target.closest('.mol');if(b){SFX.tap();moNovo(+b.dataset.n)}});
 tap($('moAgain'),()=>{SFX.tap();moNovo()});
@@ -4450,10 +4461,10 @@ function atJogo(cfg){
   G.estrelas=()=>{$(G.p+'Stars').innerHTML=Array.from({length:G.total()},(_,i)=>`<span class="${i<G.r?'on':''}">${I.estrela}</span>`).join('')};
   G.niveis=()=>{const f=feitos();$(G.p+'Lv').innerHTML=Array.from({length:cfg.niveis},(_,i)=>`<button class="atLv${i<f?' on':''}${i===G.nivel?' at':''}" data-n="${i}" aria-label="Nível ${i+1}"><b>${i+1}</b>${i<f?I.estrela:''}</button>`).join('')};
   G.rodada=()=>{G.limpa();G.trava=false;G.erros=0;G.estrelas();cfg.rodada(G)};
-  G.comeca=n=>{G.limpa();calar();G.nivel=n;G.r=0;$(G.p+'Again').classList.add('hidden');G.niveis();G.rodada()};
+  G.comeca=n=>{ffFecha();G.limpa();calar();G.nivel=n;G.r=0;$(G.p+'Again').classList.add('hidden');G.niveis();G.rodada()};
   G.acertou=(espera=1900)=>{G.trava=true;G.r++;G.estrelas();
     if(G.r>=G.total()){G.vez(()=>{SFX.save();const fx=$(G.p+'Fx'),q=fx.getBoundingClientRect();for(let k=0;k<4;k++)setTimeout(()=>burst(q.width*(.2+.2*k),q.height*.4,null,fx,16),k*160);
-        if(feitos()<=G.nivel){ls.set(cfg.chave,G.nivel+1)}G.niveis();$(G.p+'Again').classList.remove('hidden')},espera*.6)}
+        if(feitos()<=G.nivel){ls.set(cfg.chave,G.nivel+1)}G.niveis();const n=G.nivel;fimFase(cfg.scr,{prox:n+1<cfg.niveis?()=>G.comeca(n+1):null,deNovo:()=>G.comeca(n)})},espera*.6)}
     else G.vez(G.rodada,espera)};
   G.errou=el=>{atErro(el);G.erros++};
   G.abre=()=>{show(cfg.scr);G.comeca(Math.min(feitos(),cfg.niveis-1));if(cfg.intro)G.vez(()=>atFala(cfg.intro),300)};
@@ -4858,7 +4869,7 @@ function avPasso(dt){const {W,H}=AV;AV.t+=dt;AV.helice+=dt*(8+AV.vel*34);
   if(AV.motor){const fq=60+AV.vel*110+(AV.fase==='pista'?0:20);AV.motor.o.frequency.setTargetAtTime(fq,actx.currentTime,.1);AV.motor.o2.frequency.setTargetAtTime(fq*2.01,actx.currentTime,.1)}}
 function avPlacar(){$('avPlacar').innerHTML=AV.tema&&AV.tema.h?AV.tema.itens.map(e=>`<span>${e} <b>${AV.cont[e]||0}</b></span>`).join(''):`<span>🎈 <b>${AV.baloes}</b></span><span>⭐ <b>${AV.estrelas}</b></span>`;atReage($('avPlacar'),'pop')}
 function avChegou(){avFanfarra();const fx=$('avFx'),q=fx.getBoundingClientRect();for(let k=0;k<8;k++)setTimeout(()=>burst(q.width*(.12+.11*k),q.height*(.25+.3*Math.random()),null,fx,20),k*200);
-  setTimeout(()=>{atFala([`Você chegou nas estrelas!`,`Pegou ${AV.baloes} ${AV.baloes===1?'balão':'balões'} e ${AV.estrelas} ${AV.estrelas===1?'estrela':'estrelas'}!`]);$('avAgain').classList.remove('hidden')},1400);
+  setTimeout(()=>avFim([`Você chegou nas estrelas!`,`Pegou ${AV.baloes} ${AV.baloes===1?'balão':'balões'} e ${AV.estrelas} ${AV.estrelas===1?'estrela':'estrelas'}!`]),1400);
   avMarca('estrelas')}
 function avLoop(ts){if(avScr.classList.contains('hidden')){AV.raf=0;avMotor(false);return}
   const dt=Math.min(0.05,AV.ult?(ts-AV.ult)/1000:0.016);AV.ult=ts;if(AV.tema&&AV.tema.h){avPassoTema(dt);avCenaTema(dt)}else{avPasso(dt);avCena()}AV.raf=requestAnimationFrame(avLoop)}
@@ -4873,7 +4884,7 @@ tap($('avBack'),()=>{SFX.tap();avMotor(false);cancelAnimationFrame(AV.raf);AV.ra
 tap($('avAgain'),()=>{SFX.tap();avComeca()});
 html($('avBack'),I.casa);html($('avAgain'),I.deNovo);
 $('avCores').innerHTML=AV_CORES.map((c,i)=>`<button class="avCor${i===0?' on':''}" data-c="${i}" style="--c:${c==='arco'?'linear-gradient(180deg,'+AV_ARCO.join(',')+')':c}" aria-label="${c==='arco'?'Avião arco-íris':'Cor do avião'}"></button>`).join('');
-function avComeca(){if(!AV.tema)AV.tema=AV_TEMAS[0];cancelAnimationFrame(AV.raf);AV.raf=0;avNovo();$('avAgain').classList.add('hidden');avTam();AV.px=AV.W*0.22;AV.py=AV.tema.h?AV.H*0.86-4:AV.H*0.68;avPlacar();
+function avComeca(){ffFecha();if(!AV.tema)AV.tema=AV_TEMAS[0];cancelAnimationFrame(AV.raf);AV.raf=0;avNovo();$('avAgain').classList.add('hidden');avTam();AV.px=AV.W*0.22;AV.py=AV.tema.h?AV.H*0.86-4:AV.H*0.68;avPlacar();
   if(!AV.raf){AV.ult=0;AV.raf=requestAnimationFrame(avLoop)}
   setTimeout(()=>atFala('Toque na tela para o avião decolar!'),400)}
 window.addEventListener('resize',()=>{if(!avScr.classList.contains('hidden'))avTam()});
@@ -5018,10 +5029,14 @@ function avPassoTema(dt){const {W,H}=AV,tm=AV.tema,gy=H*0.86;AV.t+=dt;AV.helice+
   if(AV_CORES[AV.cor]==='arco'&&(AV.fase!=='pista'||AV.vel>0.2)){AV.rastro.forEach(p=>p.x-=mov+(AV.fase==='fim'?60*dt:0));AV.rastro.push({x:AV.px-Math.cos(AV.ang)*62*esc,y:AV.py-Math.sin(AV.ang)*62*esc+4*esc});AV.rastro=AV.rastro.filter(p=>p.x>-20).slice(-60)}else AV.rastro=[];
   if(AV.motor){const fq=60+AV.vel*110;AV.motor.o.frequency.setTargetAtTime(fq,actx.currentTime,.1);AV.motor.o2.frequency.setTargetAtTime(fq*2.01,actx.currentTime,.1)}}
 function avChegouTema(){const tm=AV.tema;avFanfarra();const fx=$('avFx'),q=fx.getBoundingClientRect();for(let k=0;k<8;k++)setTimeout(()=>burst(q.width*(.12+.11*k),q.height*(.25+.3*Math.random()),null,fx,20),k*200);
-  avMarca(tm.id);setTimeout(()=>{atFala([tm.final.fala]);$('avAgain').classList.remove('hidden')},1400)}
+  avMarca(tm.id);setTimeout(()=>avFim([tm.final.fala]),1400)}
+// no fim da viagem: continuar para a próxima viagem ou voar de novo
+function avFim(falas){if(avScr.classList.contains('hidden'))return;const i=AV_TEMAS.indexOf(AV.tema),tem=i>=0&&i+1<AV_TEMAS.length;
+  fimFase(avScr,{baixo:1,prox:tem?()=>{AV.tema=AV_TEMAS[i+1];avComeca()}:null,deNovo:()=>avComeca(),
+    frase:[...falas,tem?'Vamos para a próxima viagem? Ou quer voar de novo?':'Você fez todas as viagens! Quer voar de novo?']})}
 function avMarca(id){const f=ls.get('aviao.feitas',[]);if(!f.includes(id)){f.push(id);ls.set('aviao.feitas',f)}ls.set('aviao.viagens',(ls.get('aviao.viagens',0)||0)+1)}
 /* ---- escolher a viagem ---- */
-function avEscolhe(){avMotor(false);cancelAnimationFrame(AV.raf);AV.raf=0;calar();const f=ls.get('aviao.feitas',[]);
+function avEscolhe(){ffFecha();avMotor(false);cancelAnimationFrame(AV.raf);AV.raf=0;calar();const f=ls.get('aviao.feitas',[]);
   $('avViagens').innerHTML=AV_TEMAS.map((t,i)=>`<button class="avV" data-i="${i}" style="background:${t.bg}" aria-label="${t.nome}"><span class="atE">${t.e}</span><b>${t.nome}</b>${f.includes(t.id)?`<i>${I.estrela}</i>`:''}</button>`).join('');
   $('avEscolha').classList.remove('hidden');$('avAgain').classList.add('hidden');setTimeout(()=>atFala('Para onde vamos voar?'),300)}
 tap($('avViagens'),e=>{const b=e.target.closest('.avV');if(!b)return;SFX.tap();AV.tema=AV_TEMAS[+b.dataset.i];$('avEscolha').classList.add('hidden');avComeca()});
@@ -5255,6 +5270,22 @@ function abreCarro(){show(crScr);requestAnimationFrame(crComeca)}
 I.carrinho=`<svg viewBox="0 0 48 48"><path d="M2 42h44" stroke="#546E7A" stroke-width="4" stroke-linecap="round"/><path d="M11 24q2-10 12-10h4q9 0 11 10z" fill="#1E88E5" ${K}/><path d="M15 23q2-6 8-6v6zM27 17q6 0 8 6h-8z" fill="#B3E5FC"/><path d="M4 34q0-10 8-10h26q7 0 7 8v4H6q-2 0-2-2z" fill="#42A5F5" ${K}/><circle cx="13" cy="36" r="5" fill="#37474F" ${K}/><circle cx="36" cy="36" r="5" fill="#37474F" ${K}/><circle cx="43" cy="28" r="2" fill="#FFF59D"/></svg>`;
 I.veiculos=`<svg viewBox="0 0 48 48"><path d="M8 14l-3-7h4l5 6z" fill="#E53935" ${K}/><path d="M6 15q3-6 18-6q7 0 8 3q1 4-4 5q-11 1-22-2z" fill="#EF5350" ${K}/><path d="M15 16l-4 7h4l6-7z" fill="#C62828" ${K}/><path d="M17 33q1-7 8-7h3q7 0 8 7z" fill="#1E88E5" ${K}/><path d="M10 41q0-8 6-8h22q6 0 6 6v3H11z" fill="#42A5F5" ${K}/><circle cx="18" cy="42" r="4" fill="#37474F" ${K}/><circle cx="37" cy="42" r="4" fill="#37474F" ${K}/></svg>`;
 
+/* ===== Fim de fase: dois botões grandes, continuar ou jogar de novo ===== */
+// as crianças não sabem que existem fases: no fim de cada uma o app pergunta, com figura e voz
+I.ffProx=`<svg viewBox="0 0 48 48"><path d="M15 8q-3-2-3 2v28q0 4 3 2l24-14q3-2 0-4z" fill="#fff" stroke="#263238" stroke-width="3" stroke-linejoin="round"/></svg>`;
+let ffEl=null,ffT=0;
+function ffFecha(){clearTimeout(ffT);if(ffEl){ffEl.remove();ffEl=null}}
+// onde: a tela do jogo; prox: função da próxima fase (ou nada na última); deNovo: repete a mesma fase
+function fimFase(onde,{prox,deNovo,baixo,frase}){ffFecha();const d=document.createElement('div');d.className='ffBox'+(baixo?' ffBaixo':'');
+  d.innerHTML=(prox?`<button class="ffB ffProx" aria-label="Continuar">${I.ffProx}<b>Continuar</b></button>`:'')+`<button class="ffB ffNovo" aria-label="Jogar de novo">${I.deNovo}<b>De novo</b></button>`;
+  onde.appendChild(d);ffEl=d;
+  tap(d,e=>{const b=e.target.closest('.ffB');if(!b)return;SFX.tap();calar();const fn=b.classList.contains('ffProx')?prox:deNovo;ffFecha();fn&&fn()});
+  // espera a voz do jogo terminar (falar corta o que estiver falando) e então pergunta
+  const txt=frase||(prox?'Muito bem! Vamos continuar? Ou quer jogar de novo?':'Você terminou tudo! Quer jogar de novo?'),t0=Date.now();
+  const tenta=()=>{if(ffEl!==d)return;let ocupado=false;try{ocupado=speechSynthesis.speaking||speechSynthesis.pending}catch(_){}
+    if(ocupado&&Date.now()-t0<6000){ffT=setTimeout(tenta,250);return}if(fala.ok&&!muted)falar(Array.isArray(txt)?txt:[txt])};
+  ffT=setTimeout(tenta,600)}
+
 if(!cat)renderGrid();
 tap($('hLetras'),()=>{SFX.tap();show(letrasScr);escolherVoz();lGridShow()});
 tap($('lBack'),()=>{SFX.tap();if(!lView.classList.contains('hidden'))lGridShow();else{lStop();calar();show(home)}});
@@ -5301,7 +5332,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 }
 // número da versão, discreto no canto da tela inicial, para conferir se o tablet já pegou a versão nova
-(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 24/12 19h36</div>')})();
+(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 24/12 20h22</div>')})();
 </script>
 <style>#versao{position:fixed;right:12px;bottom:6px;font:600 13px system-ui,sans-serif;color:rgba(0,0,0,.38);pointer-events:none;z-index:5}</style>
 </body>
