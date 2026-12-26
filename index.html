@@ -528,7 +528,7 @@ svg.pauta{width:100%;height:100%;max-height:100%}
 #trFx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
 #trEscolha{position:absolute;inset:0;z-index:2;background:linear-gradient(#F8BBD0,#FFF8E1);display:flex;align-items:center;justify-content:center;padding:96px 4vw 4vh}
 #trEscolha.hidden{display:none}
-#trRotas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px);width:100%;height:min(100%,420px);max-width:1150px}
+#trRotas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:clamp(12px,2vw,24px);width:100%;height:min(100%,560px);max-width:980px}
 @media (max-height:640px){#trBack{width:72px;height:60px}#trPlacar{font-size:20px}#trApitoB{width:76px;height:76px;font-size:40px;top:84px}}
 @media (max-width:1100px){#trPlacar{font-size:20px;gap:2px}}
 
@@ -5808,7 +5808,7 @@ function trTunel(c,a,b){const {H}=TR,[rT,rB]=trRua(),xa=a-TR.x,xb=b-TR.x;if(xb<-
   c.fillStyle='#43A047';c.beginPath();c.moveTo((xa+xb)/2-120,rT-150);c.quadraticCurveTo((xa+xb)/2,rT-250,(xa+xb)/2+120,rT-150);c.quadraticCurveTo((xa+xb)/2,rT-200,(xa+xb)/2-120,rT-150);c.fill();
   [xa,xb].forEach(x=>{c.fillStyle='#212121';c.beginPath();c.moveTo(x-36,rB+4);c.lineTo(x-36,rT+10);c.quadraticCurveTo(x,rT-40,x+36,rT+10);c.lineTo(x+36,rB+4);c.closePath();c.fill();
     c.strokeStyle='#5D4037';c.lineWidth=8;c.beginPath();c.moveTo(x-40,rB+4);c.lineTo(x-40,rT+10);c.quadraticCurveTo(x,rT-46,x+40,rT+10);c.lineTo(x+40,rB+4);c.stroke()})}
-/* ---- as 4 viagens ---- */
+/* ---- as 6 viagens ---- */
 const TR_ROT=[
  {id:'campo',nome:'Campo',e:'🌻',bg:'linear-gradient(#AED581,#689F38)',ceu:['#4FC3F7','#E1F5FE'],chao:'#9CCC65',casc:'#BCAAA4',obst:[{e:'🐄',w:84},{d:'tronco'}],
   pass:[['🐰','🐸'],['🐔','🐷'],['🐶','🐱']],
@@ -5827,11 +5827,21 @@ const TR_ROT=[
   pass:[['🐼','🐨'],['🦁','🐯'],['🐵','🦒']],
   cena(c,gy){const {W,H}=TR;c.fillStyle='rgba(255,253,231,.9)';for(let i=0;i<50;i++){c.beginPath();c.arc(avHash(i)*W,avHash(i+7)*gy*.7,1+avHash(i+2)*1.5,0,Math.PI*2);c.fill()}avLua(c,W*.84,H*.14,32);
     trCamada(c,.2,90,(sx,i)=>{c.fillStyle='#283593';const h=60+avHash(i)*110;c.fillRect(sx,gy-h,72,h)});
-    trCamada(c,.45,140,(sx,i)=>{const h=80+avHash(i+3)*110,w=100;c.fillStyle='#303F9F';c.fillRect(sx,gy-h,w,h);for(let r=0;r<Math.floor(h/24)-1;r++)for(let k=0;k<4;k++)if(avHash(i*9+r*3+k)>.45){c.fillStyle='#FFE082';c.fillRect(sx+10+k*22,gy-h+10+r*24,10,11)}})}}];
+    trCamada(c,.45,140,(sx,i)=>{const h=80+avHash(i+3)*110,w=100;c.fillStyle='#303F9F';c.fillRect(sx,gy-h,w,h);for(let r=0;r<Math.floor(h/24)-1;r++)for(let k=0;k<4;k++)if(avHash(i*9+r*3+k)>.45){c.fillStyle='#FFE082';c.fillRect(sx+10+k*22,gy-h+10+r*24,10,11)}})}},
+ {id:'neve',nome:'Neve',e:'⛄',bg:'linear-gradient(#B3E5FC,#5C6BC0)',ceu:['#90CAF9','#F5F5F5'],chao:'#ECEFF1',casc:'#B0BEC5',obst:[{e:'⛄',w:84},{d:'pedra'}],tuneis:[[5200,6100],[9000,9900]],gap:.88,
+  pass:[['🐧','🦭'],['🐻‍❄️','🦊'],['🦌','🐰']],
+  cena(c,gy){const {W,H,t}=TR;trCamada(c,.12,400,(sx,i)=>{c.fillStyle='#CFD8DC';c.beginPath();c.moveTo(sx-200,gy);c.lineTo(sx,gy-200-avHash(i)*60);c.lineTo(sx+200,gy);c.fill();c.fillStyle='#fff';c.beginPath();c.moveTo(sx-60,gy-140-avHash(i)*45);c.lineTo(sx,gy-200-avHash(i)*60);c.lineTo(sx+60,gy-140-avHash(i)*45);c.fill()});
+    trMorros(c,gy,.3,'#FFFFFF',60,300,1);trCamada(c,.5,150,(sx,i)=>{if(i%5===2)avtIglu(c,sx,gy,1);else crArvore(c,sx,gy,1.05,true)});
+    c.fillStyle='rgba(255,255,255,.9)';for(let i=0;i<60;i++){const x=avRoda(avHash(i)*W-TR.x*.2+Math.sin(t+i)*14,W),y=avRoda(avHash(i+50)*H+t*(34+avHash(i+9)*36),H);c.beginPath();c.arc(x,y,2+avHash(i+3)*3,0,Math.PI*2);c.fill()}}},
+ {id:'safari',nome:'Safári',e:'🦒',bg:'linear-gradient(#FFB74D,#8D6E63)',ceu:['#FF8A65','#FFE0B2'],chao:'#D4B26A',casc:'#A1887F',obst:[{e:'🐘',w:100},{d:'tronco'}],gap:.8,
+  pass:[['🦁','🦓'],['🐘','🦒'],['🦛','🐊']],
+  cena(c,gy){const {W,H,t}=TR;c.fillStyle='rgba(255,213,79,.95)';c.beginPath();c.arc(W*.78,gy-90,60,0,Math.PI*2);c.fill();trMorros(c,gy,.12,'#E6C27A',70,520);
+    trCamada(c,.3,330,(sx,i)=>{c.strokeStyle=T;c.lineWidth=3;c.fillStyle='#6D4C41';c.fillRect(sx-5,gy-70,10,70);c.fillStyle='#7CB342';c.beginPath();c.ellipse(sx,gy-76,70,16,0,0,Math.PI*2);c.fill();c.stroke();if(i%3===1)avEmo(c,'🦒',sx+70,gy-50,90)});
+    trCamada(c,.5,500,(sx,i)=>avEmo(c,i%2?'🦓':'🐃',sx,gy-26,56))}}];
 /* ---- estado ---- */
 function trNovo(){const cor=TR.cor,m=TR.m,R=TR_ROT[m];const tun=R.tuneis||[];
   const livre=x=>!tun.some(([a,b])=>x>a-600&&x<b+300)&&!TR_EST.some(e=>Math.abs(x-e)<900)&&x<TR_FIM-900;
-  const obst=[],est=[];let x=1500;while(x<TR_FIM){if(livre(x)){const tp=R.obst[(avHash(x*.01+m)*2)|0];obst.push({x,t:(avHash(x*.03+m*7)*3)|0,...tp,w:tp.w||80,voa:0,bateu:0})}x+=900+avHash(x*.02+m)*500}
+  const obst=[],est=[];let x=1500;while(x<TR_FIM){if(livre(x)){const tp=R.obst[(avHash(x*.01+m)*2)|0];obst.push({x,t:(avHash(x*.03+m*7)*3)|0,...tp,w:tp.w||80,voa:0,bateu:0})}x+=(900+avHash(x*.02+m)*500)*(R.gap||1)}
   TR_EST.forEach((x,i)=>est.push({x,t:[0,2,1][(i+m)%3],pass:R.pass[i],feito:0}));
   const itens=[];for(let k=0;k<14;k++){const x0=1200+k*930;if(!livre(x0))continue;const t=(avHash(k*1.3+m)*3)|0;for(let j=0;j<4;j++)itens.push({x:x0+j*70,t})}
   TR={cor,m,R,fase:'parado',liga:false,x:0,vel:0,trilho:1,py:0,hist:[],giro:0,t:0,est,obst,itens,brilhos:[],fumaca:[],vag:[[],[],[]],estrelas:0,batidas:0,parada:0,embarca:null,espera:0,avisou:{},
@@ -6471,7 +6481,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 }
 // número da versão, discreto no canto da tela inicial, para conferir se o tablet já pegou a versão nova
-(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 26/12 19h56</div>')})();
+(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 26/12 19h57</div>')})();
 </script>
 <style>#versao{position:fixed;right:12px;bottom:6px;font:600 13px system-ui,sans-serif;color:rgba(0,0,0,.38);pointer-events:none;z-index:5}</style>
 </body>
