@@ -4805,24 +4805,42 @@ const RI_GRUPOS=[[['gato','🐱'],['pato','🦆'],['rato','🐭'],['sapato','�
   [['cama','🛏️'],['lhama','🦙']],[['boca','👄'],['pipoca','🍿']],[['bota','👢'],['gota','💧']]];
 // nível 1 usa as rimas mais fáceis de ouvir
 const RI_FACEIS=[0,1,3,6,7,10];
-const RI_OPC=[2,3,4];
+const RI_OPC=[2,3,4,3,3];
+// nível 5: completar a frase com a palavra que rima: [começo, palavra, figura]
+const RI_FRASES=[['O gato achou um','sapato','🐱'],['O leão comeu um','pão','🦁'],['A abelha pousou na','ovelha','🐝'],['A luva molhou na','chuva','🧤'],['O sorvete subiu no','foguete','🍦'],
+  ['O caracol tomou','sol','🐌'],['A lhama dormiu na','cama','🦙'],['Na bota caiu uma','gota','👢'],['O menino tocou o','sino','👦'],['A vela virou','estrela','🕯️'],['O tomate comeu','chocolate','🍅'],
+  ['O dente ganhou um','presente','🦷'],['O tambor achou uma','flor','🥁'],['A pipoca pulou na','boca','🍿'],['O chapéu ganhou um','troféu','🎩'],['O leão voou no','avião','🦁']];
+const riAcha=p=>RI_GRUPOS.findIndex(g=>g.some(w=>w[0]===p));
 const rimScr=$('rimas');
-function riFalaOpcoes(G){$('riOpc').querySelectorAll('.riO').forEach((b,i)=>G.vez(()=>{atReage(b,'pula');atFala(b.dataset.p)},1900+i*1100))}
-const RI=atJogo({p:'ri',scr:rimScr,niveis:3,chave:'at.rimas',rodadas:()=>8,volta:()=>show(letrasScr),voltaIcone:I.voltar,
+function riFalaOpcoes(G,ini=1900){$('riOpc').querySelectorAll('.riO').forEach((b,i)=>G.vez(()=>{atReage(b,'pula');atFala(b.dataset.p)},ini+i*1100))}
+const RI=atJogo({p:'ri',scr:rimScr,niveis:5,chave:'at.rimas',rodadas:()=>8,volta:()=>show(letrasScr),voltaIcone:I.voltar,
   rodada(G){if(G.r===0)G.usados=new Set();
+    if(G.nivel===3){const gs=RI_GRUPOS.map((g,i)=>i).filter(i=>RI_GRUPOS[i].length>=3);let gi=embaralha(gs.filter(i=>!G.usados.has(i)))[0];if(gi===undefined){G.usados.clear();gi=embaralha(gs)[0]}G.usados.add(gi);
+      const [a,b]=embaralha(RI_GRUPOS[gi]),intr=embaralha(embaralha(RI_GRUPOS.filter((_,i)=>i!==gi))[0])[0];G.alvo=a;G.par=intr;G.rimam=[a,b];G.modo='nao';
+      G.frase=['Qual não rima?',`${a[0]}, ${b[0]}, ${intr[0]}.`];
+      $('riAlvo').innerHTML=`<button class="atCard riA riNao" aria-label="Qual não rima?">${atE('🙉')}<b>NÃO RIMA</b></button>`;
+      $('riOpc').innerHTML=embaralha([a,b,intr]).map(([p,e])=>`<button class="atCard riO" data-p="${p}" aria-label="${p}">${atE(e)}<b>${p.toUpperCase()}</b></button>`).join('');
+      G.vez(()=>atFala(['Duas palavras rimam e uma não.','Qual não rima?']),300);riFalaOpcoes(G,3200);return}
+    if(G.nivel===4){if(G.r===0)G.frases=embaralha(RI_FRASES);const [fr,p,fig]=G.frases[G.r%G.frases.length],gi=riAcha(p),par=RI_GRUPOS[gi].find(w=>w[0]===p);G.alvo=[fr,fig];G.par=par;G.modo='frase';
+      G.frase=[fr+'...','Qual palavra completa?'];
+      const outros=embaralha(RI_GRUPOS.filter((_,i)=>i!==gi&&i!==riAcha(fr.split(' ').pop()))).slice(0,2).map(g=>embaralha(g)[0]);
+      $('riAlvo').innerHTML=`<button class="atCard riA riFrase" aria-label="${fr}">${atE(fig)}<b>${fr.toUpperCase()} ...</b></button>`;
+      $('riOpc').innerHTML=embaralha([par,...outros]).map(([w,e])=>`<button class="atCard riO" data-p="${w}" aria-label="${w}">${atE(e)}<b>${w.toUpperCase()}</b></button>`).join('');
+      G.vez(()=>atFala(G.frase),300);riFalaOpcoes(G,2900);return}
+    G.modo='';
     const idx=G.nivel===0?RI_FACEIS:RI_GRUPOS.map((_,i)=>i);
     let gi=embaralha(idx.filter(i=>!G.usados.has(i)))[0];if(gi===undefined){G.usados.clear();gi=embaralha(idx)[0]}G.usados.add(gi);
     const [alvo,par]=embaralha(RI_GRUPOS[gi]);G.alvo=alvo;G.par=par;
     const outros=embaralha(RI_GRUPOS.filter((_,i)=>i!==gi)).slice(0,RI_OPC[G.nivel]-1).map(g=>embaralha(g)[0]);
     $('riAlvo').innerHTML=`<button class="atCard riA" aria-label="${alvo[0]}">${atE(alvo[1])}<b>${alvo[0].toUpperCase()}</b></button>`;
     $('riOpc').innerHTML=embaralha([par,...outros]).map(([p,e])=>`<button class="atCard riO" data-p="${p}" aria-label="${p}">${atE(e)}<b>${p.toUpperCase()}</b></button>`).join('');
-    G.vez(()=>atFala([alvo[0],`O que rima com ${alvo[0]}?`]),300);
+    G.frase=[alvo[0],`O que rima com ${alvo[0]}?`];G.vez(()=>atFala(G.frase),300);
     if(G.nivel<2||G.r<2)riFalaOpcoes(G)}});
-tap($('riAlvo'),()=>{if(RI.alvo){RI.limpa();atFala([RI.alvo[0],`O que rima com ${RI.alvo[0]}?`]);if(!RI.trava)riFalaOpcoes(RI)}});
+tap($('riAlvo'),()=>{if(RI.alvo){RI.limpa();atFala(RI.frase);if(!RI.trava)riFalaOpcoes(RI,RI.modo?2900:1900)}});
 tap($('riOpc'),e=>{const b=e.target.closest('.riO');if(!b||RI.trava)return;RI.limpa();
   if(b.dataset.p!==RI.par[0]){RI.errou(b);atFala([b.dataset.p]);if(RI.erros>=2)atReage([...$('riOpc').children].find(x=>x.dataset.p===RI.par[0]),'dica');return}
   viva();b.classList.add('ok');atBrilho(RI,b);atReage($('riAlvo').firstElementChild,'pula');
-  atFala([`${RI.alvo[0]}, ${RI.par[0]}!`,'Rimou!']);RI.acertou(2600)});
+  atFala(RI.modo==='nao'?[`${RI.rimam[0][0]} e ${RI.rimam[1][0]} rimam.`,`${RI.par[0]} não rima!`]:RI.modo==='frase'?[`${RI.alvo[0]} ${RI.par[0]}!`,'Rimou!']:[`${RI.alvo[0]}, ${RI.par[0]}!`,'Rimou!']);RI.acertou(RI.modo?3200:2600)});
 I.rimas=`<svg viewBox="0 0 48 48"><path d="${R(2,8,20,30,6)}" fill="#fff" ${K}/><path d="${R(26,8,20,30,6)}" fill="#fff" ${K}/><circle cx="12" cy="20" r="6" fill="#FFB74D" ${K}/><circle cx="36" cy="20" r="6" fill="#FFB74D" ${K}/><path d="M7 31h10M31 31h10" stroke="#7E57C2" stroke-width="3" stroke-linecap="round"/><path d="M14 43q10 6 20 0" fill="none" stroke="#E91E63" stroke-width="3" stroke-linecap="round"/></svg>`;
 html($('lTabR'),I.rimas);
 tap($('lTabR'),()=>{SFX.tap();lStop();calar();RI.abre()});
@@ -6399,7 +6417,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 }
 // número da versão, discreto no canto da tela inicial, para conferir se o tablet já pegou a versão nova
-(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 26/12 19h35</div>')})();
+(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 26/12 19h36</div>')})();
 </script>
 <style>#versao{position:fixed;right:12px;bottom:6px;font:600 13px system-ui,sans-serif;color:rgba(0,0,0,.38);pointer-events:none;z-index:5}</style>
 </body>
