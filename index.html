@@ -4627,31 +4627,44 @@ I.sequencia=`<svg viewBox="0 0 48 48"><circle cx="8" cy="24" r="6" fill="#EF5350
 const CT_COISAS=[['🍎','maçã','maçãs',1],['🐟','peixe','peixes',0],['⭐','estrela','estrelas',1],['🦆','pato','patos',0],['🌸','flor','flores',1],
   ['🚗','carro','carros',0],['🐞','joaninha','joaninhas',1],['🥚','ovo','ovos',0],['🎈','balão','balões',0],['🐶','cachorro','cachorros',0],
   ['🍌','banana','bananas',1],['🐱','gato','gatos',0],['🍓','morango','morangos',0],['🐢','tartaruga','tartarugas',1]];
+const CT_SAEM=['🐟','🦆','🐞','🎈','🐶','🐱','🐢'];
 const ctNum=(n,fem)=>fem&&NUM_FEM[n]?NUM_FEM[n]:NUM_NOME[n];
 const ctNome=(n,c)=>`${ctNum(n,c[3])} ${n===1?c[1]:c[2]}`;
 const ctScr=$('conta');
 function ctCaixa(n,e,cls=''){const tam=n<=3?'min(11vw,16vh,110px)':n<=6?'min(8vw,12vh,84px)':'min(6.2vw,9.5vh,66px)';
-  return `<div class="atCard ctCx ${cls}" style="--es:${tam}">${Array.from({length:n},(_,i)=>`<button class="ctI" data-i="${i}" style="animation-delay:${i*70}ms">${atE(e)}<i></i></button>`).join('')}</div>`}
-const CT=atJogo({p:'ct',scr:ctScr,niveis:3,chave:'at.conta',rodadas:()=>8,volta:()=>show(letrasScr),voltaIcone:I.voltar,
-  rodada(G){const c=embaralha(CT_COISAS)[0];G.coisa=c;G.contados=0;let certo;
-    if(G.nivel<2){const [a,b]=G.nivel===0?[1,5]:[4,10];certo=a+((Math.random()*(b-a+1))|0);G.a=certo;G.b=0;
+  return `<div class="atCard ctCx ${cls}" data-n="${n}" style="--es:${tam}">${Array.from({length:n},(_,i)=>`<button class="ctI" data-i="${i}" style="animation-delay:${i*70}ms">${atE(e)}<i></i></button>`).join('')}</div>`}
+const CT=atJogo({p:'ct',scr:ctScr,niveis:5,chave:'at.conta',rodadas:()=>8,volta:()=>show(letrasScr),voltaIcone:I.voltar,
+  rodada(G){const c=embaralha(G.nivel===3?CT_COISAS.filter(x=>CT_SAEM.includes(x[0])):CT_COISAS)[0];G.coisa=c;G.contados=0;G.modo='';let certo;
+    if(G.nivel===4){let a,b;do{a=2+((Math.random()*7)|0);b=1+((Math.random()*8)|0)}while(a===b||Math.abs(a-b)>4);const menos=G.r>=4;G.modo=menos?'menos':'mais';G.a=a;G.b=b;
+      $('ctCena').innerHTML=ctCaixa(a,c[0],'ctEsc')+`<b class="ctMais ctOu">?</b>`+ctCaixa(b,c[0],'ctEsc');$('ctOpc').innerHTML='';G.certo=menos?Math.min(a,b):Math.max(a,b);
+      G.vez(()=>atFala([`Onde tem ${menos?'menos':'mais'} ${c[2]}?`,'Toque na caixa.']),350);return}
+    if(G.nivel===3){const a=3+((Math.random()*5)|0),b=1+((Math.random()*(a-1))|0);certo=a-b;G.a=a;G.b=b;G.modo='tira';
+      $('ctCena').innerHTML=ctCaixa(a,c[0]);
+      G.vez(()=>atFala([`${ctNome(a,c)}.`]),350);
+      G.vez(()=>{embaralha([...$('ctCena').querySelectorAll('.ctI')]).slice(0,b).forEach((x,i)=>setTimeout(()=>{x.classList.add('sai');tone(784-i*60,.12,'sine',.07,.4)},i*260));
+        atFala([`${ctNum(b,c[3])} ${c[0]==='🎈'?(b>1?'voaram':'voou'):(b>1?'foram embora':'foi embora')}.`,`${c[3]?'Quantas':'Quantos'} ficaram?`])},1900)}
+    else if(G.nivel<2){const [a,b]=G.nivel===0?[1,5]:[4,10];certo=a+((Math.random()*(b-a+1))|0);G.a=certo;G.b=0;
       $('ctCena').innerHTML=ctCaixa(certo,c[0]);
       G.vez(()=>atFala(`${c[3]?'Quantas':'Quantos'} ${c[2]}?`),350)}
-    else{const a=1+((Math.random()*5)|0),b=1+((Math.random()*Math.min(5,10-a))|0);certo=a+b;G.a=a;G.b=b;
+    else if(G.nivel===2){const a=1+((Math.random()*5)|0),b=1+((Math.random()*Math.min(5,10-a))|0);certo=a+b;G.a=a;G.b=b;
       $('ctCena').innerHTML=ctCaixa(a,c[0],'ctA')+`<b class="ctMais">+</b>`+ctCaixa(b,c[0],'ctB');
       G.vez(()=>atFala([`${ctNome(a,c)} mais ${ctNome(b,c)}.`,`${c[3]?'Quantas':'Quantos'} são?`]),350)}
     G.certo=certo;
     const max=G.nivel===0?6:10,perto=embaralha([-2,-1,1,2].map(d=>certo+d).filter(v=>v>=1&&v<=max)).slice(0,2);
     $('ctOpc').innerHTML=embaralha([certo,...perto]).map(v=>`<button class="atCard ctO" data-v="${v}">${atNum(v)}</button>`).join('')}});
 // tocar nos bichinhos ajuda a contar: cada toque fala o próximo número
-tap($('ctCena'),e=>{const b=e.target.closest('.ctI');if(!b||b.classList.contains('contado')||CT.trava)return;
+tap($('ctCena'),e=>{if(CT.modo==='mais'||CT.modo==='menos'){const cx=e.target.closest('.ctCx');if(!cx||CT.trava)return;
+    if(+cx.dataset.n!==CT.certo){CT.errou(cx);if(CT.erros>=2)atReage([...$('ctCena').querySelectorAll('.ctCx')].find(x=>+x.dataset.n===CT.certo),'dica');return}
+    viva();cx.classList.add('ok');atBrilho(CT,cx);[...cx.querySelectorAll('.ctI')].forEach((x,i)=>CT.vez(()=>atReage(x,'pula'),i*90));const o=CT.certo===CT.a?CT.b:CT.a,c=CT.coisa;
+    atFala([`Isso! Aqui tem ${ctNome(CT.certo,c)}.`,`Lá tem ${ctNome(o,c)}.`]);CT.acertou(3000);return}
+  const b=e.target.closest('.ctI');if(!b||b.classList.contains('contado')||b.classList.contains('sai')||CT.trava)return;
   CT.contados++;b.classList.add('contado');b.querySelector('i').textContent=CT.contados;atReage(b,'pop');
   tone(392+CT.contados*40,.1,'triangle',.08);atFala(NUM_NOME[CT.contados])});
 tap($('ctOpc'),e=>{const b=e.target.closest('.ctO');if(!b||CT.trava)return;const v=+b.dataset.v,c=CT.coisa;
   if(v!==CT.certo){CT.errou(b);if(CT.erros>=2)atReage([...$('ctOpc').children].find(x=>+x.dataset.v===CT.certo),'dica');return}
   viva();b.classList.add('ok');atBrilho(CT,b);
-  [...$('ctCena').querySelectorAll('.ctI')].forEach((x,i)=>CT.vez(()=>atReage(x,'pula'),i*90));
-  atFala(CT.b?[`${ctNum(CT.a,c[3])} mais ${ctNum(CT.b,c[3])}, ${ctNome(v,c)}!`]:[`Isso! ${ctNome(v,c)}!`]);
+  [...$('ctCena').querySelectorAll('.ctI:not(.sai)')].forEach((x,i)=>CT.vez(()=>atReage(x,'pula'),i*90));
+  atFala(CT.modo==='tira'?[`${ctNum(CT.a,c[3])} menos ${ctNum(CT.b,c[3])}, ficaram ${ctNome(v,c)}!`]:CT.b?[`${ctNum(CT.a,c[3])} mais ${ctNum(CT.b,c[3])}, ${ctNome(v,c)}!`]:[`Isso! ${ctNome(v,c)}!`]);
   CT.acertou(2600)});
 I.conta=`<svg viewBox="0 0 48 48"><path d="${R(2,6,44,36,8)}" fill="#AED581" ${K}/><svg x="5" y="13" width="38" height="22" viewBox="-16 -16 360 132">${glifoSVG('1','#fff',0,20)}<path d="M128 50h44M150 28v44" stroke="#263238" stroke-width="18" stroke-linecap="round"/>${glifoSVG('2','#fff',210,20)}</svg></svg>`;
 html($('lTabC'),I.conta);
@@ -6386,7 +6399,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 }
 // número da versão, discreto no canto da tela inicial, para conferir se o tablet já pegou a versão nova
-(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 26/12 19h34</div>')})();
+(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 26/12 19h35</div>')})();
 </script>
 <style>#versao{position:fixed;right:12px;bottom:6px;font:600 13px system-ui,sans-serif;color:rgba(0,0,0,.38);pointer-events:none;z-index:5}</style>
 </body>
