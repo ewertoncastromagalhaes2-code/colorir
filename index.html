@@ -4734,12 +4734,16 @@ function abreOrdem(){OR.abre()}
 const SP_GRUPOS={frutas:['🧺',['🍎','🍌','🍇','🍓','🍉','🍐','🍊','🍒','🍍','🥝','🍑']],bichos:['🐾',['🐶','🐱','🐰','🐸','🐷','🐮','🐵','🐔','🦊','🐻','🐼','🦁']],
   brinquedos:['🧸',['⚽','🏀','🎈','🪁','🧩','🎲','🪀','🥁','🛴','🎨']],ceu:['☁️',['✈️','🚁','🦅','🐦','🦋','🚀','🐝','🪂']],
   agua:['🌊',['🐟','🐬','🐳','🐙','🦀','⛵','🚤','🦈','🐠']],terra:['🌳',['🚗','🚜','🐄','🐘','🦒','🚲','🐕','🐴','🚌']]};
-const SP_NIV=[{cx:['frutas','bichos'],n:6},{cx:['frutas','bichos','brinquedos'],n:9},{cx:['ceu','agua','terra'],n:9}];
-const SP_FALA={frutas:'frutas',bichos:'bichos',brinquedos:'brinquedos',ceu:'céu',agua:'água',terra:'terra'};
+// nível 4: separar pela cor; nível 5: levar cada bichinho para a casa dele
+Object.assign(SP_GRUPOS,{vermelho:['🔴',['🍎','🍓','🚒','🌹','🍒','🐞','🍅','❤️']],amarelo:['🟡',['🍌','🌻','⭐','🐥','🧀','🌽','🍋','🌞']],
+  verde:['🟢',['🐸','🥦','🍀','🥒','🐢','🌵','🍐','🦖']],azul:['🔵',['🐳','💙','🧢','🚙','🦋','💎','🐋','🧊']],
+  mar:['🌊',['🐟','🐙','🐬','🦀','🐳','🦈']],mata:['🌳',['🐒','🦉','🐿️','🦜','🐍','🦥']],gelo:['🧊',['🐧','🦭','🐻‍❄️']],fazenda:['🏡',['🐄','🐷','🐔','🐑','🐴','🦆']]});
+const SP_NIV=[{cx:['frutas','bichos'],n:6},{cx:['frutas','bichos','brinquedos'],n:9},{cx:['ceu','agua','terra'],n:9},{cx:['vermelho','amarelo','verde','azul'],n:8,fala:'Agora separe pela cor!'},{cx:['mar','mata','gelo','fazenda'],n:8,fala:'Leve cada bichinho para a casa dele!'}];
+const SP_FALA={vermelho:'vermelho',amarelo:'amarelo',verde:'verde',azul:'azul',mar:'mar',mata:'floresta',gelo:'gelo',fazenda:'fazenda',frutas:'frutas',bichos:'bichos',brinquedos:'brinquedos',ceu:'céu',agua:'água',terra:'terra'};
 const sepScr=$('separa');
-const SP=atJogo({p:'sp',scr:sepScr,niveis:3,chave:'at.separa',rodadas:()=>4,volta:()=>show(home),
+const SP=atJogo({p:'sp',scr:sepScr,niveis:5,chave:'at.separa',rodadas:()=>4,volta:()=>show(home),
   intro:'Leve cada um para a caixa certa!',
-  rodada(G){const nv=SP_NIV[G.nivel],cx=embaralha(nv.cx),por=Math.floor(nv.n/cx.length);G.falta=0;G.sel=null;
+  rodada(G){const nv=SP_NIV[G.nivel],cx=embaralha(nv.cx),por=Math.floor(nv.n/cx.length);G.falta=0;G.sel=null;if(G.r===0&&nv.fala)G.vez(()=>atFala(nv.fala),1600);
     const itens=embaralha(cx.flatMap(c=>embaralha(SP_GRUPOS[c][1]).slice(0,por).map(e=>[e,c])));G.falta=itens.length;
     $('spItens').innerHTML=itens.map(([e,c],i)=>`<button class="spI" data-c="${c}" data-i="${i}" style="animation-delay:${i*60}ms">${atE(e)}</button>`).join('');
     $('spCaixas').innerHTML=cx.map(c=>`<button class="spBox" data-c="${c}"><span class="spSim">${SP_GRUPOS[c][0]}</span><span class="spMonte"></span></button>`).join('')}});
@@ -6417,7 +6421,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 }
 // número da versão, discreto no canto da tela inicial, para conferir se o tablet já pegou a versão nova
-(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 26/12 19h36</div>')})();
+(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 26/12 19h37</div>')})();
 </script>
 <style>#versao{position:fixed;right:12px;bottom:6px;font:600 13px system-ui,sans-serif;color:rgba(0,0,0,.38);pointer-events:none;z-index:5}</style>
 </body>
