@@ -4803,24 +4803,26 @@ I.separa=`<svg viewBox="0 0 48 48"><path d="M4 28H22V44H4Z" fill="#FFB74D" ${K}/
 function abreSepara(){SP.abre()}
 
 /* ===== Siga o som (o piano toca, a criança repete) ===== */
-const SG_TECLAS=[[0,2,4],[0,2,4,5],[0,2,4,5,6]];
-const SG_TAM=[[2,2,3,3,4],[2,3,3,4,5],[3,4,4,5,6]];
+const SG_TECLAS=[[0,2,4],[0,2,4,5],[0,2,4,5,6],[0,1,2,4,5,6],[0,2,4,5,6]];
+// nível 5: o piano toca sem acender as teclas (só escutar); depois de um erro, a luz volta para ajudar
+const SG_TAM=[[2,2,3,3,4],[2,3,3,4,5],[3,4,4,5,6],[3,4,5,5,6],[2,3,3,4,4]];
 const sigaScr=$('siga');
 function sgAjusta(){sigaScr.querySelectorAll('.sgK svg').forEach(s=>{try{const v=s.viewBox.baseVal;if(v.width!==400)return;const b=s.getBBox();if(!b.width)return;
   const m=10,l=Math.max(b.width,b.height)+2*m;s.setAttribute('viewBox',`${b.x+b.width/2-l/2} ${b.y+b.height/2-l/2} ${l} ${l}`)}catch(e){}})}
 function sgAcende(k,ms=420){const b=$('sgKeys').children[k];if(!b)return;b.classList.add('acesa');notaPiano(+b.dataset.n);setTimeout(()=>b.classList.remove('acesa'),ms)}
-function sgTocaSeq(G){G.ouvindo=true;$('sgVez').innerHTML=I.ouvir;$('sgVez').className='sgVez ouve';const passo=G.nivel===2?560:680;
-  G.seq.forEach((k,i)=>G.vez(()=>sgAcende(k,passo*.65),500+i*passo));
+function sgTocaSeq(G){G.ouvindo=true;$('sgVez').innerHTML=I.ouvir;$('sgVez').className='sgVez ouve';const passo=G.nivel>=2?(G.nivel===4?720:560):680,soSom=G.nivel===4&&!G.ajuda;
+  G.seq.forEach((k,i)=>G.vez(()=>{if(soSom){const b=$('sgKeys').children[k];if(b)notaPiano(+b.dataset.n)}else sgAcende(k,passo*.65)},500+i*passo));
   G.vez(()=>{G.ouvindo=false;G.pos=0;$('sgVez').innerHTML=I.maozinha;$('sgVez').className='sgVez vez'},500+G.seq.length*passo)}
-const SG=atJogo({p:'sg',scr:sigaScr,niveis:3,chave:'at.siga',rodadas:()=>5,intro:'Escute e toque igual!',volta:()=>abrePiano(),voltaIcone:I.voltar,
+const SG=atJogo({p:'sg',scr:sigaScr,niveis:5,chave:'at.siga',rodadas:()=>5,intro:'Escute e toque igual!',volta:()=>abrePiano(),voltaIcone:I.voltar,
   rodada(G){const tec=SG_TECLAS[G.nivel];
     if(G.r===0||$('sgKeys').children.length!==tec.length){$('sgKeys').innerHTML=tec.map((n,k)=>`<button class="sgK" data-k="${k}" data-n="${n}" style="--kc:${TECLAS[n][0]}">${soPers(FIGS.find(f=>f.id===TECLAS[n][1]))}</button>`).join('');requestAnimationFrame(sgAjusta)}
+    G.ajuda=false;if(G.r===0&&G.nivel===4)G.vez(()=>atFala('Agora as teclas não acendem. Escute bem e toque igual!'),200);
     const tam=SG_TAM[G.nivel][G.r];G.seq=Array.from({length:tam},()=>(Math.random()*tec.length)|0);
     $('sgPontos').innerHTML=G.seq.map(()=>'<i></i>').join('');
-    sgTocaSeq(G)}});
+    if(G.r===0&&G.nivel===4){G.ouvindo=true;G.vez(()=>sgTocaSeq(G),2800)}else sgTocaSeq(G)}});
 tap($('sgKeys'),e=>{const b=e.target.closest('.sgK');if(!b||SG.trava)return;const k=+b.dataset.k;
   sgAcende(k,300);if(SG.ouvindo)return;
-  if(k!==SG.seq[SG.pos]){hmm();atReage(b,'mexe');SG.erros++;SG.ouvindo=true;[...$('sgPontos').children].forEach(i=>i.classList.remove('on'));
+  if(k!==SG.seq[SG.pos]){hmm();atReage(b,'mexe');SG.erros++;SG.ajuda=true;SG.ouvindo=true;[...$('sgPontos').children].forEach(i=>i.classList.remove('on'));
     SG.vez(()=>{sgTocaSeq(SG);if(SG.erros>=2)SG.vez(()=>atReage($('sgKeys').children[SG.seq[0]],'dica'),600+SG.seq.length*680)},900);return}
   $('sgPontos').children[SG.pos].classList.add('on');SG.pos++;
   if(SG.pos>=SG.seq.length){SG.vez(()=>{viva();atBrilho(SG,$('sgKeys'))},350);SG.acertou(2300)}});
@@ -6451,7 +6453,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 }
 // número da versão, discreto no canto da tela inicial, para conferir se o tablet já pegou a versão nova
-(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 26/12 19h38</div>')})();
+(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 26/12 19h39</div>')})();
 </script>
 <style>#versao{position:fixed;right:12px;bottom:6px;font:600 13px system-ui,sans-serif;color:rgba(0,0,0,.38);pointer-events:none;z-index:5}</style>
 </body>
