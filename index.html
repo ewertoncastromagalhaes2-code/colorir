@@ -206,7 +206,7 @@ svg.pauta{width:100%;height:100%;max-height:100%}
 @media (max-height:560px){.ppTit{display:none}#papai.livre #ppTeclado{flex-basis:auto}}
 
 
-#grid.menu.jogosMenu{grid-template-columns:repeat(3,1fr)}
+#grid.menu.jogosMenu{grid-template-columns:repeat(5,1fr)}
 #labi{flex-direction:column;gap:10px;background:#AED581}
 #labi header{display:flex;gap:12px;align-items:center}
 #lbBack{width:96px;height:80px;border-radius:24px;background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.15);flex:0 0 auto}
@@ -599,6 +599,24 @@ svg.pauta{width:100%;height:100%;max-height:100%}
 #cmEscolha.hidden{display:none}
 #cmRotas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px);width:100%;height:min(100%,420px);max-width:1150px}
 @media (max-height:640px){#cmBack{width:72px;height:60px}#cmPlacar{font-size:22px}#cmBuzB{width:76px;height:76px;font-size:40px;top:84px}}
+
+
+#ludo{padding:0;background:#FFF8E1;overflow:hidden}
+#luCv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#luTopo{position:absolute;left:0;right:0;top:0;display:flex;gap:12px;align-items:center;padding:max(10px,env(safe-area-inset-top)) 14px 0 12px;pointer-events:none;z-index:3}
+#luTopo>*{pointer-events:auto}
+#ludo:has(#luEscolha:not(.hidden)) #luPlacar{visibility:hidden}
+#luBack{width:88px;height:74px;border-radius:24px;background:rgba(255,255,255,.92)}#luBack svg{width:50px;height:50px}
+#luPlacar{display:flex;gap:6px;align-items:center;padding:6px 16px;border-radius:40px;background:rgba(255,255,255,.9);font:800 28px system-ui;font-family:system-ui,"Noto Color Emoji",sans-serif}
+#luPlacar span{opacity:.35;filter:grayscale(1)}#luPlacar span.ok{opacity:1;filter:none}#luPlacar i{font-style:normal;color:#90A4AE;margin:0 6px}
+#luPlacar.pop{animation:mbate .35s ease-out}
+#luFx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+#luEscolha{position:absolute;inset:0;z-index:2;background:linear-gradient(#F8BBD0,#FFF8E1);display:flex;align-items:center;justify-content:center;padding:96px 5vw 5vh}
+#luEscolha.hidden{display:none}
+#luRotas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.5vw,30px);width:100%;height:min(100%,440px);max-width:1050px}
+.avV .luE{--es:min(6vw,10vh,72px);letter-spacing:-.15em}
+.luVs{font:800 clamp(16px,2vw,24px) system-ui;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.3);font-family:system-ui,"Noto Color Emoji",sans-serif}
+@media (max-height:640px){#luBack{width:72px;height:60px}#luPlacar{font-size:22px}}
 
 @keyframes mexe{20%{transform:translateX(-12px) rotate(-3deg)}40%{transform:translateX(10px) rotate(3deg)}60%{transform:translateX(-7px)}80%{transform:translateX(5px)}}
 .card.menuTile{height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border-width:0}
@@ -1038,6 +1056,12 @@ svg.pauta{width:100%;height:100%;max-height:100%}
   <button id="cmBuzB" aria-label="Buzina">📯</button>
   <div id="cmFx"></div>
   <div id="cmEscolha" class="hidden"><div id="cmRotas"></div></div>
+</div>
+<div id="ludo" class="screen hidden">
+  <canvas id="luCv"></canvas>
+  <header id="luTopo"><button id="luBack" aria-label="Voltar"></button><span class="sp"></span><div id="luPlacar"></div></header>
+  <div id="luFx"></div>
+  <div id="luEscolha" class="hidden"><div id="luRotas"></div></div>
 </div>
 <div id="anim" class="hidden"><button id="aBack" aria-label="Voltar"></button><canvas id="aCv"></canvas><div id="aFx"></div></div>
 
@@ -2249,7 +2273,7 @@ const CATS=[['animais','Animais','gato'],['veiculos','Veículos','carro'],['mons
 const MENU=[['desenhos','Desenhos','pincel','#C8E6C9'],['quebra','Quebra-cabeça','quebra','#FFF59D'],['pontos','Ligar os pontos','pontos','#FFE0B2'],
   ['letras','Letras e números','letras','#E1BEE7'],['musica','Música','piano','#B3E5FC'],['jogos','Jogos','jogos','#C5CAE9'],['veiculos','Pilotar','veiculos','#BBDEFB'],['cozinha','Cozinha','cozinha','#FFE082'],['galeria','Galeria','galeria','#FFCCBC']];
 const VEICULOS=[['aviao','Aviãozinho','aviaozinho','#BBDEFB'],['carro','Carrinho','carrinho','#C8E6C9'],['helicoptero','Helicóptero','helicoptero','#FFE0B2'],['trem','Trenzinho','trem','#F8BBD0'],['lancha','Lancha','lancha','#B2EBF2'],['caminhao','Caminhão','caminhao','#FFCCBC']];
-const JOGOS=[['memoria','Jogo da memória','memoria','#C5CAE9'],['sombras','Sombras','sombras','#FFE082'],['sons','Sons dos bichos','sons','#FFCCBC'],['labirinto','Labirinto','labirinto','#DCEDC8'],['diferente','Diferenças','diferente','#FFE0B2'],['domino','Dominó','domino','#B2DFDB'],['sequencia','Sequência','sequencia','#C5CAE9'],['ordem','Qual vem primeiro?','ordem','#FFE0B2'],['separa','Separa no lugar','separa','#B2EBF2']];
+const JOGOS=[['memoria','Jogo da memória','memoria','#C5CAE9'],['sombras','Sombras','sombras','#FFE082'],['sons','Sons dos bichos','sons','#FFCCBC'],['labirinto','Labirinto','labirinto','#DCEDC8'],['diferente','Diferenças','diferente','#FFE0B2'],['domino','Dominó','domino','#B2DFDB'],['sequencia','Sequência','sequencia','#C5CAE9'],['ordem','Qual vem primeiro?','ordem','#FFE0B2'],['separa','Separa no lugar','separa','#B2EBF2'],['ludo','Ludo','ludo','#F8BBD0']];
 function renderGrid(){
   $('grid').classList.toggle('menu',!cat||cat==='jogos'||cat==='veiculos');$('grid').classList.toggle('jogosMenu',cat==='jogos');$('grid').classList.toggle('veicMenu',cat==='veiculos');$('hDraw').style.visibility=cat?'':'hidden';
   if(!cat||cat==='jogos'||cat==='veiculos'){
@@ -2282,7 +2306,7 @@ function setTool(t){
 /* =========================================================
    8. NAVEGAÇÃO ENTRE TELAS
    ========================================================= */
-function show(el){if(typeof ffFecha==='function')ffFecha();[home,editor,gallery,puzzle,dotsScr,letrasScr,document.getElementById('piano'),document.getElementById('memo'),document.getElementById('sombras'),document.getElementById('sons'),document.getElementById('papai'),document.getElementById('labi'),document.getElementById('difer'),document.getElementById('domi'),document.getElementById('silabas'),document.getElementById('caminhao'),document.getElementById('cozinha'),document.getElementById('lancha'),document.getElementById('trem'),document.getElementById('heli'),document.getElementById('carro'),document.getElementById('aviao'),document.getElementById('rimas'),document.getElementById('siga'),document.getElementById('separa'),document.getElementById('ordem'),document.getElementById('conta'),document.getElementById('seque')].forEach(s=>s.classList.toggle('hidden',s!==el))}
+function show(el){if(typeof ffFecha==='function')ffFecha();[home,editor,gallery,puzzle,dotsScr,letrasScr,document.getElementById('piano'),document.getElementById('memo'),document.getElementById('sombras'),document.getElementById('sons'),document.getElementById('papai'),document.getElementById('labi'),document.getElementById('difer'),document.getElementById('domi'),document.getElementById('silabas'),document.getElementById('ludo'),document.getElementById('caminhao'),document.getElementById('cozinha'),document.getElementById('lancha'),document.getElementById('trem'),document.getElementById('heli'),document.getElementById('carro'),document.getElementById('aviao'),document.getElementById('rimas'),document.getElementById('siga'),document.getElementById('separa'),document.getElementById('ordem'),document.getElementById('conta'),document.getElementById('seque')].forEach(s=>s.classList.toggle('hidden',s!==el))}
 const figKey=()=>figure?figure.id:'livre';
 function openEditor(f){
   figure=f;show(editor);$('bAnim').style.display=f?'':'none';
@@ -2846,7 +2870,7 @@ tap($('bAnim'),()=>{SFX.tap();animStart()});
 tap($('aBack'),()=>{SFX.tap();animStop()});
 
 tap($('grid'),e=>{const b=e.target.closest('.card');if(!b)return;SFX.tap();
-  if(b.dataset.menu){const m=b.dataset.menu;if(m==='desenhos'){cat='desenhos';renderGrid()}else if(m==='jogos'){SFX.tap();cat='jogos';renderGrid()}else if(m==='veiculos'){SFX.tap();cat='veiculos';renderGrid()}else if(m==='carro')abreCarro();else if(m==='helicoptero')abreHeli();else if(m==='trem')abreTrem();else if(m==='lancha')abreLancha();else if(m==='caminhao')abreCaminhao();else if(m==='cozinha')abreCozinha();else if(m==='labirinto')abreLabirinto();else if(m==='diferente')abreDiferencas();else if(m==='domino')abreDomino();else if(m==='separa')abreSepara();else if(m==='ordem')abreOrdem();else if(m==='sequencia')abreSequencia();else if(m==='musica')abrePiano();else if(m==='aviao')abreAviao();else if(m==='memoria')abreMemo();else if(m==='sombras')abreSombras();else if(m==='sons')abreSons();else $({quebra:'hPuzzle',pontos:'hDots',letras:'hLetras',galeria:'hGallery'}[m]).click();return}
+  if(b.dataset.menu){const m=b.dataset.menu;if(m==='desenhos'){cat='desenhos';renderGrid()}else if(m==='jogos'){SFX.tap();cat='jogos';renderGrid()}else if(m==='veiculos'){SFX.tap();cat='veiculos';renderGrid()}else if(m==='carro')abreCarro();else if(m==='helicoptero')abreHeli();else if(m==='trem')abreTrem();else if(m==='lancha')abreLancha();else if(m==='caminhao')abreCaminhao();else if(m==='cozinha')abreCozinha();else if(m==='labirinto')abreLabirinto();else if(m==='diferente')abreDiferencas();else if(m==='domino')abreDomino();else if(m==='separa')abreSepara();else if(m==='ludo')abreLudo();else if(m==='ordem')abreOrdem();else if(m==='sequencia')abreSequencia();else if(m==='musica')abrePiano();else if(m==='aviao')abreAviao();else if(m==='memoria')abreMemo();else if(m==='sombras')abreSombras();else if(m==='sons')abreSons();else $({quebra:'hPuzzle',pontos:'hDots',letras:'hLetras',galeria:'hGallery'}[m]).click();return}
   if(b.dataset.c){cat=b.dataset.c;renderGrid();return}
   if(b.classList.contains('back')){cat=cat==='desenhos'?null:'desenhos';renderGrid();return}
  const i=+b.dataset.f;openEditor(i<0?null:FIGS[i])});
@@ -6660,6 +6684,151 @@ window.addEventListener('resize',()=>{if(!cmScr.classList.contains('hidden'))cmT
 function abreCaminhao(){show(cmScr);cmNovo();cmTam();cmEscolhe()}
 I.caminhao=`<svg viewBox="0 0 48 48"><path d="M2 14h26v20H2z" fill="#A1887F" ${K}/><path d="M6 10h8v8H6zM16 12h8v6h-8z" fill="#D7A86E" ${K}/><path d="M28 18h10l6 8v8H28z" fill="#FF7043" ${K}/><path d="M31 21h6l3 5h-9z" fill="#B3E5FC" ${K}/><circle cx="10" cy="36" r="5" fill="#37474F" ${K}/><circle cx="36" cy="36" r="5" fill="#37474F" ${K}/></svg>`;
 
+/* ===== Ludo contra o robô: a criança joga com os coelhinhos e a máquina com os robozinhos ===== */
+const luScr=$('ludo'),luCv=$('luCv'),luCx=luCv.getContext('2d');
+let LU={m:0};
+// caminho em volta do tabuleiro (11 x 11 casas): 36 casas, no sentido do relógio
+const LU_PISTA=(()=>{const p=[];const add=(xs,ys)=>xs.forEach((x,i)=>p.push([x,ys[i]]));
+  add([4,4,4,4],[10,9,8,7]);add([3,2,1,0],[6,6,6,6]);add([0],[5]);add([0,1,2,3],[4,4,4,4]);add([4,4,4,4],[3,2,1,0]);add([5],[0]);
+  add([6,6,6,6],[0,1,2,3]);add([7,8,9,10],[4,4,4,4]);add([10],[5]);add([10,9,8,7],[6,6,6,6]);add([6,6,6,6],[7,8,9,10]);add([5],[10]);return p})();
+const LU_LADO=[{ini:1,casa:[[5,9],[5,8],[5,7]],base:[[1.3,8.3],[2.7,8.3],[1.3,9.7],[2.7,9.7]],fim:[[4.7,6.15],[5.3,6.15],[5,6.45]],cor:'#F06292',claro:'#F8BBD0',e:'🐰',nome:'coelhinho'},
+  {ini:19,casa:[[5,1],[5,2],[5,3]],base:[[8.3,1.3],[9.7,1.3],[8.3,2.7],[9.7,2.7]],fim:[[4.7,3.85],[5.3,3.85],[5,3.55]],cor:'#66BB6A',claro:'#C8E6C9',e:'🤖',nome:'robozinho'}];
+const LU_SEGURA=[1,19,10,28];   // casas com estrela: ali ninguém é pego
+const LU_FIM=38;                // 35 casas na pista + 3 na reta de casa + chegada
+const LU_NIV=[{n:1,nome:'Um bichinho',e:'🐰',bg:'linear-gradient(#F8BBD0,#EC407A)'},{n:2,nome:'Dois bichinhos',e:'🐰🐰',bg:'linear-gradient(#CE93D8,#8E24AA)'},{n:3,nome:'Três bichinhos',e:'🐰🐰🐰',bg:'linear-gradient(#90CAF9,#3949AB)'}];
+const luCasa=(lado,pr)=>pr<0?null:pr<=34?LU_PISTA[(LU_LADO[lado].ini+pr)%36]:pr<LU_FIM?LU_LADO[lado].casa[pr-35]:null;
+const luIdx=(lado,pr)=>pr>=0&&pr<=34?(LU_LADO[lado].ini+pr)%36:-1;
+/* ---- estado ---- */
+function luNovo(){const m=LU.m,n=LU_NIV[m].n;LU={m,n,W:LU.W,H:LU.H,t:0,vez:0,fase:'rola',dado:1,rolT:0,face:1,peoes:[0,1].map(l=>Array.from({length:n},(_,k)=>({l,k,pr:-1,x:0,y:0,anda:null,voa:null}))),
+  ops:[],ocioso:0,falaT:0,brilhos:[],seis:0,raf:0,ult:0,espera:0,fim:0,venceu:-1}}
+function luTam(){const r=luCv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1),w=Math.round(r.width*d),h=Math.round(r.height*d);if(luCv.width!==w||luCv.height!==h){luCv.width=w;luCv.height=h}luCx.setTransform(d,0,0,d,0,0);LU.W=r.width;LU.H=r.height}
+function luLay(){const {W,H}=LU,deitado=W>=H*1.15,top=88;let B,bx,by,px,py;
+  if(deitado){B=Math.min(H-top-16,W*.62);const pw=Math.min(W-B-40,340);bx=(W-B-pw)/2;by=top+(H-top-16-B)/2;px=bx+B+pw/2;py=by+B/2}
+  else{B=Math.min(W-24,H-top-260);bx=(W-B)/2;by=top;px=W/2;py=by+B+120}
+  const c=B/11;return {B,bx,by,c,px,py,dado:Math.min(150,Math.max(96,c*2.1)),xy:(x,y)=>[bx+x*c,by+y*c]}}
+/* ---- regras ---- */
+function luOpcoes(lado,d){const ps=LU.peoes[lado].filter(p=>p.pr<LU_FIM);const ops=[];let base=false;
+  ps.forEach(p=>{if(p.pr<0){if(base)return;base=true}ops.push(p)});return ops}
+function luDestino(p,d){return p.pr<0?0:Math.min(LU_FIM,p.pr+d)}
+function luPega(p,pr){const i=luIdx(p.l,pr);if(i<0||LU_SEGURA.includes(i))return [];return LU.peoes[1-p.l].filter(q=>luIdx(q.l,q.pr)===i)}
+function luRobo(ops){const d=LU.dado,m=LU.m;let melhor=null,nota=-1e9;
+  ops.forEach(p=>{const pr=luDestino(p,d),pega=luPega(p,pr).length>0;let s=Math.random()*(m===0?40:m===1?12:5);
+    if(pega)s+=m===0?(Math.random()<.35?30:-30):m===1?40:70;if(pr>=LU_FIM)s+=40;if(p.pr<0)s+=m===2?28:15;s+=pr*(m===0?.2:.6);
+    if(s>nota){nota=s;melhor=p}});return melhor}
+/* ---- turnos ---- */
+function luFala(t,ms=2){if(LU.t-LU.falaT<ms&&!Array.isArray(t))return;LU.falaT=LU.t;atFala(t)}
+function luVez(l){LU.vez=l;LU.ocioso=0;LU.ops=[];LU.fase=l===0?'rola':'robo';LU.espera=l===1?.8:0;if(l===0)luFala('Sua vez! Toque no dado.',0);luPlacar()}
+function luRola(){if(LU.fase!=='rola'&&LU.fase!=='robo')return;LU.fase='rolando';LU.rolT=0;LU.ocioso=0;tone(440,.05,'square',.05)}
+function luDepoisDado(){const d=LU.dado,l=LU.vez;const ops=luOpcoes(l,d);LU.ops=ops;atFala(NUM_NOME[d][0].toUpperCase()+NUM_NOME[d].slice(1)+'!');
+  if(!ops.length){luProx();return}
+  if(l===1){LU.fase='pensa';LU.espera=.7;LU.escolha=luRobo(ops)}
+  else if(ops.length===1){LU.fase='pensa';LU.espera=.7;LU.escolha=ops[0]}
+  else{LU.fase='escolhe';LU.ocioso=0;setTimeout(()=>{if(LU.fase==='escolhe')luFala('Toque no bichinho que vai andar.',0)},900)}}
+function luMove(p){const d=LU.dado,de=p.pr,para=luDestino(p,d),cs=[];if(de<0)cs.push(0);else for(let k=de+1;k<=para;k++)cs.push(k);
+  LU.fase='anda';LU.ops=[];p.anda={cs,i:0,t:0,de:p.pr};LU.movendo=p}
+function luChegou(p){const pegos=luPega(p,p.pr);let extra=LU.dado===6;
+  pegos.forEach(q=>{q.voa={t:0,de:[q.x,q.y]};q.pr=-1});
+  if(pegos.length){tone(220,.2,'sine',.1,-.6);luFala(p.l===0?['Pegou o robozinho!','Ele volta para a casinha.']:['Ops! O robozinho pegou o coelhinho.','Ele volta para a casinha.'],0)}
+  if(p.pr>=LU_FIM){viva();const L=luLay(),[x,y]=L.xy(...LU_LADO[p.l].fim[p.k]);for(let k=0;k<14;k++)LU.brilhos.push({x,y,dx:(Math.random()-.5)*340,dy:(Math.random()-.5)*340,v:1,cor:AV_ARCO[(Math.random()*7)|0]});
+    if(!pegos.length)luFala(p.l===0?'O coelhinho chegou em casa!':'O robozinho chegou em casa.',0)}
+  luPlacar();const ganhou=[0,1].find(l=>LU.peoes[l].every(q=>q.pr>=LU_FIM));
+  if(ganhou!==undefined){LU.fase='fim';LU.venceu=ganhou;LU.fim=0;setTimeout(luAcabou,1200);return}
+  if(extra){LU.seis++;if(LU.seis<3){LU.fase=LU.vez===0?'rola':'robo';LU.espera=1.1;LU.ocioso=0;if(LU.vez===0)setTimeout(()=>{if(LU.fase==='rola')luFala('Tirou seis! Joga de novo!',0)},300);return}}
+  luProx()}
+function luProx(){LU.seis=0;LU.fase='troca';LU.espera=.7}
+function luAcabou(){if(luScr.classList.contains('hidden'))return;const m=LU.m,tem=m+1<LU_NIV.length,ganhou=LU.venceu===0;
+  if(ganhou){avFanfarra();const fx=$('luFx'),q=fx.getBoundingClientRect();for(let k=0;k<8;k++)setTimeout(()=>burst(q.width*(.12+.11*k),q.height*(.25+.3*Math.random()),null,fx,20),k*200);
+    const f=ls.get('ludo.feitas',[]);if(!f.includes(m)){f.push(m);ls.set('ludo.feitas',f)}}
+  else tone(392,.3,'triangle',.08);
+  setTimeout(()=>{if(luScr.classList.contains('hidden'))return;fimFase(luScr,{baixo:1,prox:ganhou&&tem?()=>{LU.m=m+1;luComeca()}:null,deNovo:()=>luComeca(),
+    frase:ganhou?['Você ganhou do robô!',tem?'Vamos jogar com mais bichinhos? Ou quer de novo?':'Quer jogar de novo?']:['O robô chegou primeiro. Foi quase!','Vamos jogar de novo?']})},ganhou?1400:900)}
+/* ---- desenhar ---- */
+function luPeao(c,x,y,r,l,pula,brilha){const S=LU_LADO[l];c.save();c.translate(x,y-pula);
+  if(brilha){c.fillStyle=`rgba(255,235,59,${.45+.3*Math.sin(LU.t*8)})`;c.beginPath();c.arc(0,0,r*1.45,0,Math.PI*2);c.fill()}
+  c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.ellipse(0,r*.85+pula,r*.8,r*.25,0,0,Math.PI*2);c.fill();
+  c.strokeStyle=T;c.lineWidth=Math.max(2,r*.12);c.fillStyle=S.cor;c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fill();c.stroke();c.fillStyle='#fff';c.beginPath();c.arc(0,0,r*.76,0,Math.PI*2);c.fill();
+  c.restore();avEmo(c,S.e,x,y-pula,r*1.25)}
+function luDado(c,x,y,s,face,gira){c.save();c.translate(x,y);c.rotate(gira);c.strokeStyle=T;c.lineWidth=4;c.fillStyle='#fff';const h=s/2;c.beginPath();c.roundRect?c.roundRect(-h,-h,s,s,s*.18):c.rect(-h,-h,s,s);c.fill();c.stroke();
+  const P={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]};
+  c.fillStyle=face===6?'#E53935':'#263238';P[face].forEach(([a,b])=>{c.beginPath();c.arc(a*s*.27,b*s*.27,s*.085,0,Math.PI*2);c.fill()});c.restore()}
+function luPosPeao(p,L){if(p.pr>=LU_FIM)return L.xy(...LU_LADO[p.l].fim[p.k]);if(p.pr<0)return L.xy(...LU_LADO[p.l].base[p.k]);const [x,y]=luCasa(p.l,p.pr);
+  const mesmos=LU.peoes.flat().filter(q=>q.pr>=0&&q.pr<LU_FIM&&!q.anda&&luCasa(q.l,q.pr)+''===[x,y]+''),i=mesmos.indexOf(p),n=mesmos.length;
+  const off=n>1?[(i-(n-1)/2)*.3,(i%2)*.12-.06]:[0,0];return L.xy(x+.5+off[0],y+.5+off[1])}
+function luCena(){const c=luCx,{W,H,t}=LU,L=luLay(),{c:cs,B,bx,by}=L;
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#FFF8E1');g.addColorStop(1,'#FFE0B2');c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.fillStyle='rgba(255,255,255,.5)';for(let i=0;i<14;i++){c.beginPath();c.arc(avHash(i)*W,avHash(i+9)*H,18+avHash(i+4)*30,0,Math.PI*2);c.fill()}
+  // tabuleiro
+  c.save();c.shadowColor='rgba(0,0,0,.18)';c.shadowBlur=18;c.shadowOffsetY=8;c.fillStyle='#fff';c.beginPath();c.roundRect?c.roundRect(bx-10,by-10,B+20,B+20,22):c.rect(bx-10,by-10,B+20,B+20);c.fill();c.restore();
+  c.strokeStyle=T;c.lineWidth=3;c.beginPath();c.roundRect?c.roundRect(bx-10,by-10,B+20,B+20,22):c.rect(bx-10,by-10,B+20,B+20);c.stroke();
+  // cantos: as duas casinhas e dois jardins
+  const canto=(x,y,cor)=>{c.fillStyle=cor;c.beginPath();c.roundRect?c.roundRect(bx+x*cs+4,by+y*cs+4,4*cs-8,4*cs-8,14):c.rect(bx+x*cs,by+y*cs,4*cs,4*cs);c.fill();c.stroke()};
+  canto(0,7,LU_LADO[0].cor);canto(7,0,LU_LADO[1].cor);canto(0,0,'#FFE082');canto(7,7,'#81D4FA');
+  [[0,LU_LADO[0].base],[1,LU_LADO[1].base]].forEach(([l,bs])=>{c.fillStyle='#fff';c.beginPath();c.roundRect?c.roundRect(bx+(l?7:0)*cs+cs*.45,by+(l?0:7)*cs+cs*.45,3.1*cs,3.1*cs,cs*.5):c.rect(0,0,1,1);c.fill();c.stroke();
+    bs.slice(0,LU.n).forEach(([x,y])=>{const [px,py]=L.xy(x,y);c.strokeStyle=LU_LADO[l].cor;c.lineWidth=3;c.setLineDash([5,5]);c.beginPath();c.arc(px,py,cs*.48,0,Math.PI*2);c.stroke();c.setLineDash([])});c.strokeStyle=T;c.lineWidth=3});
+  [['🌷',1.2,1.3],['🌳',2.7,1.1],['🌻',1.5,2.8],['🍄',2.8,2.8]].forEach(([e,x,y])=>{const [px,py]=L.xy(x,y);avEmo(c,e,px,py,cs*1.1)});
+  [['🦆',8.4,8.4],['🐟',9.6,9.2],['🌸',8.6,9.7],['💧',9.7,8.1]].forEach(([e,x,y])=>{const [px,py]=L.xy(x,y);avEmo(c,e,px,py,cs*.95)});
+  // pista
+  LU_PISTA.forEach(([x,y],i)=>{let cor='#FFFFFF';if(i===LU_LADO[0].ini)cor=LU_LADO[0].cor;else if(i===LU_LADO[1].ini)cor=LU_LADO[1].cor;
+    c.fillStyle=cor;c.fillRect(bx+x*cs,by+y*cs,cs,cs);c.strokeStyle='#90A4AE';c.lineWidth=1.5;c.strokeRect(bx+x*cs,by+y*cs,cs,cs);
+    if(LU_SEGURA.includes(i))avEstrela(c,bx+(x+.5)*cs,by+(y+.5)*cs,cs*.3,i===LU_LADO[0].ini||i===LU_LADO[1].ini?'#FFFFFF':'#FFD54F',0)});
+  [0,1].forEach(l=>LU_LADO[l].casa.forEach(([x,y])=>{c.fillStyle=LU_LADO[l].claro;c.fillRect(bx+x*cs,by+y*cs,cs,cs);c.strokeStyle='#90A4AE';c.strokeRect(bx+x*cs,by+y*cs,cs,cs)}));
+  // centro: chegada
+  const cx=bx+5.5*cs,cy=by+5.5*cs,q=1.5*cs;[[LU_LADO[0].cor,[[-q,q],[q,q]]],[LU_LADO[1].cor,[[-q,-q],[q,-q]]],['#FFE082',[[-q,-q],[-q,q]]],['#81D4FA',[[q,-q],[q,q]]]].forEach(([cor,[[a,b],[d,e]]])=>{c.fillStyle=cor;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+a,cy+b);c.lineTo(cx+d,cy+e);c.closePath();c.fill();c.strokeStyle=T;c.lineWidth=2;c.stroke()});
+  avEmo(c,'🏠',cx,cy,cs*.95);
+  // peões
+  const anda=LU.movendo;const todos=LU.peoes.flat().sort((a,b)=>(a===anda)-(b===anda));const r=cs*.4;
+  todos.forEach(p=>{let [x,y]=luPosPeao(p,L),pula=0;
+    if(p.anda){const A=p.anda,deC=A.i===0?(A.de<0?luPosPeaoBase(p,L):L.xy(...luCasa(p.l,A.de).map(v=>v+.5))):L.xy(...luCasaPx(p.l,A.cs[A.i-1],p.k)),paraC=L.xy(...luCasaPx(p.l,A.cs[A.i],p.k)),f=Math.min(1,A.t/.2);
+      x=deC[0]+(paraC[0]-deC[0])*f;y=deC[1]+(paraC[1]-deC[1])*f;pula=Math.sin(f*Math.PI)*cs*.45}
+    if(p.voa){const f=Math.min(1,p.voa.t/.8);x=p.voa.de[0]+(x-p.voa.de[0])*f;y=p.voa.de[1]+(y-p.voa.de[1])*f;pula=Math.sin(f*Math.PI)*cs*2}
+    p.x=x;p.y=y;const pode=LU.fase==='escolhe'&&LU.ops.includes(p);luPeao(c,x,y,p.pr>=LU_FIM?r*.7:r,p.l,pula+(pode?Math.abs(Math.sin(t*6))*cs*.18:0),pode)});
+  // painel: de quem é a vez e o dado
+  const {px,py,dado}=L;const quem=LU_LADO[LU.vez];c.fillStyle='#fff';c.strokeStyle=quem.cor;c.lineWidth=6;c.beginPath();c.arc(px,py-dado*1.05,dado*.42,0,Math.PI*2);c.fill();c.stroke();
+  avEmo(c,quem.e,px,py-dado*1.05+(LU.vez===0?Math.sin(t*4)*3:0),dado*.5);
+  c.fillStyle=quem.cor;c.font=`800 ${Math.round(dado*.17)}px system-ui`;c.textAlign='center';c.fillText(LU.vez===0?'Sua vez':'Vez do robô',px,py-dado*.5);
+  const rol=LU.fase==='rolando',podeRolar=LU.vez===0&&LU.fase==='rola';
+  if(podeRolar){c.fillStyle=`rgba(255,235,59,${.35+.25*Math.sin(t*6)})`;c.beginPath();c.arc(px,py+dado*.25,dado*.78,0,Math.PI*2);c.fill()}
+  luDado(c,px,py+dado*.25-(rol?Math.abs(Math.sin(LU.rolT*14))*20:0),dado,rol?LU.face:LU.dado,rol?LU.rolT*12:0);
+  LU.brilhos.forEach(p=>{c.globalAlpha=Math.max(0,p.v);avEstrela(c,p.x,p.y,8*p.v+4,p.cor,p.v*4);c.globalAlpha=1});
+  // mãozinha de ajuda
+  if(LU.mao){const [hx,hy]=LU.mao;c.fillStyle='rgba(255,255,255,.85)';c.beginPath();c.arc(hx,hy,34+Math.sin(t*6)*4,0,Math.PI*2);c.fill();avEmo(c,'👆',hx+6,hy+14+Math.sin(t*6)*6,46)}}
+const luCasaPx=(l,pr,k=0)=>{const cc=luCasa(l,pr);return cc?[cc[0]+.5,cc[1]+.5]:LU_LADO[l].fim[k]};
+const luPosPeaoBase=(p,L)=>L.xy(...LU_LADO[p.l].base[p.k]);
+/* ---- movimento ---- */
+function luPasso(dt){const L=luLay();LU.t+=dt;LU.mao=null;
+  if(LU.fase==='rolando'){LU.rolT+=dt;if(Math.floor(LU.rolT*12)!==Math.floor((LU.rolT-dt)*12)){LU.face=1+((Math.random()*6)|0);tone(500+Math.random()*300,.03,'square',.03)}
+    if(LU.rolT>.85){LU.dado=window.__LUdado?window.__LUdado(LU.vez):1+((Math.random()*6)|0);LU.fase='lido';tone(660,.08,'triangle',.08);luDepoisDado()}}
+  else if(LU.fase==='rola'&&LU.vez===0){if(LU.espera>0){LU.espera-=dt}else{LU.ocioso+=dt;if(LU.ocioso>6){LU.mao=[L.px+L.dado*.3,L.py+L.dado*.55];if(LU.ocioso<6+dt*1.5)luFala('Toque no dado!',0)}if(LU.ocioso>14)luRola()}}
+  else if(LU.fase==='robo'||LU.fase==='rola'){LU.espera-=dt;if(LU.espera<=0)luRola()}
+  else if(LU.fase==='pensa'){LU.espera-=dt;if(LU.espera<=0)luMove(LU.escolha)}
+  else if(LU.fase==='escolhe'){LU.ocioso+=dt;const sug=luSugere();if(LU.ocioso>6&&sug){LU.mao=[sug.x+10,sug.y+16];if(LU.ocioso<6+dt*1.5)luFala('Toque no bichinho que pisca!',0)}if(LU.ocioso>14&&sug)luMove(sug)}
+  else if(LU.fase==='anda'){const p=LU.movendo,A=p.anda;A.t+=dt;if(A.t>=.2){A.t=0;p.pr=A.cs[A.i];tone(392+A.i*45,.06,'triangle',.07);A.i++;if(A.i>=A.cs.length){p.anda=null;LU.movendo=null;luChegou(p)}}}
+  else if(LU.fase==='troca'){LU.espera-=dt;if(LU.espera<=0)luVez(1-LU.vez)}
+  else if(LU.fase==='fim')LU.fim+=dt;
+  LU.peoes.flat().forEach(p=>{if(p.voa){p.voa.t+=dt;if(p.voa.t>.8)p.voa=null}});
+  LU.brilhos.forEach(p=>{p.x+=p.dx*dt;p.y+=p.dy*dt;p.v-=dt*1.4});LU.brilhos=LU.brilhos.filter(p=>p.v>0)}
+function luSugere(){return luRobo.call(null,LU.ops)}
+function luPlacar(){$('luPlacar').innerHTML=LU.peoes[0].map(p=>`<span class="${p.pr>=LU_FIM?'ok':''}">🐰</span>`).join('')+'<i>×</i>'+LU.peoes[1].map(p=>`<span class="${p.pr>=LU_FIM?'ok':''}">🤖</span>`).join('');atReage($('luPlacar'),'pop')}
+function luLoop(ts){if(luScr.classList.contains('hidden')){LU.raf=0;return}const dt=Math.min(.05,LU.ult?(ts-LU.ult)/1000:.016);LU.ult=ts;luTam();luPasso(dt);luCena();LU.raf=requestAnimationFrame(luLoop)}
+/* ---- toque: no dado e nos bichinhos ---- */
+luCv.addEventListener('pointerdown',e=>{e.preventDefault();const r=luCv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,L=luLay();
+  if(LU.vez!==0)return;
+  if(LU.fase==='rola'&&LU.espera<=0){if(Math.hypot(x-L.px,y-(L.py+L.dado*.25))<L.dado*.85)luRola();else if(LU.t-LU.falaT>3)luFala('Toque no dado!',0);return}
+  if(LU.fase==='escolhe'){const p=LU.ops.map(p=>[p,Math.hypot(p.x-x,p.y-y)]).sort((a,b)=>a[1]-b[1])[0];if(p&&p[1]<L.c*.9){SFX.tap();luMove(p[0])}
+    else{const q=LU.peoes[0].find(q=>Math.hypot(q.x-x,q.y-y)<L.c*.7);if(q&&q.pr>=LU_FIM)luFala('Esse já chegou em casa!',0)}}});
+/* ---- escolha e botões ---- */
+function luComeca(){ffFecha();cancelAnimationFrame(LU.raf);LU.raf=0;luNovo();luTam();luPlacar();$('luEscolha').classList.add('hidden');LU.ult=0;LU.raf=requestAnimationFrame(luLoop);
+  LU.fase='rola';LU.espera=2.2;setTimeout(()=>atFala(['Vamos jogar ludo contra o robô!','Leve os coelhinhos até a casinha do meio.','Toque no dado para começar.']),300)}
+function luEscolhe(){ffFecha();cancelAnimationFrame(LU.raf);LU.raf=0;calar();const f=ls.get('ludo.feitas',[]);
+  $('luRotas').innerHTML=LU_NIV.map((r,i)=>`<button class="avV" data-i="${i}" style="background:${r.bg}" aria-label="${r.nome}"><span class="atE luE">${r.e}</span><span class="luVs">contra 🤖</span><b>${r.nome}</b>${f.includes(i)?`<i>${I.estrela}</i>`:''}</button>`).join('');
+  $('luEscolha').classList.remove('hidden');setTimeout(()=>atFala('Com quantos bichinhos você quer jogar?'),300)}
+tap($('luRotas'),e=>{const b=e.target.closest('.avV');if(!b)return;SFX.tap();LU.m=+b.dataset.i;luComeca()});
+tap($('luBack'),()=>{SFX.tap();cancelAnimationFrame(LU.raf);LU.raf=0;calar();if($('luEscolha').classList.contains('hidden'))luEscolhe();else show(home)});
+html($('luBack'),I.casa);
+window.addEventListener('resize',()=>{if(!luScr.classList.contains('hidden'))luTam()});
+function abreLudo(){show(luScr);luNovo();luTam();luEscolhe()}
+I.ludo=`<svg viewBox="0 0 48 48"><rect x="3" y="3" width="42" height="42" rx="6" fill="#fff" ${K}/><rect x="6" y="6" width="14" height="14" rx="3" fill="#F06292"/><rect x="28" y="6" width="14" height="14" rx="3" fill="#66BB6A"/><rect x="6" y="28" width="14" height="14" rx="3" fill="#FFCA28"/><rect x="28" y="28" width="14" height="14" rx="3" fill="#42A5F5"/><path d="M24 18l6 6-6 6-6-6z" fill="#FF7043" ${K}/><circle cx="13" cy="13" r="3.5" fill="#fff"/><circle cx="35" cy="13" r="3.5" fill="#fff"/></svg>`;
+
 if(!cat)renderGrid();
 tap($('hLetras'),()=>{SFX.tap();show(letrasScr);escolherVoz();lGridShow()});
 tap($('lBack'),()=>{SFX.tap();if(!lView.classList.contains('hidden'))lGridShow();else{lStop();calar();show(home)}});
@@ -6706,7 +6875,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 }
 // número da versão, discreto no canto da tela inicial, para conferir se o tablet já pegou a versão nova
-(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 26/12 20h23</div>')})();
+(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 28/12 15h54</div>')})();
 </script>
 <style>#versao{position:fixed;right:12px;bottom:6px;font:600 13px system-ui,sans-serif;color:rgba(0,0,0,.38);pointer-events:none;z-index:5}</style>
 </body>
