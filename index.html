@@ -6693,7 +6693,6 @@ const LU_PISTA=(()=>{const p=[];const add=(xs,ys)=>xs.forEach((x,i)=>p.push([x,y
   add([6,6,6,6],[0,1,2,3]);add([7,8,9,10],[4,4,4,4]);add([10],[5]);add([10,9,8,7],[6,6,6,6]);add([6,6,6,6],[7,8,9,10]);add([5],[10]);return p})();
 const LU_LADO=[{ini:1,casa:[[5,9],[5,8],[5,7]],base:[[1.3,8.3],[2.7,8.3],[1.3,9.7],[2.7,9.7]],fim:[[4.7,6.15],[5.3,6.15],[5,6.45]],cor:'#F06292',claro:'#F8BBD0',e:'🐰',nome:'coelhinho'},
   {ini:19,casa:[[5,1],[5,2],[5,3]],base:[[8.3,1.3],[9.7,1.3],[8.3,2.7],[9.7,2.7]],fim:[[4.7,3.85],[5.3,3.85],[5,3.55]],cor:'#66BB6A',claro:'#C8E6C9',e:'🤖',nome:'robozinho'}];
-const LU_SEGURA=[1,19,10,28];   // casas com estrela: ali ninguém é pego
 const LU_FIM=38;                // 35 casas na pista + 3 na reta de casa + chegada
 const LU_NIV=[{n:1,nome:'Um bichinho',e:'🐰',bg:'linear-gradient(#F8BBD0,#EC407A)'},{n:2,nome:'Dois bichinhos',e:'🐰🐰',bg:'linear-gradient(#CE93D8,#8E24AA)'},{n:3,nome:'Três bichinhos',e:'🐰🐰🐰',bg:'linear-gradient(#90CAF9,#3949AB)'}];
 const luCasa=(lado,pr)=>pr<0?null:pr<=34?LU_PISTA[(LU_LADO[lado].ini+pr)%36]:pr<LU_FIM?LU_LADO[lado].casa[pr-35]:null;
@@ -6710,10 +6709,12 @@ function luLay(){const {W,H}=LU,deitado=W>=H*1.15,top=88;let B,bx,by,px,py;
 function luOpcoes(lado,d){const ps=LU.peoes[lado].filter(p=>p.pr<LU_FIM);const ops=[];let base=false;
   ps.forEach(p=>{if(p.pr<0){if(base)return;base=true}ops.push(p)});return ops}
 function luDestino(p,d){return p.pr<0?0:Math.min(LU_FIM,p.pr+d)}
-function luPega(p,pr){const i=luIdx(p.l,pr);if(i<0||LU_SEGURA.includes(i))return [];return LU.peoes[1-p.l].filter(q=>luIdx(q.l,q.pr)===i)}
+function luPega(p,pr){const i=luIdx(p.l,pr);if(i<0)return [];   // parar em cima pega em qualquer casa da pista; só passar por cima não pega
+  return LU.peoes[1-p.l].filter(q=>luIdx(q.l,q.pr)===i)}
 function luRobo(ops){const d=LU.dado,m=LU.m;let melhor=null,nota=-1e9;
-  ops.forEach(p=>{const pr=luDestino(p,d),pega=luPega(p,pr).length>0;let s=Math.random()*(m===0?40:m===1?12:5);
-    if(pega)s+=m===0?(Math.random()<.35?30:-30):m===1?40:70;if(pr>=LU_FIM)s+=40;if(p.pr<0)s+=m===2?28:15;s+=pr*(m===0?.2:.6);
+  // a máquina fica mais esperta a cada nível, mas sem jogar perfeito: a criança tem que ter chance de ganhar
+  ops.forEach(p=>{const pr=luDestino(p,d),pega=luPega(p,pr).length>0;let s=Math.random()*(m===0?40:m===1?30:24);
+    if(pega)s+=m===0?(Math.random()<.35?30:-30):m===1?(Math.random()<.5?25:-25):(Math.random()<.6?28:-20);if(pr>=LU_FIM)s+=40;if(p.pr<0)s+=m===2?18:12;s+=pr*(m===0?.2:.4);
     if(s>nota){nota=s;melhor=p}});return melhor}
 /* ---- turnos ---- */
 function luFala(t,ms=2){if(LU.t-LU.falaT<ms&&!Array.isArray(t))return;LU.falaT=LU.t;atFala(t)}
@@ -6769,8 +6770,7 @@ function luCena(){const c=luCx,{W,H,t}=LU,L=luLay(),{c:cs,B,bx,by}=L;
   [['🦆',8.4,8.4],['🐟',9.6,9.2],['🌸',8.6,9.7],['💧',9.7,8.1]].forEach(([e,x,y])=>{const [px,py]=L.xy(x,y);avEmo(c,e,px,py,cs*.95)});
   // pista
   LU_PISTA.forEach(([x,y],i)=>{let cor='#FFFFFF';if(i===LU_LADO[0].ini)cor=LU_LADO[0].cor;else if(i===LU_LADO[1].ini)cor=LU_LADO[1].cor;
-    c.fillStyle=cor;c.fillRect(bx+x*cs,by+y*cs,cs,cs);c.strokeStyle='#90A4AE';c.lineWidth=1.5;c.strokeRect(bx+x*cs,by+y*cs,cs,cs);
-    if(LU_SEGURA.includes(i))avEstrela(c,bx+(x+.5)*cs,by+(y+.5)*cs,cs*.3,i===LU_LADO[0].ini||i===LU_LADO[1].ini?'#FFFFFF':'#FFD54F',0)});
+    c.fillStyle=cor;c.fillRect(bx+x*cs,by+y*cs,cs,cs);c.strokeStyle='#90A4AE';c.lineWidth=1.5;c.strokeRect(bx+x*cs,by+y*cs,cs,cs);});
   [0,1].forEach(l=>LU_LADO[l].casa.forEach(([x,y])=>{c.fillStyle=LU_LADO[l].claro;c.fillRect(bx+x*cs,by+y*cs,cs,cs);c.strokeStyle='#90A4AE';c.strokeRect(bx+x*cs,by+y*cs,cs,cs)}));
   // centro: chegada
   const cx=bx+5.5*cs,cy=by+5.5*cs,q=1.5*cs;[[LU_LADO[0].cor,[[-q,q],[q,q]]],[LU_LADO[1].cor,[[-q,-q],[q,-q]]],['#FFE082',[[-q,-q],[-q,q]]],['#81D4FA',[[q,-q],[q,q]]]].forEach(([cor,[[a,b],[d,e]]])=>{c.fillStyle=cor;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+a,cy+b);c.lineTo(cx+d,cy+e);c.closePath();c.fill();c.strokeStyle=T;c.lineWidth=2;c.stroke()});
@@ -6875,7 +6875,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 }
 // número da versão, discreto no canto da tela inicial, para conferir se o tablet já pegou a versão nova
-(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 28/12 15h54</div>')})();
+(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 28/12 19h45</div>')})();
 </script>
 <style>#versao{position:fixed;right:12px;bottom:6px;font:600 13px system-ui,sans-serif;color:rgba(0,0,0,.38);pointer-events:none;z-index:5}</style>
 </body>
