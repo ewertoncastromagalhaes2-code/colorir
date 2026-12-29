@@ -6531,22 +6531,23 @@ const cmRR=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.re
 /* ---- quem recebe e o que pediu ---- */
 const CM_BICHOS=[['🐰','o coelhinho','🥕','a cenoura'],['🐶','o cachorrinho','🦴','o osso'],['🐱','o gatinho','🐟','o peixe'],['🐵','o macaquinho','🍌','a banana'],
   ['🐿️','o esquilo','🌰','a castanha'],['🐻','o ursinho','🍯','o mel'],['🐔','a galinha','🌽','o milho'],['🐭','o ratinho','🧀','o queijo'],['🐼','o panda','🎋','o bambu'],
-  ['🐴','o cavalinho','🍎','a maçã'],['🐢','a tartaruga','🥬','a alface'],['🐧','o pinguim','🐟','o peixe'],['🐮','a vaquinha','🌾','o capim'],['🐸','o sapinho','🪰','a mosquinha']];
+  ['🐴','o cavalinho','🍎','a maçã'],['🐢','a tartaruga','🥬','a alface'],['🐧','o pinguim','🐟','o peixe'],['🐮','a vaquinha','🌾','o capim'],['🐸','o sapinho','🪰','a mosquinha'],
+  ['🐷','o porquinho','🍉','a melancia'],['🦆','o patinho','🍞','o pão'],['🦊','a raposinha','🍇','a uva'],['🦔','o ouriço','🍓','o morango'],['🐑','a ovelhinha','🍐','a pera']];
 const CM_ROT=[
-  {id:'vila',nome:'Vila',e:'🏡',bg:'linear-gradient(#AED581,#558B2F)',ceu:['#4FC3F7','#E1F5FE'],chao:'#8BC34A',entregas:3,casas:5,freio:240,vmax:300,
-    quem:['🐰','🐶','🐱','🐵','🐭'],fundo:'vila'},
-  {id:'fazenda',nome:'Fazenda',e:'🐮',bg:'linear-gradient(#FFE082,#F9A825)',ceu:['#81D4FA','#FFF8E1'],chao:'#9CCC65',entregas:4,casas:6,freio:210,vmax:320,
-    quem:['🐔','🐴','🐮','🐰','🐶','🐱'],fundo:'fazenda'},
-  {id:'floresta',nome:'Floresta',e:'🌲',bg:'linear-gradient(#81C784,#1B5E20)',ceu:['#4DB6AC','#E0F2F1'],chao:'#558B2F',entregas:4,casas:7,freio:200,vmax:340,
-    quem:['🐿️','🐻','🐼','🐵','🐢','🐸','🐰'],fundo:'floresta'},
-  {id:'neve',nome:'Neve',e:'⛄',bg:'linear-gradient(#B3E5FC,#5C6BC0)',ceu:['#90CAF9','#F5F5F5'],chao:'#ECEFF1',entregas:5,casas:8,freio:120,vmax:330,gelo:1,
-    quem:['🐧','🐻','🐰','🐱','🐶','🐿️','🐭','🐴'],fundo:'neve'}];
+  {id:'vila',nome:'Vila',e:'🏡',bg:'linear-gradient(#AED581,#558B2F)',ceu:['#4FC3F7','#E1F5FE'],chao:'#8BC34A',entregas:6,casas:7,freio:240,vmax:300,
+    quem:['🐰','🐶','🐱','🐵','🐭','🐷','🦆'],fundo:'vila'},
+  {id:'fazenda',nome:'Fazenda',e:'🐮',bg:'linear-gradient(#FFE082,#F9A825)',ceu:['#81D4FA','#FFF8E1'],chao:'#9CCC65',entregas:7,casas:8,freio:210,vmax:320,
+    quem:['🐔','🐴','🐮','🐰','🐶','🐷','🦆','🐑'],fundo:'fazenda'},
+  {id:'floresta',nome:'Floresta',e:'🌲',bg:'linear-gradient(#81C784,#1B5E20)',ceu:['#4DB6AC','#E0F2F1'],chao:'#558B2F',entregas:8,casas:9,freio:200,vmax:340,
+    quem:['🐿️','🐻','🐼','🐵','🐢','🐸','🐰','🦊','🦔'],fundo:'floresta'},
+  {id:'neve',nome:'Neve',e:'⛄',bg:'linear-gradient(#B3E5FC,#5C6BC0)',ceu:['#90CAF9','#F5F5F5'],chao:'#ECEFF1',entregas:8,casas:10,freio:120,vmax:330,gelo:1,
+    quem:['🐧','🐻','🐰','🐶','🐿️','🐭','🐴','🦊','🐑','🦔'],fundo:'neve'}];
 const CM_CORCASA=['#EF9A9A','#FFE082','#90CAF9','#CE93D8','#A5D6A7','#FFCC80','#80DEEA','#F48FB1'];
 const cmBicho=e=>CM_BICHOS.find(b=>b[0]===e);
 const cmNa=n=>'n'+n;   // "a cenoura" -> "na cenoura"
 /* ---- estado ---- */
 function cmNovo(){const cor=CM.cor,m=CM.m,R=CM_ROT[m];const quem=[...R.quem].sort((a,b)=>avHash(a.codePointAt(0)*.31+m*3.7)-avHash(b.codePointAt(0)*.31+m*3.7));
-  const casas=quem.slice(0,R.casas).map((e,i)=>({x:1500+i*1050,e,b:cmBicho(e),cor:CM_CORCASA[(i+m*3)%8],pede:false,feito:0,falou:0}));
+  const casas=quem.slice(0,R.casas).map((e,i)=>({x:1500+i*820,e,b:cmBicho(e),cor:CM_CORCASA[(i+m*3)%8],pede:false,feito:0,falou:0}));
   // quais casas pediram: espalhadas pelo caminho
   const idx=casas.map((_,i)=>i).sort((a,b)=>avHash(a*7.3+m)-avHash(b*7.3+m)).slice(0,R.entregas).sort((a,b)=>a-b);idx.forEach(i=>casas[i].pede=true);
   if(!casas[0].pede&&R.entregas>=3){casas[0].pede=true;casas[idx[idx.length-1]].pede=false}
@@ -6556,7 +6557,7 @@ function cmNovo(){const cor=CM.cor,m=CM.m,R=CM_ROT[m];const quem=[...R.quem].sor
 function cmTam(){const r=cmCv.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1),w=Math.round(r.width*d),h=Math.round(r.height*d);if(cmCv.width!==w||cmCv.height!==h){cmCv.width=w;cmCv.height=h}cmCx.setTransform(d,0,0,d,0,0);CM.W=r.width;CM.H=r.height}
 const cmLay=()=>{const {W,H}=CM,s=cmBase();return {s,tx:Math.max(W*.4,320*s),gy:H*.6,ry0:H*.66,ry1:H*.94,ry:H*.84}};
 // onde fica cada vaga da carroceria (em relação ao centro da carroceria)
-const cmVaga=(k,s)=>{const n=CM.caixas.length,porLinha=Math.min(4,n),lin=k<porLinha?0:1,col=lin?k-porLinha:k,nl=lin?n-porLinha:porLinha;return [(col-(nl-1)/2)*52*s,-(lin*48+30)*s-56*s]};
+const cmVaga=(k,s)=>{const n=CM.caixas.length,porLinha=n<=4?n:Math.ceil(n/2),lin=k<porLinha?0:1,col=lin?k-porLinha:k,nl=lin?n-porLinha:porLinha;return [(col-(nl-1)/2)*52*s,-(lin*48+30)*s-56*s]};
 /* ---- desenhos ---- */
 function cmCaixa(c,x,y,s,item,brilho){c.save();c.translate(x,y);c.scale(s,s);c.strokeStyle=T;c.lineWidth=3;if(brilho){c.fillStyle=`rgba(255,235,59,${.4+.3*Math.sin(CM.t*8)})`;c.beginPath();c.arc(0,-2,40,0,Math.PI*2);c.fill()}
   c.fillStyle='#D7A86E';cmRR(c,-24,-24,48,46,5);c.fill();c.stroke();c.fillStyle='#C08A50';c.fillRect(-4,-24,8,46);c.fillStyle='#FFF8E1';cmRR(c,-17,-14,34,28,6);c.fill();c.restore();avEmo(c,item,x,y-1*s,24*s)}
@@ -6623,7 +6624,7 @@ function cmCena(){const c=cmCx,{W,H,t,R}=CM,L=cmLay(),s=L.s,cam=CM.x-L.tx;
   // casas e entre elas árvores ou flores
   CM.casas.forEach((h,i)=>{const sx=h.x-cam;if(sx<-260||sx>W+260)return;cmCasa(c,h,sx,L.gy,s);const ax=sx+520*s;if(ax>-80&&ax<W+80){if(R.fundo==='neve')crArvore(c,ax,L.gy,1.2,true);else if(i%2)avEmo(c,'🌻',ax,L.gy-24*s,44*s);else crArvore(c,ax,L.gy,1.3,R.fundo==='floresta')}});
   // caixas no chão da garagem esperando para subir
-  CM.caixas.forEach((b,k)=>{if(b.st!=='chao')return;const bx=L.tx-175*s-(k%3)*52*s,by=L.ry0-14*s-(k>2?50*s:0);b.cx=bx;b.cy=by;cmCaixa(c,bx,by,s*1.1,b.item,CM.fase==='carrega'&&CM.ajuda===b)});
+  CM.caixas.forEach((b,k)=>{if(b.st!=='chao')return;const bx=L.tx-175*s-(k%3)*56*s,by=L.ry0-14*s-Math.floor(k/3)*54*s;b.cx=bx;b.cy=by;cmCaixa(c,bx,by,s*1.1,b.item,CM.fase==='carrega'&&CM.ajuda===b)});
   // bichinho saindo da casa para receber
   if(CM.parada&&CM.parada.casa.fora){const h=CM.parada.casa,a=Math.min(1,CM.parada.t/.8),sx=h.x-cam+26*s,yy=L.gy-30*s+(L.ry0-L.gy+20*s)*a;avEmo(c,h.e,sx-a*30*s,yy-Math.abs(Math.sin(CM.t*6))*6*s,56*s)}
   // fumaça
@@ -6675,7 +6676,7 @@ function cmPasso(dt){const L=cmLay(),s=L.s,R=CM.R;CM.t+=dt;CM.buzina=Math.max(0,
     // avisa quem pediu quando a casa aparece
     CM.casas.forEach(h=>{if(h.pede&&!h.feito&&!h.falou&&h.x-CM.x<CM.W*.55){h.falou=1;cmFala([`Olha ${h.b[1]}!`,`Quer ${h.b[3]}.`],0)}});
     if(!alvo&&CM.x>=CM.fimX){CM.vel=0;CM.fase='chegou';CM.fim=0;avFanfarra();cmFala(['Todas as entregas feitas!'],0)}}
-  else if(CM.fase==='entrega'){const P=CM.parada;P.t+=dt;CM.ocioso+=dt;const certa=CM.caixas.find(b=>b.st==='cima'&&b.para===P.casa);
+  else if(CM.fase==='entrega'){const P=CM.parada;P.t+=dt;CM.ocioso+=dt;const certa=CM.caixas.find(b=>b.st==='cima'&&b.para===P.casa)||CM.caixas.find(b=>b.st==='cima'&&b.item===P.casa.b[2]);
     if(CM.ocioso>6&&certa){CM.ajuda=certa;if(certa.cx)CM.mao=[certa.cx,certa.cy-6]}if(CM.ocioso>14&&certa&&!CM.voa.length)cmEntrega(certa)}
   else if(CM.fase==='chegou'){CM.fim+=dt;CM.vel=Math.max(0,CM.vel-200*dt);if(CM.fim>1.6){CM.fase='fim';CM.fim=0;cmChegou()}}
   else if(CM.fase==='fim')CM.fim+=dt;
@@ -6693,7 +6694,7 @@ function cmEntrega(b){const L=cmLay(),s=L.s,h=CM.parada.casa,cam=CM.x-L.tx,hx=h.
     for(let k=0;k<12;k++)CM.brilhos.push({x:hx,y:hy-40*s,dx:(Math.random()-.5)*320,dy:-Math.random()*280,v:1,cor:AV_ARCO[(Math.random()*7)|0]});for(let k=0;k<5;k++)CM.corac.push({x:hx+(Math.random()-.5)*60*s,y:hy-60*s-k*10,v:1});
     cmFala([`Você entregou ${b.nome} para ${h.b[1]}!`,'Obrigado!'],0);setTimeout(()=>{if(CM.fase==='entrega'){CM.fase='anda';CM.parada=null;CM.ocioso=0}},1400)}})}
 function cmPlacar(){$('cmPlacar').innerHTML=CM.casas.filter(h=>h.pede).map(h=>`<span class="${h.feito?'ok':''}">${h.e}</span>`).join('');atReage($('cmPlacar'),'pop')}
-function cmChegou(){CM.premio=CM.passou<=1?3:CM.passou<=3?2:1;cmMotor(false);const fx=$('cmFx'),q=fx.getBoundingClientRect();for(let k=0;k<8;k++)setTimeout(()=>burst(q.width*(.12+.11*k),q.height*(.25+.3*Math.random()),null,fx,20),k*200);
+function cmChegou(){CM.premio=CM.passou<=2?3:CM.passou<=4?2:1;cmMotor(false);const fx=$('cmFx'),q=fx.getBoundingClientRect();for(let k=0;k<8;k++)setTimeout(()=>burst(q.width*(.12+.11*k),q.height*(.25+.3*Math.random()),null,fx,20),k*200);
   const f=ls.get('caminhao.feitas',[]);if(!f.includes(CM.R.id)){f.push(CM.R.id);ls.set('caminhao.feitas',f)}const m=CM.m,tem=m+1<CM_ROT.length;
   setTimeout(()=>{if(cmScr.classList.contains('hidden'))return;fimFase(cmScr,{baixo:1,prox:tem?()=>{CM.m=m+1;cmComeca()}:null,deNovo:()=>cmComeca(),
     frase:['Todos os bichinhos receberam as entregas!',tem?'Vamos entregar em outro lugar? Ou quer de novo?':'Você entregou em todos os lugares! Quer de novo?']})},1300)}
@@ -7057,7 +7058,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 }
 // número da versão, discreto no canto da tela inicial, para conferir se o tablet já pegou a versão nova
-(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 29/12 15h19</div>')})();
+(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 29/12 15h36</div>')})();
 </script>
 <style>#versao{position:fixed;right:12px;bottom:6px;font:600 13px system-ui,sans-serif;color:rgba(0,0,0,.38);pointer-events:none;z-index:5}</style>
 </body>
