@@ -6746,10 +6746,13 @@ function luLay(){const {W,H}=LU,deitado=W>=H*1.15,top=88;let B,bx,by,px,py;
 /* ---- regras ---- */
 function luOpcoes(lado,d){const ps=LU.peoes[lado].filter(p=>p.pr<LU_FIM);const ops=[];let base=false;
   ps.forEach(p=>{if(p.pr<0){if(base)return;base=true}ops.push(p)});return ops}
-function luDestino(p,d){return p.pr<0?0:Math.min(LU_FIM,p.pr+d)}
+// só entra na casinha do meio com o número exato; o que passar volta para trás
+function luDestino(p,d){if(p.pr<0)return 0;const s=p.pr+d;return s<=LU_FIM?s:LU_FIM-(s-LU_FIM)}
 function luPega(p,pr){const i=luIdx(p.l,pr);if(i<0)return [];   // parar em cima pega em qualquer casa da pista; só passar por cima não pega
   return LU.peoes[1-p.l].filter(q=>luIdx(q.l,q.pr)===i)}
-function luRobo(ops){const d=LU.dado,m=LU.m;let melhor=null,nota=-1e9;
+function luRobo(ops,ajuda){const d=LU.dado,m=LU.m;let melhor=null,nota=-1e9;
+  // com a regra do número exato, nos níveis 2 e 3 o robô às vezes escolhe qualquer bichinho, para a criança seguir com chance (a mãozinha de ajuda sempre dá a melhor)
+  if(!ajuda&&m>0&&Math.random()<(m===1?.6:.5))return ops[Math.floor(Math.random()*ops.length)];
   // a máquina fica mais esperta a cada nível, mas sem jogar perfeito: a criança tem que ter chance de ganhar
   ops.forEach(p=>{const pr=luDestino(p,d),pega=luPega(p,pr).length>0;let s=Math.random()*(m===0?40:m===1?30:24);
     if(pega)s+=m===0?(Math.random()<.35?30:-30):m===1?(Math.random()<.5?25:-25):(Math.random()<.6?28:-20);if(pr>=LU_FIM)s+=40;if(p.pr<0)s+=m===2?18:12;s+=pr*(m===0?.2:.4);
@@ -6758,15 +6761,17 @@ function luRobo(ops){const d=LU.dado,m=LU.m;let melhor=null,nota=-1e9;
 function luFala(t,ms=2){if(LU.t-LU.falaT<ms&&!Array.isArray(t))return;LU.falaT=LU.t;atFala(t)}
 function luVez(l){LU.vez=l;LU.ocioso=0;LU.ops=[];LU.fase=l===0?'rola':'robo';LU.espera=l===1?.8:0;if(l===0)luFala('Sua vez! Toque no dado.',0);luPlacar()}
 function luRola(){if(LU.fase!=='rola'&&LU.fase!=='robo')return;LU.fase='rolando';LU.rolT=0;LU.ocioso=0;tone(440,.05,'square',.05)}
-function luDepoisDado(){const d=LU.dado,l=LU.vez;const ops=luOpcoes(l,d);LU.ops=ops;atFala(NUM_NOME[d][0].toUpperCase()+NUM_NOME[d].slice(1)+'!');
+function luDepoisDado(){const d=LU.dado,l=LU.vez;const ops=luOpcoes(l,d);LU.ops=ops;LU.sug=null;atFala(NUM_NOME[d][0].toUpperCase()+NUM_NOME[d].slice(1)+'!');
   if(!ops.length){luProx();return}
   if(l===1){LU.fase='pensa';LU.espera=.7;LU.escolha=luRobo(ops)}
   else if(ops.length===1){LU.fase='pensa';LU.espera=.7;LU.escolha=ops[0]}
   else{LU.fase='escolhe';LU.ocioso=0;setTimeout(()=>{if(LU.fase==='escolhe')luFala('Toque no bichinho que vai andar.',0)},900)}}
-function luMove(p){const d=LU.dado,de=p.pr,para=luDestino(p,d),cs=[];if(de<0)cs.push(0);else for(let k=de+1;k<=para;k++)cs.push(k);
-  LU.fase='anda';LU.ops=[];p.anda={cs,i:0,t:0,de:p.pr};LU.movendo=p}
+function luMove(p){const d=LU.dado,de=p.pr,cs=[];let volta=-1;if(de<0)cs.push(0);else{const s=de+d;for(let k=de+1;k<=Math.min(s,LU_FIM);k++)cs.push(k);
+    if(s>LU_FIM){volta=cs.length;for(let k=LU_FIM-1;k>=LU_FIM-(s-LU_FIM);k--)cs.push(k)}}
+  LU.fase='anda';LU.ops=[];p.anda={cs,i:0,t:0,de:p.pr,volta,falta:LU_FIM-de,sobra:de+d-LU_FIM};LU.movendo=p}
 function luChegou(p){const pegos=luPega(p,p.pr);let extra=LU.dado===6;
   pegos.forEach(q=>{q.voa={t:0,de:[q.x,q.y]};q.pr=-1});
+  if(!pegos.length&&p.l===0&&p.pr>=33&&p.pr<LU_FIM&&!LU.avisou){LU.avisou=1;luFala('Para entrar na casinha, precisa do número certinho.',0)}
   if(pegos.length){tone(220,.2,'sine',.1,-.6);luFala(p.l===0?['Pegou o robozinho!','Ele volta para a casinha.']:['Ops! O robozinho pegou o coelhinho.','Ele volta para a casinha.'],0)}
   if(p.pr>=LU_FIM){viva();const L=luLay(),[x,y]=L.xy(...LU_LADO[p.l].fim[p.k]);for(let k=0;k<14;k++)LU.brilhos.push({x,y,dx:(Math.random()-.5)*340,dy:(Math.random()-.5)*340,v:1,cor:AV_ARCO[(Math.random()*7)|0]});
     if(!pegos.length)luFala(p.l===0?'O coelhinho chegou em casa!':'O robozinho chegou em casa.',0)}
@@ -6840,12 +6845,15 @@ function luPasso(dt){const L=luLay();LU.t+=dt;LU.mao=null;
   else if(LU.fase==='robo'||LU.fase==='rola'){LU.espera-=dt;if(LU.espera<=0)luRola()}
   else if(LU.fase==='pensa'){LU.espera-=dt;if(LU.espera<=0)luMove(LU.escolha)}
   else if(LU.fase==='escolhe'){LU.ocioso+=dt;const sug=luSugere();if(LU.ocioso>6&&sug){LU.mao=[sug.x+10,sug.y+16];if(LU.ocioso<6+dt*1.5)luFala('Toque no bichinho que pisca!',0)}if(LU.ocioso>14&&sug)luMove(sug)}
-  else if(LU.fase==='anda'){const p=LU.movendo,A=p.anda;A.t+=dt;if(A.t>=.2){A.t=0;p.pr=A.cs[A.i];tone(392+A.i*45,.06,'triangle',.07);A.i++;if(A.i>=A.cs.length){p.anda=null;LU.movendo=null;luChegou(p)}}}
+  else if(LU.fase==='anda'){const p=LU.movendo,A=p.anda;A.t+=dt;const pausa=A.i===A.volta?.75:.2;
+    if(A.t>=pausa){A.t=0;const vai=A.volta<0||A.i<A.volta;p.pr=A.cs[A.i];tone(vai?392+A.i*45:520-(A.i-A.volta)*45,.06,'triangle',.07);
+      if(A.i===A.volta-1){LU.avisou=1;tone(300,.25,'sine',.1,.8);luFala(p.l===0?['Passou da casinha!',`Precisava de ${NUM_NOME[A.falta]}. Volta ${NUM_NOME[A.sobra]}.`]:['O robozinho passou da casinha!','Volta para trás.'],0)}
+      A.i++;if(A.i>=A.cs.length){p.anda=null;LU.movendo=null;luChegou(p)}}}
   else if(LU.fase==='troca'){LU.espera-=dt;if(LU.espera<=0)luVez(1-LU.vez)}
   else if(LU.fase==='fim')LU.fim+=dt;
   LU.peoes.flat().forEach(p=>{if(p.voa){p.voa.t+=dt;if(p.voa.t>.8)p.voa=null}});
   LU.brilhos.forEach(p=>{p.x+=p.dx*dt;p.y+=p.dy*dt;p.v-=dt*1.4});LU.brilhos=LU.brilhos.filter(p=>p.v>0)}
-function luSugere(){return luRobo.call(null,LU.ops)}
+function luSugere(){if(!LU.ops.length)return null;if(!LU.sug||!LU.ops.includes(LU.sug))LU.sug=luRobo(LU.ops,1);return LU.sug}
 function luPlacar(){$('luPlacar').innerHTML=LU.peoes[0].map(p=>`<span class="${p.pr>=LU_FIM?'ok':''}">🐰</span>`).join('')+'<i>×</i>'+LU.peoes[1].map(p=>`<span class="${p.pr>=LU_FIM?'ok':''}">🤖</span>`).join('');atReage($('luPlacar'),'pop')}
 function luLoop(ts){if(luScr.classList.contains('hidden')){LU.raf=0;return}const dt=Math.min(.05,LU.ult?(ts-LU.ult)/1000:.016);LU.ult=ts;luTam();luPasso(dt);luCena();LU.raf=requestAnimationFrame(luLoop)}
 /* ---- toque: no dado e nos bichinhos ---- */
@@ -7049,7 +7057,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 }
 // número da versão, discreto no canto da tela inicial, para conferir se o tablet já pegou a versão nova
-(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 29/12 14h56</div>')})();
+(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 29/12 15h19</div>')})();
 </script>
 <style>#versao{position:fixed;right:12px;bottom:6px;font:600 13px system-ui,sans-serif;color:rgba(0,0,0,.38);pointer-events:none;z-index:5}</style>
 </body>
