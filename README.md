@@ -6,4 +6,5 @@ Caderno de colorir e atividades para crianças de 4 e 5 anos, feito para abrir n
 - Letras e números, sílabas, conta e soma, rimas
 - Música: piano, músicas e siga o som
 - Jogos: memória, sombras, sons dos bichos, labirinto, diferenças, dominó e outros
-- Pilotar: aviãozinho, carrinho, helicóptero, trenzinho e lancha de resgate
+- Pilotar: aviãozinho, carrinho, helicóptero, trenzinho, lancha de resgate e caminhão de entregas
+- Cozinha, ludo contra o robô e bloquinhos para construir livre
