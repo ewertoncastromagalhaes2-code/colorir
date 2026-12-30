@@ -6897,7 +6897,13 @@ let bqDbP=null;
 function bqDb(){if(!bqDbP)bqDbP=new Promise((ok,erro)=>{try{const r=indexedDB.open('colorir-blocos',1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('obras'))d.createObjectStore('obras',{keyPath:'id'});if(!d.objectStoreNames.contains('estado'))d.createObjectStore('estado')};
   r.onsuccess=()=>ok(r.result);r.onerror=()=>erro(r.error)}catch(e){erro(e)}});return bqDbP}
 function bqTx(loja,modo,fn){return bqDb().then(d=>new Promise((ok,erro)=>{const tx=d.transaction(loja,modo),st=tx.objectStore(loja);let res;const q=fn(st);if(q)q.onsuccess=()=>res=q.result;tx.oncomplete=()=>ok(res);tx.onerror=()=>erro(tx.error)}))}
-const bqLimpo=g=>g.map(it=>it?{k:it.k,c:it.c}:null);
+const bqLimpo=g=>g.map(it=>it?(it.z>1?{k:it.k,c:it.c,z:it.z}:{k:it.k,c:it.c}):null);
+/* ---- tamanho das peças: cada peça guarda o tamanho (z = 1 a 4 casas) e fica presa pela casa de baixo à esquerda ---- */
+const BQ_ZMAX=4,bqZ=it=>it&&it.z>1?it.z:1;
+// para cada casa da grade, qual peça está ocupando (o número da casa de apoio dela)
+function bqOcup(g=BQ.g){const o=new Array(BQ_COLS*BQ_ROWS).fill(-1);g.forEach((it,i)=>{if(!it)return;const z=bqZ(it),c=i%BQ_COLS,r=Math.floor(i/BQ_COLS);for(let dc=0;dc<z;dc++)for(let dr=0;dr<z;dr++){const cc=c+dc,rr=r-dr;if(cc<BQ_COLS&&rr>=0)o[rr*BQ_COLS+cc]=i}});return o}
+// cabe uma peça de tamanho z apoiada na casa (c,r)? (sem contar a peça 'eu')
+function bqCabe(c,r,z,eu,o=bqOcup()){if(c<0||c+z>BQ_COLS||r>=BQ_ROWS||r-z+1<0)return false;for(let dc=0;dc<z;dc++)for(let dr=0;dr<z;dr++){const v=o[(r-dr)*BQ_COLS+c+dc];if(v>=0&&v!==eu)return false}return true}
 let bqSalvaT=0;function bqAutoSalva(){clearTimeout(bqSalvaT);bqSalvaT=setTimeout(()=>{bqTx('estado','readwrite',st=>st.put({g:bqLimpo(BQ.g),cen:BQ.cen,obraId:BQ.obraId,sujo:BQ.sujo},'atual')).catch(()=>{})},400)}
 const bqVazio=()=>BQ.g.every(x=>!x);
 function bqFoto(){const L=bqLay(),w=320,h=Math.round(320*L.gh/L.gw),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
@@ -6942,22 +6948,34 @@ function bqCena(){const c=bqCx,{W,H,t}=BQ,L=bqLay(),C=BQ_CEN[BQ.cen],{cs,gx,gy,g
   // sombra de onde a peça vai cair (enquanto o dedo está na tela)
   if(BQ.mira!=null&&!BQ.borracha){const [mc,mr]=BQ.mira;bqPeca(c,BQ.peca,BQ.cor,gx+mc*cs,gy+mr*cs,cs,.35)}
   // peças
-  for(let r=0;r<BQ_ROWS;r++)for(let col=0;col<BQ_COLS;col++){const it=BQ.g[bqI(col,r)];if(!it)continue;const dy=(it.a||0)*cs,pula=it.p?Math.sin(it.p*Math.PI)*cs*.12:0;
-    if(BQ_PECAS[it.k].bloco||!BQ_PECAS[it.k].cai||true)bqPeca(c,it.k,it.c,gx+col*cs,gy+r*cs-dy-pula,cs)}
-  if(BQ.borracha&&BQ.mira!=null){const [mc,mr]=BQ.mira;c.strokeStyle='#E53935';c.lineWidth=4;c.setLineDash([6,5]);c.strokeRect(gx+mc*cs+3,gy+mr*cs+3,cs-6,cs-6);c.setLineDash([])}
-  BQ.anim.forEach(a=>{c.globalAlpha=Math.max(0,a.v);bqPeca(c,a.k,a.c,a.x,a.y,cs*(.6+.4*a.v));c.globalAlpha=1});
+  // peça que está mudando de tamanho com os dois dedos: brilho em volta
+  if(BQ.pinca&&BQ.pinca.i>=0&&BQ.g[BQ.pinca.i]){const i=BQ.pinca.i,z=bqZ(BQ.g[i]),px=gx+(i%BQ_COLS)*cs,py=gy+(Math.floor(i/BQ_COLS)-z+1)*cs;c.fillStyle=`rgba(255,235,59,${.35+.2*Math.sin(t*8)})`;c.beginPath();c.roundRect?c.roundRect(px-6,py-6,z*cs+12,z*cs+12,14):c.rect(px-6,py-6,z*cs+12,z*cs+12);c.fill()}
+  for(let r=0;r<BQ_ROWS;r++)for(let col=0;col<BQ_COLS;col++){const it=BQ.g[bqI(col,r)];if(!it)continue;const z=bqZ(it),dy=(it.a||0)*cs,pula=it.p?Math.sin(it.p*Math.PI)*cs*.12:0;
+    bqPeca(c,it.k,it.c,gx+col*cs,gy+(r-z+1)*cs-dy-pula,cs*z)}
+  if(BQ.borracha&&BQ.mira!=null){const [mc,mr]=BQ.mira,i=bqOcup()[bqI(mc,mr)];let rx=gx+mc*cs,ry=gy+mr*cs,rs=cs;if(i>=0){const z=bqZ(BQ.g[i]);rx=gx+(i%BQ_COLS)*cs;ry=gy+(Math.floor(i/BQ_COLS)-z+1)*cs;rs=cs*z}
+    c.strokeStyle='#E53935';c.lineWidth=4;c.setLineDash([6,5]);c.strokeRect(rx+3,ry+3,rs-6,rs-6);c.setLineDash([])}
+  BQ.anim.forEach(a=>{const s=cs*(a.z||1);c.globalAlpha=Math.max(0,a.v);bqPeca(c,a.k,a.c,a.x,a.y,s*(.6+.4*a.v));c.globalAlpha=1});
   BQ.brilhos.forEach(p=>{c.globalAlpha=Math.max(0,p.v);avEstrela(c,p.x,p.y,8*p.v+4,p.cor,p.v*4);c.globalAlpha=1})}
 /* ---- regras: pôr, cair, apagar, desfazer ---- */
 function bqGuardaPasso(){BQ.hist.push(JSON.stringify(bqLimpo(BQ.g)));if(BQ.hist.length>40)BQ.hist.shift();bqBotoes()}
-function bqPoe(col,row){const P=BQ_PECAS[BQ.peca];let r=row;
-  if(P.cai){if(BQ.g[bqI(col,r)]){while(r>=0&&BQ.g[bqI(col,r)])r--;if(r<0)return false}else{while(r<BQ_ROWS-1&&!BQ.g[bqI(col,r+1)])r++}}
-  else if(BQ.g[bqI(col,r)])return false;
+function bqPoe(col,row){const P=BQ_PECAS[BQ.peca],o=bqOcup();let r=row;
+  if(P.cai){if(o[bqI(col,r)]>=0){while(r>=0&&o[bqI(col,r)]>=0)r--;if(r<0)return false}else{while(r<BQ_ROWS-1&&o[bqI(col,r+1)]<0)r++}}
+  else if(o[bqI(col,r)]>=0)return false;
   const cai=P.cai?Math.max(0,r-row)+.0:0;BQ.g[bqI(col,r)]={k:BQ.peca,c:BQ.cor,a:P.cai?Math.max(cai,.6):0,v:0,p:P.cai?0:.001};
   tone(392+(BQ_ROWS-r)*45,.07,'triangle',.07);BQ.sujo=true;return true}
-function bqApaga(col,row){const it=BQ.g[bqI(col,row)];if(!it)return false;const L=bqLay();BQ.anim.push({k:it.k,c:it.c,x:L.gx+col*L.cs,y:L.gy+row*L.cs,v:1});BQ.g[bqI(col,row)]=null;tone(660,.12,'sine',.06,-.5);bqCai(col);BQ.sujo=true;return true}
-function bqCai(col){for(let r=BQ_ROWS-2;r>=0;r--){const it=BQ.g[bqI(col,r)];if(!it||!BQ_PECAS[it.k].cai)continue;let d=r;while(d<BQ_ROWS-1&&!BQ.g[bqI(col,d+1)])d++;if(d!==r){BQ.g[bqI(col,d)]=it;BQ.g[bqI(col,r)]=null;it.a=(it.a||0)+(d-r);it.v=0}}}
+function bqApaga(col,row){const i=bqOcup()[bqI(col,row)];if(i<0)return false;const it=BQ.g[i],z=bqZ(it),L=bqLay(),c=i%BQ_COLS,r=Math.floor(i/BQ_COLS);
+  BQ.anim.push({k:it.k,c:it.c,x:L.gx+c*L.cs,y:L.gy+(r-z+1)*L.cs,v:1,z});BQ.g[i]=null;tone(660,.12,'sine',.06,-.5);bqCai();BQ.sujo=true;return true}
+// tudo que cai desce até apoiar em algo (as peças grandes apoiam em qualquer casa embaixo delas)
+function bqCai(){let mexeu=true,volta=0;while(mexeu&&volta++<40){mexeu=false;
+  for(let r=BQ_ROWS-2;r>=0;r--)for(let c=0;c<BQ_COLS;c++){const i=bqI(c,r),it=BQ.g[i];if(!it||!BQ_PECAS[it.k].cai)continue;const z=bqZ(it),o=bqOcup();let d=r;
+    while(d<BQ_ROWS-1&&bqCabe(c,d+1,z,i,o))d++;if(d!==r){BQ.g[bqI(c,d)]=it;BQ.g[i]=null;it.a=(it.a||0)+(d-r);it.v=0;mexeu=true}}}}
+// muda o tamanho de uma peça (com os dois dedos)
+function bqMuda(i,z){const it=BQ.g[i];if(!it)return i;const c=i%BQ_COLS,r=Math.floor(i/BQ_COLS),o=bqOcup();
+  // tenta crescer para a direita e para cima; perto da borda ou do teto, escorrega para a esquerda ou para baixo
+  for(let dr=0;dr<z;dr++)for(let dc=0;dc<z;dc++){const nc=c-dc,nr=r+dr;if(bqCabe(nc,nr,z,i,o)){it.z=z;const ni=bqI(nc,nr);if(ni!==i){BQ.g[ni]=it;BQ.g[i]=null}it.p=.001;BQ.sujo=true;bqCai();return BQ.g.indexOf(it)}}
+  return -1}
 function bqDesfaz(){if(!BQ.hist.length){atFala('Não tem mais o que desfazer.');return}BQ.g=JSON.parse(BQ.hist.pop());BQ.sujo=true;tone(523,.08,'triangle',.07);tone(392,.1,'triangle',.07,0,.08);bqAutoSalva();bqBotoes()}
-function bqLimpaTudo(){if(bqVazio())return;bqGuardaPasso();const L=bqLay();BQ.g.forEach((it,i)=>{if(it)BQ.anim.push({k:it.k,c:it.c,x:L.gx+(i%BQ_COLS)*L.cs,y:L.gy+Math.floor(i/BQ_COLS)*L.cs,v:1})});BQ.g=new Array(BQ_COLS*BQ_ROWS).fill(null);BQ.sujo=true;
+function bqLimpaTudo(){if(bqVazio())return;bqGuardaPasso();const L=bqLay();BQ.g.forEach((it,i)=>{if(it){const z=bqZ(it);BQ.anim.push({k:it.k,c:it.c,x:L.gx+(i%BQ_COLS)*L.cs,y:L.gy+(Math.floor(i/BQ_COLS)-z+1)*L.cs,v:1,z})}});BQ.g=new Array(BQ_COLS*BQ_ROWS).fill(null);BQ.sujo=true;
   SFX.clear&&SFX.clear();atFala('Tudo limpo! Se foi sem querer, toque na setinha para voltar.');bqAutoSalva()}
 /* ---- laço ---- */
 function bqPasso(dt){BQ.t+=dt;BQ.g.forEach(it=>{if(!it)return;if(it.a>0){it.v=(it.v||0)+40*dt;it.a=Math.max(0,it.a-it.v*dt);if(it.a===0){it.v=0;it.p=.001;tone(140,.08,'sine',.08)}}if(it.p){it.p+=dt*4;if(it.p>=1)it.p=0}});
@@ -6970,9 +6988,28 @@ function bqCelula(e){const r=bqCv.getBoundingClientRect(),L=bqLay(),x=e.clientX-
 function bqAge(cel){if(!cel)return;const [col,row]=cel;BQ.mira=cel;const P=BQ_PECAS[BQ.peca];
   if(BQ.borracha){const k=col+','+row;if(bqDedo.feito.has(k))return;bqDedo.feito.add(k);if(bqApaga(col,row))bqDedo.mudou=true;return}
   const k=P.cai?'c'+col:col+','+row;if(bqDedo.feito.has(k))return;bqDedo.feito.add(k);if(bqPoe(col,row))bqDedo.mudou=true}
-bqCv.addEventListener('pointerdown',e=>{e.preventDefault();if(bqDedo)return;const cel=bqCelula(e);if(!cel)return;bqDedo={id:e.pointerId,feito:new Set(),mudou:false,antes:JSON.stringify(bqLimpo(BQ.g))};try{bqCv.setPointerCapture(e.pointerId)}catch(_){}bqAge(cel)});
-bqCv.addEventListener('pointermove',e=>{if(!bqDedo||e.pointerId!==bqDedo.id)return;bqAge(bqCelula(e))});
-['pointerup','pointercancel'].forEach(t=>bqCv.addEventListener(t,e=>{if(!bqDedo||e.pointerId!==bqDedo.id)return;if(bqDedo.mudou){BQ.hist.push(bqDedo.antes);if(BQ.hist.length>40)BQ.hist.shift();bqAutoSalva();bqBotoes()}bqDedo=null;BQ.mira=null}));
+const bqDedos=new Map();   // dedos na tela agora: id -> [x,y]
+const bqXY=e=>{const r=bqCv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+function bqCelXY(x,y){const L=bqLay(),col=Math.floor((x-L.gx)/L.cs),row=Math.floor((y-L.gy)/L.cs);if(col<0||col>=BQ_COLS||row<0||row>=BQ_ROWS)return null;return [col,row]}
+function bqPincaComeca(){const [a,b]=[...bqDedos.values()];
+  // o primeiro dedo pode ter posto ou apagado uma peça: desfaz isso antes, para o gesto não mexer na construção sem querer
+  if(bqDedo){if(bqDedo.mudou){BQ.g=JSON.parse(bqDedo.antes).map(x=>x?{...x}:null);BQ.anim=[]}bqDedo=null;BQ.mira=null}
+  const o=bqOcup(),cels=[bqCelXY((a[0]+b[0])/2,(a[1]+b[1])/2),bqCelXY(...a),bqCelXY(...b)];let i=-1;for(const cel of cels){if(cel&&o[bqI(...cel)]>=0){i=o[bqI(...cel)];break}}
+  BQ.pinca={i,d0:Math.max(30,Math.hypot(a[0]-b[0],a[1]-b[1])),z0:i>=0?bqZ(BQ.g[i]):1,antes:JSON.stringify(bqLimpo(BQ.g)),mudou:false,naoCabe:0};
+  if(i<0){if(!BQ.disseDois){BQ.disseDois=1;atFala('Ponha os dois dedos em cima de uma peça para deixar ela maior ou menor.')}}
+  else{tone(700,.06,'triangle',.05);if(!BQ.disseTam){BQ.disseTam=1;atFala('Abra os dedos para crescer, feche para diminuir.')}}}
+function bqPincaMove(){const P=BQ.pinca;if(!P||P.i<0||!BQ.g[P.i]||bqDedos.size<2)return;const [a,b]=[...bqDedos.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);
+  const z=Math.max(1,Math.min(BQ_ZMAX,Math.round(P.z0*d/P.d0))),agora=bqZ(BQ.g[P.i]);if(z===agora)return;
+  const ni=bqMuda(P.i,z);if(ni>=0){P.i=ni;P.mudou=true;tone(z>agora?440+z*110:660-z*70,.12,'triangle',.08,z>agora?.4:-.4)}
+  else if(BQ.t-P.naoCabe>1.5){P.naoCabe=BQ.t;tone(196,.15,'sine',.07,-.3);atFala('Aqui não cabe maior.')}}
+function bqPincaFim(){const P=BQ.pinca;BQ.pinca=null;if(P&&P.mudou){BQ.hist.push(P.antes);if(BQ.hist.length>40)BQ.hist.shift();bqAutoSalva();bqBotoes()}}
+bqCv.addEventListener('pointerdown',e=>{e.preventDefault();bqDedos.set(e.pointerId,bqXY(e));try{bqCv.setPointerCapture(e.pointerId)}catch(_){}
+  if(bqDedos.size===2&&!BQ.pinca){bqPincaComeca();return}if(bqDedos.size>1||BQ.pinca||bqDedo)return;
+  const cel=bqCelula(e);if(!cel)return;bqDedo={id:e.pointerId,feito:new Set(),mudou:false,antes:JSON.stringify(bqLimpo(BQ.g))};bqAge(cel)});
+bqCv.addEventListener('pointermove',e=>{if(bqDedos.has(e.pointerId))bqDedos.set(e.pointerId,bqXY(e));if(BQ.pinca){bqPincaMove();return}if(!bqDedo||e.pointerId!==bqDedo.id)return;bqAge(bqCelula(e))});
+['pointerup','pointercancel'].forEach(t=>bqCv.addEventListener(t,e=>{bqDedos.delete(e.pointerId);
+  if(BQ.pinca){if(bqDedos.size<2)bqPincaFim();return}   // depois de mudar o tamanho, o dedo que fica na tela não põe peça
+  if(!bqDedo||e.pointerId!==bqDedo.id)return;if(bqDedo.mudou){BQ.hist.push(bqDedo.antes);if(BQ.hist.length>40)BQ.hist.shift();bqAutoSalva();bqBotoes()}bqDedo=null;BQ.mira=null}));
 /* ---- bandeja: abas, peças e cores ---- */
 function bqIcone(k,cor,tam=56){const c=document.createElement('canvas'),d=Math.min(2,window.devicePixelRatio||1);c.width=c.height=tam*d;c.style.width=c.style.height=tam+'px';const x=c.getContext('2d');x.scale(d,d);bqPeca(x,k,cor,tam*.06,tam*.06,tam*.88);return c}
 function bqBandeja(){const pecas=$('bqPecas');pecas.innerHTML='';BQ_ABAS[BQ.aba].forEach(k=>{const b=document.createElement('button');b.className='bqP'+(k===BQ.peca&&!BQ.borracha?' on':'');b.dataset.k=k;b.setAttribute('aria-label',BQ_PECAS[k].nome);b.appendChild(bqIcone(k,BQ.cor));pecas.appendChild(b)});
@@ -7058,7 +7095,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 }
 // número da versão, discreto no canto da tela inicial, para conferir se o tablet já pegou a versão nova
-(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 29/12 15h36</div>')})();
+(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 30/12 13h58</div>')})();
 </script>
 <style>#versao{position:fixed;right:12px;bottom:6px;font:600 13px system-ui,sans-serif;color:rgba(0,0,0,.38);pointer-events:none;z-index:5}</style>
 </body>
