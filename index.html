@@ -6884,11 +6884,12 @@ const BQ_CORES=[['#EF5350','vermelho'],['#FF9800','la'+'ranja'],['#FFD54F','amar
 const BQ_PECAS={
   quadrado:{nome:'Bloco',bloco:1,cai:1},tijolo:{nome:'Tijolo',bloco:1,cai:1},janela:{nome:'Janela',bloco:1,cai:1},porta:{nome:'Porta',bloco:1,cai:1},
   telhado:{nome:'Telhado',bloco:1,cai:1},arco:{nome:'Arco',bloco:1,cai:1},bola:{nome:'Bola',bloco:1,cai:1},
+  cerca:{nome:'Cerca',cerca:1,cai:1},porteira:{nome:'Porteira',cerca:2,cai:1},
   cao:{nome:'Cachorrinho',e:'🐶',cai:1},gato:{nome:'Gatinho',e:'🐱',cai:1},coelho:{nome:'Coelhinho',e:'🐰',cai:1},sapo:{nome:'Sapinho',e:'🐸',cai:1},pinto:{nome:'Pintinho',e:'🐥',cai:1},
   porco:{nome:'Porquinho',e:'🐷',cai:1},vaca:{nome:'Vaquinha',e:'🐮',cai:1},cavalo:{nome:'Cavalinho',e:'🐴',cai:1},
   arvore:{nome:'Árvore',e:'🌳',cai:1},flor:{nome:'Flor',e:'🌷',cai:1},girassol:{nome:'Girassol',e:'🌻',cai:1},carro:{nome:'Carrinho',e:'🚗',cai:1},
   sol:{nome:'Sol',e:'☀️',cai:0},nuvem:{nome:'Nuvem',e:'☁️',cai:0},arco_iris:{nome:'Arco-íris',e:'🌈',cai:0},passaro:{nome:'Passarinho',e:'🐦',cai:0},balao:{nome:'Balão',e:'🎈',cai:0},estrela:{nome:'Estrela',e:'⭐',cai:0}};
-const BQ_ABAS={blocos:['quadrado','tijolo','janela','porta','telhado','arco','bola'],bichos:['cao','gato','coelho','sapo','pinto','porco','vaca','cavalo'],
+const BQ_ABAS={blocos:['quadrado','tijolo','janela','porta','telhado','arco','bola'],bichos:['cerca','porteira','vaca','cavalo','porco','pinto','cao','gato','coelho','sapo'],
   enfeites:['arvore','flor','girassol','carro','sol','nuvem','arco_iris','passaro','balao','estrela']};
 const BQ_CEN=[{id:'campo',e:'🌳',ceu:['#4FC3F7','#E1F5FE'],chao:'#7CB342'},{id:'praia',e:'🏖️',ceu:['#29B6F6','#FFF8E1'],chao:'#FFE082'},{id:'neve',e:'⛄',ceu:['#90CAF9','#F5F5F5'],chao:'#FAFAFA'},{id:'noite',e:'🌙',ceu:['#1A237E','#5C6BC0'],chao:'#33691E'}];
 let BQ={g:new Array(BQ_COLS*BQ_ROWS).fill(null),aba:'blocos',peca:'quadrado',cor:0,borracha:false,cen:0,hist:[],obraId:null,sujo:false,anim:[],raf:0,t:0,brilhos:[]};
@@ -6920,6 +6921,7 @@ function bqLay(){const {W,H}=BQ,top=92,base=($('bqBandeja').getBoundingClientRec
 const bqI=(c,r)=>r*BQ_COLS+c;
 /* ---- desenho das peças (traço próprio: blocos de madeira pintados, cantos redondos) ---- */
 function bqPeca(c,k,cor,x,y,s,alfa=1){const P=BQ_PECAS[k];c.save();c.globalAlpha=alfa;
+  if(P.cerca){bqCerca(c,x,y,s,P.cerca===2);c.restore();return}
   if(!P.bloco){avEmo(c,P.e,x+s/2,y+s/2+(P.cai?s*.04:0),s*.92);c.restore();return}
   const tom=BQ_CORES[cor][0],esc=avMix(tom,'#263238',.28),cla=avMix(tom,'#FFFFFF',.38),r=s*.16,m=s*.04;c.strokeStyle='#263238';c.lineWidth=Math.max(1.5,s*.045);c.lineJoin='round';
   const caixa=()=>{c.beginPath();c.roundRect?c.roundRect(x+m,y+m,s-2*m,s-2*m,r):c.rect(x+m,y+m,s-2*m,s-2*m)};
@@ -6933,6 +6935,16 @@ function bqPeca(c,k,cor,x,y,s,alfa=1){const P=BQ_PECAS[k];c.save();c.globalAlpha
   else if(k==='janela'){c.fillStyle=BQ.cen===3?'#FFF176':'#B3E5FC';c.fillRect(x+s*.22,y+s*.22,s*.56,s*.56);c.strokeRect(x+s*.22,y+s*.22,s*.56,s*.56);c.beginPath();c.moveTo(x+s/2,y+s*.22);c.lineTo(x+s/2,y+s*.78);c.moveTo(x+s*.22,y+s/2);c.lineTo(x+s*.78,y+s/2);c.stroke()}
   else if(k==='porta'){c.fillStyle='#8D6E63';c.beginPath();c.moveTo(x+s*.26,y+s-m);c.lineTo(x+s*.26,y+s*.36);c.arc(x+s/2,y+s*.36,s*.24,Math.PI,0);c.lineTo(x+s*.74,y+s-m);c.closePath();c.fill();c.stroke();c.fillStyle='#FFD54F';c.beginPath();c.arc(x+s*.64,y+s*.66,s*.045,0,Math.PI*2);c.fill()}
   else{c.fillStyle='rgba(255,255,255,.35)';c.beginPath();c.roundRect?c.roundRect(x+m*3,y+m*2.5,s-6*m,s*.12,s*.06):c.rect(x+m*3,y+m*2.5,s-6*m,s*.12);c.fill()}
+  c.restore()}
+// cerca de madeira: as estacas ficam metade em cada borda, então cercas lado a lado se juntam numa fileira só
+function bqCerca(c,x,y,s,porteira){const madeira='#C08A50',tomCl='#DDB27C',esc='#6D4C41',lw=Math.max(1.5,s*.045);c.save();c.beginPath();c.rect(x,y,s,s);c.clip();c.strokeStyle='#263238';c.lineWidth=lw;c.lineJoin='round';
+  const tabua=(yy,h)=>{c.fillStyle=madeira;c.fillRect(x-2,yy,s+4,h);c.strokeRect(x-2,yy,s+4,h);c.fillStyle='rgba(255,255,255,.25)';c.fillRect(x,yy+h*.18,s,h*.22)};
+  const estaca=(cx,alto)=>{const w=s*.16,top=y+s*(1-alto);c.fillStyle=tomCl;c.beginPath();c.moveTo(cx-w/2,y+s);c.lineTo(cx-w/2,top+w*.6);c.lineTo(cx,top);c.lineTo(cx+w/2,top+w*.6);c.lineTo(cx+w/2,y+s);c.closePath();c.fill();c.stroke()};
+  if(!porteira){tabua(y+s*.4,s*.13);tabua(y+s*.66,s*.13);estaca(x+s/2,.7);estaca(x,.74);estaca(x+s,.74)}
+  else{const x0=x+s*.12,x1=x+s*.88,y0=y+s*.36,y1=y+s*.9;c.fillStyle=madeira;
+    [[x0,y0,x1-x0,s*.11],[x0,y1-s*.11,x1-x0,s*.11],[x0,y0,s*.1,y1-y0],[x1-s*.1,y0,s*.1,y1-y0]].forEach(([a,b,w,h])=>{c.fillRect(a,b,w,h);c.strokeRect(a,b,w,h)});
+    c.strokeStyle=esc;c.lineWidth=s*.08;c.beginPath();c.moveTo(x0+s*.08,y1-s*.08);c.lineTo(x1-s*.08,y0+s*.08);c.stroke();c.strokeStyle='#263238';c.lineWidth=lw;
+    c.fillStyle='#90A4AE';c.beginPath();c.arc(x1-s*.05,y0+(y1-y0)/2,s*.045,0,Math.PI*2);c.fill();c.stroke();estaca(x+s*.04,.8);estaca(x+s*.96,.8)}
   c.restore()}
 /* ---- cena ---- */
 function bqCena(){const c=bqCx,{W,H,t}=BQ,L=bqLay(),C=BQ_CEN[BQ.cen],{cs,gx,gy,gw,gh}=L;
@@ -6950,8 +6962,11 @@ function bqCena(){const c=bqCx,{W,H,t}=BQ,L=bqLay(),C=BQ_CEN[BQ.cen],{cs,gx,gy,g
   // peças
   // peça que está mudando de tamanho com os dois dedos: brilho em volta
   if(BQ.pinca&&BQ.pinca.i>=0&&BQ.g[BQ.pinca.i]){const i=BQ.pinca.i,z=bqZ(BQ.g[i]),px=gx+(i%BQ_COLS)*cs,py=gy+(Math.floor(i/BQ_COLS)-z+1)*cs;c.fillStyle=`rgba(255,235,59,${.35+.2*Math.sin(t*8)})`;c.beginPath();c.roundRect?c.roundRect(px-6,py-6,z*cs+12,z*cs+12,14):c.rect(px-6,py-6,z*cs+12,z*cs+12);c.fill()}
-  for(let r=0;r<BQ_ROWS;r++)for(let col=0;col<BQ_COLS;col++){const it=BQ.g[bqI(col,r)];if(!it)continue;const z=bqZ(it),dy=(it.a||0)*cs,pula=it.p?Math.sin(it.p*Math.PI)*cs*.12:0;
-    bqPeca(c,it.k,it.c,gx+col*cs,gy+(r-z+1)*cs-dy-pula,cs*z)}
+  // bichinho ou enfeite em cima de uma cerca aparece atrás dela, dentro do cercado (é desenhado antes, um pouco mais baixo)
+  const oc=bqOcup(),atras=(it,col,r)=>{if(BQ_PECAS[it.k].bloco||BQ_PECAS[it.k].cerca||r+1>=BQ_ROWS||it.a>0)return 0;const z=bqZ(it);let fz=0;
+    for(let dc=0;dc<z;dc++){const i=oc[bqI(col+dc,r+1)];if(i>=0&&BQ_PECAS[BQ.g[i].k].cerca)fz=Math.max(fz,bqZ(BQ.g[i]))}return fz*.5};
+  for(const fase of [0,1])for(let r=0;r<BQ_ROWS;r++)for(let col=0;col<BQ_COLS;col++){const it=BQ.g[bqI(col,r)];if(!it)continue;const desce=atras(it,col,r);if((desce>0)!==(fase===0))continue;
+    const z=bqZ(it),dy=(it.a||0)*cs,pula=it.p?Math.sin(it.p*Math.PI)*cs*.12:0;bqPeca(c,it.k,it.c,gx+col*cs,gy+(r-z+1)*cs-dy-pula+desce*cs,cs*z)}
   if(BQ.borracha&&BQ.mira!=null){const [mc,mr]=BQ.mira,i=bqOcup()[bqI(mc,mr)];let rx=gx+mc*cs,ry=gy+mr*cs,rs=cs;if(i>=0){const z=bqZ(BQ.g[i]);rx=gx+(i%BQ_COLS)*cs;ry=gy+(Math.floor(i/BQ_COLS)-z+1)*cs;rs=cs*z}
     c.strokeStyle='#E53935';c.lineWidth=4;c.setLineDash([6,5]);c.strokeRect(rx+3,ry+3,rs-6,rs-6);c.setLineDash([])}
   BQ.anim.forEach(a=>{const s=cs*(a.z||1);c.globalAlpha=Math.max(0,a.v);bqPeca(c,a.k,a.c,a.x,a.y,s*(.6+.4*a.v));c.globalAlpha=1});
@@ -7095,7 +7110,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
   addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{})});
 }
 // número da versão, discreto no canto da tela inicial, para conferir se o tablet já pegou a versão nova
-(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 30/12 13h58</div>')})();
+(()=>{const hm=document.getElementById('home');if(hm)hm.insertAdjacentHTML('beforeend','<div id="versao">versão 30/12 14h09</div>')})();
 </script>
 <style>#versao{position:fixed;right:12px;bottom:6px;font:600 13px system-ui,sans-serif;color:rgba(0,0,0,.38);pointer-events:none;z-index:5}</style>
 </body>
